@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火彩人生 · 漫画版 | Fire Color Life — The Comic</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5efdf'/%3E%3Ccircle cx='16' cy='10' r='4.5' fill='none' stroke='%2317171c' stroke-width='2'/%3E%3Cpath d='M16 15v8M16 17l-5 4M16 17l5 4M16 23l-4 6M16 23l4 6' stroke='%2317171c' stroke-width='2'/%3E%3Cpath d='M11 8l2-3 3 3 3-3 3 3' stroke='%23d9432c' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;700&family=Special+Elite&display=swap">
+<style>
+:root{
+  --paper:#f5efdf;--paper-2:#efe6d2;--panel:#fffdf6;
+  --ink:#17171c;--ink-2:#4a4854;--muted:#7d7768;
+  --fire:#d9432c;--gold:#b9841c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.6;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(217,67,44,.06), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(23,23,28,.05), transparent 60%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:34px 22px 64px}
+
+.rule-top{border-top:3px solid var(--ink);padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.kicker{font-family:"Special Elite","Noto Sans SC",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.kicker .dot{color:var(--fire)}
+h1{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:clamp(38px,7vw,74px);line-height:1.05;letter-spacing:-.01em;margin:16px 0 8px}
+h1 em{font-style:normal;color:var(--fire)}
+.deck{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(15px,2.1vw,18px);letter-spacing:.03em;color:var(--ink-2)}
+.deck span{display:block;margin-top:4px;font-family:"Special Elite",monospace;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--ink);font-size:12px}
+.lede{max-width:64ch;color:#3f3d47;font-size:14px;margin:14px 0 0}
+.lede b{font-weight:700}
+
+.bar{margin:20px 0 24px;padding:10px 0;border-top:1px solid rgba(23,23,28,.35);border-bottom:1px solid rgba(23,23,28,.35);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .meta{font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:auto}
+.btn{appearance:none;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font-family:"Noto Sans SC",sans-serif;font-size:12.5px;font-weight:700;padding:7px 12px;cursor:pointer;transition:transform .12s ease,background .12s ease;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.panel{background:var(--panel);border:2px solid var(--ink);box-shadow:7px 7px 0 rgba(23,23,28,.85);display:flex;flex-direction:column;overflow:hidden;cursor:zoom-in}
+.panel.wide{grid-column:1/-1}
+.art{position:relative;background:var(--paper-2);border-bottom:2px solid var(--ink);overflow:hidden}
+.art::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(23,23,28,.3) .7px,transparent .8px);background-size:4px 4px;opacity:.16;mix-blend-mode:multiply}
+.art svg{display:block;width:100%;height:auto}
+.idx{position:absolute;left:0;top:0;z-index:3;font-family:"Special Elite",monospace;font-size:12px;letter-spacing:.1em;background:var(--ink);color:var(--paper);padding:3px 8px 4px}
+.say{position:absolute;z-index:3;background:#fffdf7;border:2px solid var(--ink);border-radius:14px;padding:7px 11px;font-size:12px;line-height:1.35;font-weight:700;max-width:44%;box-shadow:2px 2px 0 rgba(23,23,28,.5)}
+.say:after{content:"";position:absolute;width:10px;height:10px;background:#fffdf7;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);left:18px;bottom:-7px}
+.say.shout{font-family:"Special Elite",monospace;letter-spacing:.02em;border-radius:2px;background:#fff3ec;border-color:var(--fire)}
+.say.shout:after{border-color:var(--fire);background:#fff3ec}
+
+figcaption{padding:11px 13px 13px;background:linear-gradient(#fffdf6,#fbf5e6);display:flex;flex-direction:column;gap:4px;flex:1}
+.en{font-size:13.5px;font-weight:700;letter-spacing:.01em}
+.zh{font-size:12px;color:#6b6557;line-height:1.55}
+.zh::before{content:"中 ";font-family:"Special Elite",monospace;font-size:10px;color:var(--gold);letter-spacing:.1em}
+body.zh-off .zh{display:none}
+
+.tail{margin-top:30px;padding-top:16px;border-top:3px solid var(--ink);display:grid;grid-template-columns:1.5fr 1fr;gap:26px}
+.tail h2{font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px;margin-bottom:8px}
+.tail p{font-size:13px;color:#4a4854;max-width:52ch}
+.tail p+p{margin-top:10px}
+.tail .links{display:flex;flex-direction:column;gap:9px}
+.tail a{color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;border-bottom:2px solid var(--fire);padding-bottom:2px;width:fit-content}
+.tail a:hover{color:var(--fire)}
+.credit{margin-top:26px;font-family:"Special Elite",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.lb{position:fixed;inset:0;z-index:50;background:rgba(18,17,22,.93);display:none;padding:3vh 3vw;overflow:auto}
+.lb.on{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px}
+.lb .box{background:var(--panel);border:2px solid var(--ink);max-width:min(1080px,94vw);width:100%;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.lb .close{align-self:flex-end;border:2px solid var(--paper);background:transparent;color:var(--paper);font-family:"Special Elite",monospace;letter-spacing:.16em;font-size:11px;padding:6px 12px;cursor:pointer}
+.lb .cap{padding:12px 14px;border-top:2px solid var(--ink);background:#fffdf6}
+
+@media (max-width:760px){
+  .strip{grid-template-columns:1fr;gap:18px}
+  .panel{box-shadow:5px 5px 0 rgba(23,23,28,.85)}
+  .panel.wide{grid-column:auto}
+  .say{max-width:58%;font-size:11px;padding:6px 9px}
+  .tail{grid-template-columns:1fr}
+  .wrap{padding:22px 14px 48px}
+}
+@media print{
+  .bar,.lb,.credit,.tail{display:none!important}
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .strip{gap:10px}
+  .panel{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .art::after{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="rule-top">
+    <div class="kicker">Picas Studio <span class="dot">/</span> 视觉方案 v0.2</div>
+    <div class="kicker">10 panels <span class="dot">·</span> ink on paper</div>
+  </div>
+
+  <h1>火彩<em>人生</em></h1>
+  <div class="deck">漫画版 · 一个关于火龙、驴和「王子」的故事<span>Fire Color Life — The Comic</span></div>
+  <p class="lede">这是给你看<b>视觉方向</b>的样张：纸感底、墨线人物、粗黑分格、中英双语字幕。故事用你已经写过的那一版——Fiona、方块脸国王、会说话的驴、看守的火龙，和最后独自回去的哥布林。你写新故事后，我按同一套分格重画。</p>
+
+  <div class="bar">
+    <div class="meta">10 panels · 双色油墨 · A4 可打印</div>
+    <button class="btn" id="zhBtn" aria-pressed="true" type="button">中文注释 开</button>
+    <button class="btn" id="printBtn" type="button">打印 / 存 PDF</button>
+  </div>
+
+  <div class="strip">
+
+<!-- ===== 01 城堡 ===== -->
+    <figure class="panel wide">
+      <div class="art">
+        <svg viewBox="0 0 800 300" role="img" aria-label="Fiona locked in a castle, a fire dragon guarding outside">
+          <rect width="800" height="300" fill="#efe6d2"/>
+          <circle cx="694" cy="52" r="24" fill="none" stroke="#17171c" stroke-width="2"/>
+          <circle cx="694" cy="52" r="19" fill="#f7f0dd"/>
+          <g stroke="#17171c" stroke-width="1.6" opacity=".7">
+            <path d="M120 36h2M228 26h2M328 46h2M430 30h2"/>
+          </g>
+          <path d="M0 238c64-36 116-36 178 0 62-28 116-24 174 2 70-32 128-24 188 2 66-22 110-14 150 2" fill="none" stroke="#17171c" stroke-width="2" opacity=".5"/>
+          <path d="M0 262h800" stroke="#17171c" stroke-width="2.5"/>
+          <g stroke="#17171c" stroke-width="1" opacity=".4"><path d="M0 282h800M0 292h800"/></g>
+
+          <g stroke="#17171c" fill="#e4d9bf">
+            <rect x="148" y="94" width="236" height="168" stroke-width="3"/>
+            <path d="M148 94h30v-22h36v22h34v-22h36v22h34v-22h36v22h30" stroke-width="3"/>
+            <rect x="62" y="132" width="60" height="130" fill="#ddd0b4" stroke-width="3"/>
+            <path d="M62 132l30-34 30 34" fill="#cfc0a2" stroke-width="3"/>
+            <rect x="356" y="66" width="52" height="196" fill="#ddd0b4" stroke-width="3"/>
+            <path d="M356 66l26-34 26 34" fill="#cfc0a2" stroke-width="3"/>
+            <path d="M382 32v-18" stroke-width="2"/>
+            <path d="M382 14l26 7-26 10z" fill="#d9432c" stroke-width="2"/>
+          </g>
+          <path d="M204 262v-74a38 38 0 0 1 76 0v74z" fill="#2b2438" stroke="#17171c" stroke-width="3"/>
+          <g stroke="#8b7f97" stroke-width="1.5" opacity=".85">
+            <path d="M222 198v64M262 198v64"/>
+          </g>
+          <g stroke="#f6ecd6" stroke-width="3.4" fill="none" stroke-linecap="round">
+            <circle cx="242" cy="204" r="12"/>
+            <path d="M242 216v26M242 224l-11 9M242 224l11 9M242 242l-8 18M242 242l8 18"/>
+          </g>
+          <path d="M229 196l2-12 6 7 5-10 5 10 6-7 2 12z" fill="#d9a92a" stroke="#f6ecd6" stroke-width="1.6"/>
+          <g stroke="#17171c" stroke-width="1" opacity=".32">
+            <path d="M148 138h236M148 164h236M148 190h236M148 216h236M148 240h236"/>
+            <path d="M210 116v22M272 116v22M334 138v26M210 190v26M272 216v24M320 240v22"/>
+          </g>
+
+          <!-- 火龙 -->
+          <g transform="translate(600,150) scale(1.5)" stroke="#b8342a" fill="none" stroke-linecap="round">
+            <path d="M-58 4L-46 40 -4 18Z" stroke-width="2.4"/>
+            <path d="M-52 8L-30 22M-50 22L-34 34" stroke-width="1.5"/>
+            <path d="M-4 18C-34 14 -50 30 -42 50C-50 68 -28 86 -2 84C10 84 18 74 20 66" stroke-width="3.2"/>
+            <path d="M-4 10C-16 34 -10 58 6 70" stroke-width="3.2"/>
+            <path d="M6 70L2 88 12 90M-40 64L-44 84 -34 86" stroke-width="2.8"/>
+            <path d="M20 66C44 78 50 96 64 100" stroke-width="3"/>
+            <path d="M64 98l12 -8 3 13" stroke-width="2.4"/>
+            <path d="M-6 0C-10 -16 4 -28 20 -26C34 -24 44 -14 42 -2C40 8 28 14 16 12L-2 10C-6 6 -6 2 -6 0Z" fill="#f7efdd" stroke-width="3.2"/>
+            <path d="M2 12C6 20 16 20 24 14" stroke-width="2.2"/>
+            <path d="M8 13l2 5M15 14l2 5" stroke-width="1.6"/>
+            <path d="M26 -24L36 -40 32 -26" stroke-width="2.2"/>
+            <path d="M10 -26L6 -40 16 -32" stroke-width="2"/>
+            <path d="M-10 30l-9 -5M-14 44l-9 -3M-2 56l-9 -5M14 62l-2 -9" stroke-width="1.8"/>
+            <path d="M-6 2C-28 0 -40 10 -44 20C-32 22 -30 12 -18 12" fill="#e8893a" stroke="#d9432c" stroke-width="1.8"/>
+            <circle cx="18" cy="-12" r="2.8" fill="#17171c" stroke="none"/>
+            <circle cx="-2" cy="-4" r="1.7" fill="#17171c" stroke="none"/>
+          </g>
+        </svg>
+        <span class="idx">01</span>
+      </div>
+      <figcaption>
+        <p class="en">Prince Fiona is locked in a giant castle. A fire dragon guards the gate, so nobody gets out.</p>
+        <p class="zh">王子 Fiona 被锁在超级大城堡里，一条火龙守着大门，谁也别想出去。</p>
+      </figcaption>
+    </figure>
+
+    <!-- ===== 02 王座 ===== -->
+    <figure class="panel">
+      <div class="art">
+        <svg viewBox="0 0 480 320" role="img" aria-label="The king on his throne, the goblin and the donkey below">
+          <rect width="480" height="320" fill="#e6dcc6"/>
+          <g stroke="#17171c" fill="none">
+            <path d="M0 300h480" stroke-width="3"/>
+            <path d="M28 300V54h424V300" stroke-width="1.8" opacity=".55"/>
+            <path d="M28 54l212 -34 212 34" stroke-width="1.8" opacity=".55"/>
+            <path d="M64 54v246M416 54v246" stroke-width="2.4"/>
+            <path d="M56 66h16M408 66h16" stroke-width="1.8"/>
+          </g>
+          <g stroke="#17171c" fill="#ddcfae" opacity=".95">
+            <path d="M92 84h58v86H92z" stroke-width="1.8"/>
+            <path d="M111 100l10 -12 10 12-6 14-8 0-8 0-6 -14z" stroke-width="1.4" opacity=".6"/>
+            <path d="M330 84h58v86H330z" stroke-width="1.8"/>
+            <path d="M349 100l10 -12 10 12-6 14-8 0-8 0-6 -14z" stroke-width="1.4" opacity=".6"/>
+          </g>
+          <g stroke="#17171c" fill="#d8c9a9">
+            <path d="M182 300v-104h112v104" stroke-width="3"/>
+            <path d="M182 196h112l-12 -38h-88z" fill="#cfbf9c" stroke-width="3"/>
+            <path d="M196 204h84" stroke-width="1.4" opacity=".6"/>
+            <path d="M182 268h112" stroke-width="1.4" opacity=".6"/>
+            <path d="M176 196v40M300 196v40" stroke-width="2"/>
+          </g>
+          <g stroke="#17171c" fill="none">
+            <path d="M238 300v-70" stroke-width="3"/>
+            <path d="M238 232l-16 12M238 232l16 12" stroke-width="2.6"/>
+            <circle cx="238" cy="196" r="20" fill="#f0dfc2" stroke-width="3"/>
+            <rect x="222" y="184" width="32" height="28" fill="#f0dfc2" stroke-width="2.2"/>
+            <path d="M220 184l3 -12 6 7 6 -11 6 11 6 -7 3 12z" fill="#c8961e" stroke-width="2"/>
+            <path d="M228 196h5M243 196h5" stroke-width="2"/>
+            <path d="M229 208c6 -6 12 -6 18 0" stroke-width="2.4"/>
+            <path d="M214 250l-14 10M262 250l14 10" stroke-width="2.6"/>
+          </g>
+          <g stroke="#17171c" fill="none">
+            <circle cx="112" cy="228" r="12" stroke-width="2.6"/>
+            <path d="M103 221l-9 -13 4 12zM121 221l9 -13-4 12z" stroke-width="1.8" fill="#e6dcc6"/>
+            <circle cx="108" cy="227" r="1.8" fill="#17171c" stroke="none"/>
+            <circle cx="116" cy="227" r="1.8" fill="#17171c" stroke="none"/>
+            <path d="M108 236c3 2 6 2 9 0" stroke-width="1.6"/>
+            <path d="M112 240v24M112 248l-9 8M112 248l9 8M112 264l-7 18M112 264l7 18" stroke-width="2.4"/>
+          </g>
+          <g transform="translate(286,300) scale(0.82)" stroke="#17171c" fill="none" stroke-linecap="round">
+            <path d="M20 0V-34L14 -64M96 0V-34L92 -64" stroke-width="2.6"/>
+            <path d="M14 -64C14 -92 40 -102 68 -102C96 -102 116 -92 118 -66C118 -48 108 -42 92 -42L40 -42C24 -42 14 -50 14 -64Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M34 0V-40L28 -70M108 0V-70" stroke-width="3"/>
+            <path d="M16 -88C2 -92 -2 -72 8 -62" stroke-width="2.8"/>
+            <path d="M8 -62l-6 -9M8 -62l3 -9" stroke-width="2"/>
+            <path d="M96 -100C100 -124 104 -136 112 -142L100 -136C92 -130 86 -112 84 -96Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M104 -150L136 -142C146 -136 146 -124 140 -120L110 -122C102 -128 100 -142 104 -150Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M138 -124L120 -126" stroke-width="1.8"/>
+            <path d="M108 -152L100 -184 114 -160Z" fill="#f3ead6" stroke-width="2.6"/>
+            <path d="M118 -152L124 -186 130 -158Z" fill="#f3ead6" stroke-width="2.6"/>
+            <path d="M100 -140l-4 -9M94 -126l-4 -9M86 -112l-4 -9" stroke-width="1.8" opacity=".8"/>
+            <circle cx="128" cy="-138" r="2.4" fill="#17171c" stroke="none"/>
+            <circle cx="140" cy="-132" r="1.8" fill="#17171c" stroke="none"/>
+          </g>
+        </svg>
+        <span class="idx">02</span>
+        <div class="say shout" style="left:4%;top:8%;max-width:52%">“It’s hideous!”</div>
+      </div>
+      <figcaption>
+        <p class="en">The king calls for a hero. Then he actually looks at the donkey, and his mouth turns down.</p>
+        <p class="zh">国王召集勇士，结果真看了一眼这头驴，嘴角直接向下。</p>
+      </figcaption>
+    </figure>
+
+    <!-- ===== 03 辩护 ===== -->
+    <figure class="panel">
+      <div class="art">
+        <svg viewBox="0 0 480 320" role="img" aria-label="The goblin defends the donkey">
+          <rect width="480" height="320" fill="#e9dfc8"/>
+          <g stroke="#17171c" fill="none">
+            <path d="M0 296h480" stroke-width="3"/>
+            <path d="M0 44l480 176M0 96l300 116" stroke-width="1" opacity=".22"/>
+          </g>
+          <g stroke="#17171c" fill="none">
+            <circle cx="118" cy="132" r="24" stroke-width="3.2"/>
+            <path d="M96 124l-20 -28 7 24zM140 124l20 -28-7 24z" stroke-width="2.2" fill="#e9dfc8"/>
+            <circle cx="110" cy="130" r="3.2" fill="#17171c" stroke="none"/>
+            <circle cx="126" cy="130" r="3.2" fill="#17171c" stroke="none"/>
+            <path d="M111 141c4 3 8 3 12 0" stroke-width="2"/>
+            <path d="M118 156v44M118 168l-24 10M118 168l30 6M118 200l-16 36M118 200l18 36" stroke-width="3.2"/>
+            <path d="M148 174l22 6M170 180l8 -4" stroke-width="2.2"/>
+          </g>
+          <g transform="translate(248,296) scale(1.05)" stroke="#17171c" fill="none" stroke-linecap="round">
+            <path d="M20 0V-34L14 -64M96 0V-34L92 -64" stroke-width="2.6"/>
+            <path d="M14 -64C14 -92 40 -102 68 -102C96 -102 116 -92 118 -66C118 -48 108 -42 92 -42L40 -42C24 -42 14 -50 14 -64Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M34 0V-40L28 -70M108 0V-70" stroke-width="3"/>
+            <path d="M16 -88C2 -92 -2 -72 8 -62" stroke-width="2.8"/>
+            <path d="M8 -62l-6 -9M8 -62l3 -9" stroke-width="2"/>
+            <path d="M96 -100C100 -124 104 -136 112 -142L100 -136C92 -130 86 -112 84 -96Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M104 -150L136 -142C146 -136 146 -124 140 -120L110 -122C102 -128 100 -142 104 -150Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M138 -124L120 -126" stroke-width="1.8"/>
+            <path d="M108 -152L100 -184 114 -160Z" fill="#f3ead6" stroke-width="2.6"/>
+            <path d="M118 -152L124 -186 130 -158Z" fill="#f3ead6" stroke-width="2.6"/>
+            <path d="M100 -140l-4 -9M94 -126l-4 -9M86 -112l-4 -9" stroke-width="1.8" opacity=".8"/>
+            <circle cx="128" cy="-138" r="2.4" fill="#17171c" stroke="none"/>
+            <circle cx="140" cy="-132" r="1.8" fill="#17171c" stroke="none"/>
+          </g>
+        </svg>
+        <span class="idx">03</span>
+        <div class="say" style="left:4%;top:6%;max-width:58%">“You can’t expect a donkey to be handsome!”</div>
+      </div>
+      <figcaption>
+        <p class="en">The goblin steps in for his friend: “You can’t expect a donkey to be handsome!”</p>
+        <p class="zh">哥布林替朋友辩护：“你不能对一头驴的颜值要求这么高啊。”</p>
+      </figcaption>
+    </figure>
+
+    <!-- ===== 04 许诺 ===== -->
+    <figure class="panel">
+      <div class="art">
+        <svg viewBox="0 0 480 320" role="img" aria-label="The king offers a meadow, the donkey drools">
+          <rect width="480" height="320" fill="#e6dcc6"/>
+          <g stroke="#17171c" fill="none">
+            <path d="M0 298h480" stroke-width="3"/>
+            <path d="M0 62h480" stroke-width="1.4" opacity=".4"/>
+          </g>
+          <g stroke="#17171c" fill="#d8c9a9">
+            <path d="M22 298V150h104v148" stroke-width="3"/>
+            <path d="M22 150h104l-10 -24h-84z" stroke-width="2.4"/>
+          </g>
+          <g stroke="#17171c" fill="none">
+            <circle cx="74" cy="196" r="17" stroke-width="3"/>
+            <rect x="60" y="186" width="28" height="24" fill="#f0dfc2" stroke-width="2"/>
+            <path d="M58 186l3 -11 5 7 6 -10 6 10 5 -7 3 11z" fill="#c8961e" stroke-width="1.8"/>
+            <path d="M66 198h4M78 198h4" stroke-width="1.8"/>
+            <path d="M67 209c5 -5 10 -5 15 0" stroke-width="2.2"/>
+            <path d="M74 216v24M74 226l-14 10M74 226l20 8" stroke-width="3"/>
+          </g>
+          <g stroke="#17171c" fill="none">
+            <circle cx="162" cy="222" r="10" stroke-width="2.4"/>
+            <path d="M154 215l-8 -11 3 10zM170 215l8 -11-3 10z" stroke-width="1.6"/>
+            <path d="M162 232v20M162 240l-8 7M162 240l8 7M162 252l-6 14M162 252l6 14" stroke-width="2.4"/>
+          </g>
+          <g transform="translate(252,296) scale(1.02)" stroke="#17171c" fill="none" stroke-linecap="round">
+            <path d="M20 0V-34L14 -64M96 0V-34L92 -64" stroke-width="2.6"/>
+            <path d="M14 -64C14 -92 40 -102 68 -102C96 -102 116 -92 118 -66C118 -48 108 -42 92 -42L40 -42C24 -42 14 -50 14 -64Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M34 0V-40L28 -70M108 0V-70" stroke-width="3"/>
+            <path d="M16 -88C2 -92 -2 -72 8 -62" stroke-width="2.8"/>
+            <path d="M8 -62l-6 -9M8 -62l3 -9" stroke-width="2"/>
+            <path d="M96 -100C100 -124 104 -136 112 -142L100 -136C92 -130 86 -112 84 -96Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M104 -150L136 -142C146 -136 146 -124 140 -120L110 -122C102 -128 100 -142 104 -150Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M138 -124L120 -126" stroke-width="1.8"/>
+            <path d="M108 -152L100 -184 114 -160Z" fill="#f3ead6" stroke-width="2.6"/>
+            <path d="M118 -152L124 -186 130 -158Z" fill="#f3ead6" stroke-width="2.6"/>
+            <path d="M100 -140l-4 -9M94 -126l-4 -9M86 -112l-4 -9" stroke-width="1.8" opacity=".8"/>
+            <circle cx="128" cy="-138" r="2.4" fill="#17171c" stroke="none"/>
+            <circle cx="140" cy="-132" r="1.8" fill="#17171c" stroke="none"/>
+          </g>
+          <g stroke="#b9841c" fill="#d9a94a" stroke-width="1.5">
+            <path d="M398 186c3 8 0 14-4 18 6-6 2-12 4-18z"/>
+            <path d="M408 192c2 7 0 12-4 16 5-5 2-10 4-16z"/>
+          </g>
+          <g stroke="#6f7a3c" stroke-width="2" fill="none">
+            <path d="M436 296c1 -14 6 -22 10 -26M448 296c0 -12 5 -18 10 -22"/>
+          </g>
+        </svg>
+        <span class="idx">04</span>
+        <div class="say" style="left:4%;top:6%;max-width:50%">“Bring the prince back… I’ll give you a meadow.”</div>
+        <div class="say shout" style="right:4%;bottom:36%;max-width:26%">“Great!”</div>
+      </div>
+      <figcaption>
+        <p class="en">The king ignores the goblin and offers the donkey a whole meadow. The donkey’s mouth floods.</p>
+        <p class="zh">国王无视哥布林，许诺驴子一整片草地；驴子的哈喇子流了一地。</p>
+      </figcaption>
+    </figure>
+
+    <!-- ===== 05 上路 ===== -->
+    <figure class="panel">
+      <div class="art">
+        <svg viewBox="0 0 480 320" role="img" aria-label="The donkey walking down the road, humming">
+          <rect width="480" height="320" fill="#efe6d2"/>
+          <circle cx="404" cy="56" r="20" fill="none" stroke="#b9841c" stroke-width="2"/>
+          <g stroke="#b9841c" stroke-width="1.5" opacity=".75">
+            <path d="M404 26v-8M404 86v8M374 56h-8M434 56h8M382 34l-5 -5M426 78l5 5M426 34l5 -5M382 78l-5 5"/>
+          </g>
+          <path d="M0 212c62 -36 114 -36 176 0 64 -28 114 -24 170 2 62 -26 96 -16 134 2" fill="none" stroke="#17171c" stroke-width="2" opacity=".5"/>
+          <path d="M0 252h480M0 288h480" stroke="#17171c" stroke-width="2.4"/>
+          <g stroke="#17171c" stroke-width="1" opacity=".3"><path d="M40 266h22M130 274h16M300 266h20M404 274h16"/></g>
+          <g transform="translate(84,286) scale(0.88)" stroke="#17171c" fill="none" stroke-linecap="round">
+            <path d="M20 0V-34L14 -64M96 0V-34L92 -64" stroke-width="2.6"/>
+            <path d="M14 -64C14 -92 40 -102 68 -102C96 -102 116 -92 118 -66C118 -48 108 -42 92 -42L40 -42C24 -42 14 -50 14 -64Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M34 0V-40L28 -70M108 0V-70" stroke-width="3"/>
+            <path d="M16 -88C2 -92 -2 -72 8 -62" stroke-width="2.8"/>
+            <path d="M8 -62l-6 -9M8 -62l3 -9" stroke-width="2"/>
+            <path d="M96 -100C100 -124 104 -136 112 -142L100 -136C92 -130 86 -112 84 -96Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M104 -150L136 -142C146 -136 146 -124 140 -120L110 -122C102 -128 100 -142 104 -150Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M138 -124L120 -126" stroke-width="1.8"/>
+            <path d="M108 -152L100 -184 114 -160Z" fill="#f3ead6" stroke-width="2.6"/>
+            <path d="M118 -152L124 -186 130 -158Z" fill="#f3ead6" stroke-width="2.6"/>
+            <path d="M100 -140l-4 -9M94 -126l-4 -9M86 -112l-4 -9" stroke-width="1.8" opacity=".8"/>
+            <circle cx="128" cy="-138" r="2.4" fill="#17171c" stroke="none"/>
+            <circle cx="140" cy="-132" r="1.8" fill="#17171c" stroke="none"/>
+          </g>
+          <g stroke="#d9432c" stroke-width="2" fill="none">
+            <path d="M246 168v-30c7 4 14 0 16 -8M246 138c7 4 16 0 18 -10"/>
+            <path d="M300 138v-26c6 3 13 0 14 -7M300 112c6 3 14 0 16 -9"/>
+            <path d="M270 224v-18c5 3 11 0 12 -6M270 206c5 3 11 0 13 -7"/>
+          </g>
+          <g stroke="#6f7a3c" stroke-width="2" fill="none">
+            <path d="M56 252c1 -12 5 -18 9 -22M68 252c0 -10 4 -16 8 -20M382 252c1 -12 5 -18 9 -22M394 252c0 -10 4 -16 8 -20"/>
+          </g>
+        </svg>
+        <span class="idx">05</span>
+        <div class="say" style="left:48%;top:6%;max-width:50%">“Mee-mee-mee… meadow, here I come! Pretty donkeys, here I come!”</div>
+      </div>
+      <figcaption>
+        <p class="en">On the road the donkey hums to himself the whole way: meadow first, pretty donkeys next.</p>
+        <p class="zh">一路上驴子哼着歌：先草地，再美驴，我全都要。</p>
+      </figcaption>
+    </figure>
+
+<!-- ===== 06 俯卧撑 ===== -->
+    <figure class="panel">
+      <div class="art">
+        <svg viewBox="0 0 480 320" role="img" aria-label="Fiona doing push-ups in the tower room">
+          <rect width="480" height="320" fill="#e9dfc8"/>
+          <g stroke="#17171c" fill="none">
+            <path d="M0 296h480" stroke-width="3"/>
+            <path d="M0 84h480" stroke-width="1.4" opacity=".4"/>
+            <path d="M330 296V96a42 42 0 0 1 84 0V296" stroke-width="2.6"/>
+            <path d="M372 54v242M330 156h84" stroke-width="1.5" opacity=".7"/>
+            <path d="M0 296h480" stroke-width="3"/>
+          </g>
+          <g stroke="#17171c" fill="none" stroke-linecap="round">
+            <circle cx="150" cy="210" r="15" stroke-width="3"/>
+            <path d="M164 220l62 16" stroke-width="3.4"/>
+            <path d="M174 226l2 32M174 226l-16 30" stroke-width="3"/>
+            <path d="M224 238l14 24M224 238l-4 24" stroke-width="3"/>
+            <path d="M128 246h-22M226 262h-22" stroke-width="3"/>
+            <path d="M137 198l2 -12 6 7 5 -10 5 10 6 -7 2 12z" fill="#c8961e" stroke-width="1.8"/>
+            <circle cx="144" cy="210" r="1.6" fill="#17171c" stroke="none"/>
+            <circle cx="156" cy="210" r="1.6" fill="#17171c" stroke="none"/>
+            <path d="M148 218c3 2 6 2 9 0" stroke-width="1.4"/>
+            <path d="M126 188c-3 6 -1 10 2 12 3 -3 2 -8 -2 -12z" fill="#8fb8d6" stroke-width="1.3"/>
+            <path d="M116 216c-3 5 -1 8 1 9 2 -2 1 -5 -1 -9z" fill="#8fb8d6" stroke-width="1.3"/>
+          </g>
+          <g stroke="#17171c" stroke-width="1.8" fill="none" opacity=".7">
+            <path d="M266 196l18 -14M270 212l18 -14M274 228l18 -14M278 244l18 -14M280 168l14 -12"/>
+          </g>
+          <g stroke="#d9432c" stroke-width="2" fill="none" opacity=".85">
+            <path d="M300 152l4 -14 4 10 6 -16"/>
+          </g>
+        </svg>
+        <span class="idx">06</span>
+        <div class="say" style="left:40%;top:7%;max-width:56%">“The Almighty! A cute face will catch that brave heart!”</div>
+      </div>
+      <figcaption>
+        <p class="en">Fiona hears rescuers coming, drops to the floor and does twenty push-ups to look rosy.</p>
+        <p class="zh">Fiona 听说有人来救他，立刻趴下做 20 个俯卧撑，好让气色红润一点。</p>
+      </figcaption>
+    </figure>
+
+    <!-- ===== 07 心化 ===== -->
+    <figure class="panel">
+      <div class="art">
+        <svg viewBox="0 0 480 320" role="img" aria-label="The donkey runs at the dragon, his heart melting">
+          <rect width="480" height="320" fill="#e9dfc8"/>
+          <g stroke="#17171c" fill="none">
+            <path d="M0 296h480" stroke-width="3"/>
+            <path d="M300 0v296" stroke-width="1.4" opacity=".3"/>
+          </g>
+          <g transform="translate(392,176) scale(1.18)" stroke="#b8342a" fill="none" stroke-linecap="round">
+            <path d="M-58 4L-46 40 -4 18Z" stroke-width="2.4"/>
+            <path d="M-52 8L-30 22M-50 22L-34 34" stroke-width="1.5"/>
+            <path d="M-4 18C-34 14 -50 30 -42 50C-50 68 -28 86 -2 84C10 84 18 74 20 66" stroke-width="3.2"/>
+            <path d="M-4 10C-16 34 -10 58 6 70" stroke-width="3.2"/>
+            <path d="M6 70L2 88 12 90M-40 64L-44 84 -34 86" stroke-width="2.8"/>
+            <path d="M20 66C44 78 50 96 64 100" stroke-width="3"/>
+            <path d="M64 98l12 -8 3 13" stroke-width="2.4"/>
+            <path d="M-6 0C-10 -16 4 -28 20 -26C34 -24 44 -14 42 -2C40 8 28 14 16 12L-2 10C-6 6 -6 2 -6 0Z" fill="#f7efdd" stroke-width="3.2"/>
+            <path d="M2 12C6 20 16 20 24 14" stroke-width="2.2"/>
+            <path d="M8 13l2 5M15 14l2 5" stroke-width="1.6"/>
+            <path d="M26 -24L36 -40 32 -26" stroke-width="2.2"/>
+            <path d="M10 -26L6 -40 16 -32" stroke-width="2"/>
+            <path d="M-10 30l-9 -5M-14 44l-9 -3M-2 56l-9 -5M14 62l-2 -9" stroke-width="1.8"/>
+            <path d="M-6 2C-28 0 -40 10 -44 20C-32 22 -30 12 -18 12" fill="#e8893a" stroke="#d9432c" stroke-width="1.8"/>
+            <circle cx="18" cy="-12" r="2.8" fill="#17171c" stroke="none"/>
+            <circle cx="-2" cy="-4" r="1.7" fill="#17171c" stroke="none"/>
+          </g>
+          <g stroke="#d9432c" stroke-width="2" fill="none" opacity=".9">
+            <path d="M250 148c6 -11 18 -6 18 5 0 -11 12 -16 18 -5M250 148l18 19 18 -19"/>
+            <path d="M226 112c4 -8 13 -4 13 4 0 -8 9 -11 13 -4M226 112l13 14 13 -14" opacity=".7"/>
+          </g>
+          <g transform="translate(46,284) scale(0.9)" stroke="#17171c" fill="none" stroke-linecap="round">
+            <path d="M20 0L6 -20 24 -46M96 0L110 -22 100 -48" stroke-width="2.6"/>
+            <path d="M14 -64C14 -92 40 -102 68 -102C96 -102 116 -92 118 -66C118 -48 108 -42 92 -42L40 -42C24 -42 14 -50 14 -64Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M34 0L46 -22 34 -46M116 0L120 -46" stroke-width="3"/>
+            <path d="M16 -96C0 -104 -4 -84 8 -72" stroke-width="2.8"/>
+            <path d="M8 -72l-8 -8M8 -72l4 -9" stroke-width="2"/>
+            <path d="M96 -100C100 -124 104 -136 112 -142L100 -136C92 -130 86 -112 84 -96Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M104 -150L136 -142C146 -136 146 -124 140 -120L110 -122C102 -128 100 -142 104 -150Z" fill="#f3ead6" stroke-width="3.2"/>
+            <path d="M138 -124L120 -126" stroke-width="1.8"/>
+            <path d="M108 -152L100 -182 114 -160Z" fill="#f3ead6" stroke-width="2.6"/>
+            <path d="M118 -152L124 -184 130 -158Z" fill="#f3ead6" stroke-width="2.6"/>
+            <path d="M100 -140l-4 -9M94 -126l-4 -9M86 -112l-4 -9" stroke-width="1.8" opacity=".8"/>
+            <circle cx="128" cy="-138" r="2.4" fill="#17171c" stroke="none"/>
+            <circle cx="140" cy="-132" r="1.8" fill="#17171c" stroke="none"/>
+          </g>
+          <g stroke="#17171c" stroke-width="1.8" opacity=".45">
+            <path d="M20 200h34M8 216h26M24 234h24"/>
+          </g>
+        </svg>
+        <span class="idx">07</span>
+        <div class="say shout" style="left:4%;top:6%;max-width:38%">“Never back!”</div>
+      </div>
+      <figcaption>
+        <p class="en">The donkey sees the dragon and his heart melts — by fire, or by love. He runs in. He never comes back.</p>
+        <p class="zh">驴子看到火龙，心化了——也许是被火融化，也许是 fall in love。它冲进去，再没回来。</p>
+      </figcaption>
+    </figure>
+
+    <!-- ===== 08 烧路 + 睡倒 ===== -->
+    <figure class="panel wide">
+      <div class="art">
+        <svg viewBox="0 0 800 300" role="img" aria-label="The burned road, and Fiona asleep on the floor">
+          <rect width="800" height="300" fill="#efe6d2"/>
+          <g stroke="#17171c" fill="none">
+            <path d="M0 254h430M0 288h430" stroke-width="2.4"/>
+            <path d="M40 254V150h24V132h20v22h22V128h20v26h26v-24h22v26h16v122" stroke-width="2.4" fill="#e2d7bd"/>
+            <path d="M96 210v-30a14 14 0 0 1 28 0v30" stroke-width="2"/>
+            <path d="M188 254c8 -32 6 -52 0 -72M188 196l-16 -18M188 210l18 -16M186 226l-14 -10" stroke-width="2.4"/>
+            <path d="M296 254c6 -26 4 -44 -2 -60M294 208l14 -14M294 220l-12 -10" stroke-width="2.2"/>
+          </g>
+          <g stroke="#d9432c" fill="#e8893a" stroke-width="1.6">
+            <path d="M214 250c10 12 2 26 -10 30 6 -16 -2 -20 10 -30z"/>
+            <path d="M330 252c8 10 2 20 -8 24 5 -12 -2 -16 8 -24z"/>
+            <path d="M150 250c7 9 2 18 -7 22 4 -11 -2 -15 7 -22z"/>
+          </g>
+          <g stroke="#c0392b" stroke-width="2" fill="none" opacity=".8">
+            <path d="M198 190c6 -14 10 -20 16 -24M200 204c8 -10 14 -14 22 -16"/>
+          </g>
+          <g stroke="#7d7566" stroke-width="2.2" fill="none" opacity=".55">
+            <path d="M120 92c14 -14 10 -28 0 -38M146 104c16 -10 14 -26 6 -34M164 76c10 -12 8 -24 0 -30"/>
+          </g>
+          <g transform="translate(252,112) scale(0.62)" stroke="#b8342a" fill="none" stroke-linecap="round" opacity=".9">
+            <path d="M-58 4L-46 40 -4 18Z" stroke-width="2.4"/>
+            <path d="M-4 18C-34 14 -50 30 -42 50C-50 68 -28 86 -2 84C10 84 18 74 20 66" stroke-width="3.2"/>
+            <path d="M-4 10C-16 34 -10 58 6 70" stroke-width="3.2"/>
+            <path d="M-6 0C-10 -16 4 -28 20 -26C34 -24 44 -14 42 -2C40 8 28 14 16 12L-2 10C-6 6 -6 2 -6 0Z" fill="#f7efdd" stroke-width="3.2"/>
+            <path d="M20 66C44 78 50 96 64 100" stroke-width="3"/>
+            <path d="M26 -24L36 -40 32 -26" stroke-width="2.2"/>
+            <circle cx="18" cy="-12" r="2.8" fill="#17171c" stroke="none"/>
+          </g>
+
+          <path d="M430 18v264" stroke="#17171c" stroke-width="1.3" stroke-dasharray="7 9" opacity=".55"/>
+          <g stroke="#17171c" stroke-width="1.6" fill="none" opacity=".45">
+            <path d="M400 22h60M400 32h60"/>
+          </g>
+
+          <g stroke="#17171c" fill="none">
+            <path d="M470 296V70M470 70h300M770 70v226" stroke-width="1.6" opacity=".5"/>
+            <path d="M470 254h300" stroke-width="2.4"/>
+            <rect x="640" y="110" width="104" height="70" stroke-width="2" opacity=".4"/>
+            <path d="M692 110v70M640 145h104" stroke-width="1.2" opacity=".35"/>
+          </g>
+          <g stroke="#17171c" fill="none" stroke-linecap="round">
+            <ellipse cx="600" cy="256" rx="86" ry="9" stroke-width="1.2" opacity=".3"/>
+            <circle cx="512" cy="238" r="16" stroke-width="3"/>
+            <path d="M528 244c34 2 62 4 84 6" stroke-width="3.2"/>
+            <path d="M540 250l-6 12M600 250l8 10" stroke-width="2.6"/>
+            <path d="M499 226l2 -11 6 7 5 -10 5 10 6 -7 2 11z" fill="#c8961e" stroke-width="1.7"/>
+            <path d="M505 238c4 2 8 2 11 0" stroke-width="1.3"/>
+            <path d="M504 232h8M514 232h6" stroke-width="1.4" opacity=".85"/>
+          </g>
+          <g stroke="#17171c" stroke-width="2.2" fill="none" opacity=".85">
+            <path d="M486 152c10 -8 12 -18 4 -26M498 160c12 -10 12 -22 2 -30M514 142c8 -8 10 -14 4 -22"/>
+          </g>
+        </svg>
+        <span class="idx">08</span>
+      </div>
+      <figcaption>
+        <p class="en">The dragon burns the road and finally sleeps. Fiona waits, his hope breaks, and he falls asleep on the floor.</p>
+        <p class="zh">火龙烧了通往城堡的路，终于安心睡觉；Fiona 等太久，希望碎了，倒在地上睡着。</p>
+      </figcaption>
+    </figure>
+
+    <!-- ===== 09 魔镜 ===== -->
+    <figure class="panel">
+      <div class="art">
+        <svg viewBox="0 0 480 320" role="img" aria-label="Fiona talks to the magic mirror">
+          <rect width="480" height="320" fill="#e6dcc6"/>
+          <g stroke="#17171c" fill="none">
+            <path d="M0 44h480" stroke-width="1.3" opacity=".35"/>
+            <path d="M0 296h480" stroke-width="3"/>
+          </g>
+          <g stroke="#17171c" fill="none">
+            <ellipse cx="326" cy="148" rx="68" ry="90" stroke-width="3.4"/>
+            <ellipse cx="326" cy="148" rx="57" ry="79" stroke-width="1.5" opacity=".65"/>
+            <path d="M326 238v54M296 296h60" stroke-width="2.6"/>
+            <g stroke="#b9841c" opacity=".95" stroke-width="2">
+              <path d="M306 132c8 -7 18 -7 24 0M320 120v-6M338 132c6 -5 12 -1 14 4"/>
+              <path d="M314 170c10 7 22 7 30 -2"/>
+            </g>
+            <path d="M290 96l-14 22M300 88l-10 16" stroke-width="1.3" opacity=".5"/>
+          </g>
+          <g stroke="#17171c" fill="none" stroke-linecap="round">
+            <circle cx="168" cy="150" r="19" stroke-width="3.2"/>
+            <path d="M157 133l2 -13 6 8 6 -11 6 11 6 -8 2 13z" fill="#c8961e" stroke-width="2"/>
+            <circle cx="161" cy="148" r="2" fill="#17171c" stroke="none"/>
+            <circle cx="175" cy="148" r="2" fill="#17171c" stroke="none"/>
+            <path d="M162 158c4 3 8 3 11 0" stroke-width="1.6"/>
+            <path d="M168 169v52M168 183l-24 16M168 183l26 12M168 221l-15 46M168 221l16 46" stroke-width="3.2"/>
+          </g>
+        </svg>
+        <span class="idx">09</span>
+        <div class="say" style="left:48%;top:5%;max-width:44%">“What the hell?”</div>
+        <div class="say shout" style="left:3%;bottom:12%;max-width:46%">“Me find hero! I want to go out!”</div>
+      </div>
+      <figcaption>
+        <p class="en">The mirror speaks perfect English. Fiona answers in Chinglish. The mirror has no idea what hit it.</p>
+        <p class="zh">魔镜说得一口流利英文，Fiona 回了一句中式英语，魔镜当场懵了。</p>
+      </figcaption>
+    </figure>
+
+    <!-- ===== 10 救出 ===== -->
+    <figure class="panel">
+      <div class="art">
+        <svg viewBox="0 0 480 320" role="img" aria-label="The goblin beats the dragon and rescues Fiona">
+          <rect width="480" height="320" fill="#efe6d2"/>
+          <g stroke="#b9841c" stroke-width="1.5" opacity=".5">
+            <path d="M220 150l-140 -44M220 150l140 -44M220 150l-160 20M220 150l160 20M220 150v-112M220 150l-96 -96M220 150l96 -96"/>
+          </g>
+          <path d="M0 292h480" stroke="#17171c" stroke-width="3"/>
+          <g stroke="#b8342a" fill="none" stroke-linecap="round" opacity=".95">
+            <path d="M296 288C312 274 334 262 356 258C378 254 392 262 400 272" stroke-width="3.2"/>
+            <path d="M400 272C400 258 410 250 422 252C434 254 442 262 440 272C438 280 428 286 418 284L404 282C400 280 400 276 400 272Z" fill="#f7efdd" stroke-width="3"/>
+            <path d="M416 262l5 5M421 262l-5 5" stroke-width="1.8"/>
+            <path d="M430 252l8 -12 -2 12" stroke-width="2"/>
+            <path d="M408 284C412 292 422 292 428 286" stroke-width="2"/>
+            <path d="M348 268L314 258 326 288Z" stroke-width="2.2"/>
+            <path d="M296 288C280 288 268 280 264 268" stroke-width="2.8"/>
+            <path d="M416 246c8 -8 4 -18 -4 -22" stroke-width="1.8" opacity=".6"/>
+          </g>
+          <g stroke="#17171c" fill="none" stroke-linecap="round">
+            <circle cx="140" cy="176" r="19" stroke-width="3.2"/>
+            <path d="M126 168l-17 -26 6 24zM154 168l17 -26-6 24z" stroke-width="2.2" fill="#efe6d2"/>
+            <circle cx="134" cy="174" r="2.4" fill="#17171c" stroke="none"/>
+            <circle cx="147" cy="174" r="2.4" fill="#17171c" stroke="none"/>
+            <path d="M134 185c4 3 8 3 12 0" stroke-width="1.8"/>
+            <path d="M140 195v50M140 207l-28 12M140 207l28 10M140 245l-16 42M140 245l18 42" stroke-width="3.2"/>
+            <path d="M232 258L288 124" stroke-width="2.6"/>
+            <path d="M288 124l4 16 10 -10z" fill="#17171c" stroke-width="1.4"/>
+          </g>
+          <g stroke="#17171c" fill="none" stroke-linecap="round">
+            <circle cx="212" cy="214" r="15" stroke-width="2.6"/>
+            <path d="M203 201l2 -11 5 7 6 -10 6 10 5 -7 2 11z" fill="#c8961e" stroke-width="1.6"/>
+            <path d="M212 229v26M212 237l-16 10M212 237l16 10M212 255l-11 27M212 255l13 27" stroke-width="2.6"/>
+          </g>
+          <g stroke="#d9432c" stroke-width="2" fill="none" opacity=".9">
+            <path d="M250 148c5 -9 15 -5 15 4 0 -9 10 -13 15 -4M250 148l15 16 15 -16"/>
+          </g>
+        </svg>
+        <span class="idx">10</span>
+        <div class="say shout" style="left:36%;top:5%;max-width:34%">“THE END”</div>
+      </div>
+      <figcaption>
+        <p class="en">The goblin comes back alone, beats the dragon, and walks Fiona out of the castle. Happily ever after.</p>
+        <p class="zh">哥布林独自折返，打败火龙，把 Fiona 带出城堡，从此幸福生活。</p>
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <div class="tail">
+    <div>
+      <h2>这份样张的视觉方向</h2>
+      <p>纸感底 + 墨线火柴人与线描动物 + 粗黑分格框 + 双色油墨（墨黑 / 火红）。字幕放格下，英文在上、中文在下，可一键关掉中文做纯英文阅读。</p>
+      <p>角色沿用游戏里的线条语言：圆头火柴人、方块脸国王、尖耳哥布林、长耳线描驴、盘绕的火龙。对话框只放英文原话，适合拿来练口语复述。</p>
+      <p>下一步：把你写好的故事发我（中英混杂也行，笑点原样保留），我按同一套分格重画，并补上每格的英文台词和中文注释。</p>
+    </div>
+    <div class="links">
+      <a href="https://hzs-max.github.io/fire-color-life/" target="_blank" rel="noopener">玩故事版游戏 / Play the game</a>
+      <a href="https://hzs-max.github.io/" target="_blank" rel="noopener">回个人主页 / Profile</a>
+      <a href="https://hzs-max.github.io/picas/" target="_blank" rel="noopener">PiCas 英语 APP</a>
+    </div>
+  </div>
+
+  <div class="credit">
+    <span>Picas Studio · 火彩人生漫画 · v0.2 样张</span>
+    <span>10 panels · EN + 中文注释</span>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="放大阅读">
+  <button class="close" type="button">关闭 / CLOSE</button>
+  <div class="box"></div>
+</div>
+
+<script>
+(function(){
+  var body = document.body;
+
+  var zhBtn = document.getElementById('zhBtn');
+  zhBtn.addEventListener('click', function(){
+    body.classList.toggle('zh-off');
+    var off = body.classList.contains('zh-off');
+    zhBtn.setAttribute('aria-pressed', String(!off));
+    zhBtn.textContent = off ? '中文注释 关' : '中文注释 开';
+  });
+
+  var printBtn = document.getElementById('printBtn');
+  printBtn.addEventListener('click', function(){ window.print(); });
+
+  var lb = document.getElementById('lb');
+  var lbBox = lb.querySelector('.box');
+
+  function openPanel(p){
+    var art = p.querySelector('.art').cloneNode(true);
+    var cap = p.querySelector('figcaption').cloneNode(true);
+    cap.className = 'cap';
+    lbBox.innerHTML = '';
+    lbBox.appendChild(art);
+    lbBox.appendChild(cap);
+    lb.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function closePanel(){
+    lb.classList.remove('on');
+    document.documentElement.style.overflow = '';
+    lbBox.innerHTML = '';
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.panel'), function(p, i){
+    p.setAttribute('tabindex', '0');
+    p.setAttribute('role', 'button');
+    p.setAttribute('aria-label', '放大第 ' + (i + 1) + ' 格');
+    p.addEventListener('click', function(){ openPanel(p); });
+    p.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPanel(p); }
+    });
+  });
+
+  lb.addEventListener('click', function(e){
+    if(e.target === lb || e.target.classList.contains('close')) closePanel();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closePanel();
+  });
+})();
+</script>
+</body>
+</html>
