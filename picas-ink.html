@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiCas 墨线版 · The Ink Phone</title>
+<meta name="description" content="PiCas 看图学英语——装在手绘手机里的墨线版。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5efdf'/%3E%3Crect x='9' y='4' width='14' height='24' rx='4' fill='none' stroke='%2317171c' stroke-width='2'/%3E%3Ccircle cx='16' cy='24' r='1.6' fill='%23d9432c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Special+Elite&display=swap">
+<style>
+:root{
+  --paper:#f5efdf;--paper2:#efe6d2;--panel:#fffdf6;
+  --ink:#17171c;--ink2:#4a4854;--muted:#7d7768;
+  --fire:#d9432c;--gold:#b9841c;--sage:#6f7a3c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.68;font-size:15.5px;
+  background-image:radial-gradient(circle at 8% -6%,rgba(217,67,44,.07),transparent 50%),
+    radial-gradient(circle at 102% 74%,rgba(111,122,60,.08),transparent 54%);
+  background-attachment:fixed;overflow-x:hidden;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;width:100%}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:60;background:rgba(245,239,223,.93);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Special Elite",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.brand .seal{width:28px;height:28px;border:2px solid var(--ink);display:grid;place-items:center;background:var(--panel);box-shadow:2px 2px 0 var(--ink)}
+.brand .seal svg{width:17px;height:17px;display:block}
+.nav-links{display:flex;gap:13px;font-size:12px;font-weight:500;color:var(--ink2)}
+.nav-links a:hover{color:var(--fire)}
+
+/* stage */
+.stage{padding-top:26px;padding-bottom:34px;display:grid;grid-template-columns:1fr;gap:26px;align-items:center;flex:1}
+.kicker{font-family:"Special Elite",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,7.2vw,52px);line-height:1.04;letter-spacing:-.02em;margin:8px 0 6px}
+h1 em{font-style:normal;color:var(--fire)}
+.zh{font-family:"Noto Serif SC",serif;font-weight:700;font-size:14px;letter-spacing:.2em;color:var(--ink2);margin-bottom:12px}
+.lead{font-size:14px;color:var(--ink2);max-width:46ch}
+.lead+.lead{margin-top:8px}
+
+.tips{list-style:none;margin:18px 0 0;display:flex;flex-direction:column;gap:9px}
+.tips li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink2)}
+.tips svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
+.tips b{color:var(--ink)}
+
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--panel);padding:9px 15px;font-size:12.5px;font-weight:700;box-shadow:4px 4px 0 var(--ink);transition:.13s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.ghost{border-style:dashed;box-shadow:none;font-weight:500}
+.btn.ghost:hover{background:var(--paper2);transform:none}
+
+/* phone */
+.phone-wrap{justify-self:center;position:relative;width:min(404px,88vw)}
+.phone{
+  position:relative;border:3px solid var(--ink);border-radius:42px;background:var(--paper2);
+  box-shadow:10px 10px 0 rgba(23,23,28,.85);padding:11px;
+}
+.phone:before{content:"";position:absolute;left:50%;top:5px;transform:translateX(-50%);width:74px;height:7px;border:2px solid var(--ink);border-radius:99px;background:var(--ink);opacity:.85;z-index:3}
+.screen{
+  position:relative;border:2px solid var(--ink);border-radius:31px;overflow:hidden;background:#fffdf6;
+  height:min(76vh,660px);
+}
+.screen iframe{display:block;width:100%;height:100%;border:0;background:#fffdf6}
+.screen .fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:26px;font-size:12.5px;color:var(--muted)}
+.cue{position:absolute;right:-14px;top:56%;width:36px;height:36px;transform:rotate(12deg);pointer-events:none}
+
+/* paper tape on the corner */
+.tape{position:absolute;left:-18px;top:-14px;width:92px;height:26px;background:rgba(217,67,44,.16);border:1.5px dashed rgba(23,23,28,.28);transform:rotate(-8deg);pointer-events:none}
+
+.note{margin-top:26px;border:2px solid var(--ink);border-left:8px solid var(--fire);background:var(--panel);box-shadow:5px 5px 0 rgba(23,23,28,.8);padding:12px 14px;font-size:12px;color:var(--ink2)}
+.note b{color:var(--ink)}
+
+.foot{border-top:2px solid var(--ink);padding-top:14px;padding-bottom:30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:26px}
+
+@media(min-width:900px){
+  .stage{grid-template-columns:1fr 1fr;gap:40px;padding-top:38px}
+  .screen{height:660px}
+}
+@media(max-width:560px){
+  .nav-links{gap:10px;font-size:11.5px}
+  .brand .txt{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a href="https://hzs-max.github.io/picas.html" class="brand" aria-label="Back to PiCas cover">
+      <span class="seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#17171c" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="14" r="1.4" fill="#d9432c" stroke="none"/><path d="M8 7l2-3h4l2 3"/></svg>
+      </span>
+      <span class="txt">PiCas · 墨线版 / Ink</span>
+    </a>
+    <div class="nav-links">
+      <a href="https://hzs-max.github.io/picas.html">封面</a>
+      <a href="https://hzs-max.github.io/picas/" target="_blank" rel="noopener">原版</a>
+      <a href="https://hzs-max.github.io/">主页</a>
+    </div>
+  </div>
+</nav>
+
+<main class="stage wrap">
+  <div>
+    <div class="kicker">The ink phone <span style="color:var(--fire)">/</span> No.02 — 2026</div>
+    <h1>让 PiCas<br>住进<em>手绘手机</em></h1>
+    <p class="zh">墨 线 版</p>
+    <p class="lead">The app keeps its own engine — twenty megabytes of scenes and lessons — but it now sits inside a phone drawn in ink, on paper.</p>
+    <p class="lead">应用本体不动：那 10 个漫画场景、词汇、口语和测验都还在。变的只是它被装进一台手绘的手机，放在纸上。</p>
+
+    <ul class="tips">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#17171c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 4"/></svg>
+        <span><b>直接在这一页用</b> · 右边就是真应用，点、滑、做题都行 / the live app, right here</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#17171c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-5"/></svg>
+        <span><b>数据仍存在本机</b> · 进度、生词都在你自己的设备 / your progress stays on your device</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#17171c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17V7h10M7 7l10 10"/><path d="M3 21h4"/></svg>
+        <span><b>手机端更顺</b> · 想全屏就点下面的按钮 / tap full screen on mobile</span>
+      </li>
+    </ul>
+
+    <div class="cta">
+      <a href="https://hzs-max.github.io/picas/" target="_blank" rel="noopener" class="btn solid">全屏打开 / Full screen
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="https://hzs-max.github.io/picas.html" class="btn">回封面 / Cover</a>
+    </div>
+  </div>
+
+  <div class="phone-wrap">
+    <span class="tape" aria-hidden="true"></span>
+    <div class="phone">
+      <div class="screen">
+        <iframe id="app" src="https://hzs-max.github.io/picas/" title="PiCas app" allow="autoplay; fullscreen"></iframe>
+        <div class="fallback" id="fb">应用没加载出来？<br>点上面的「全屏打开」。<br><br>The app did not load —<br>use “Full screen” above.</div>
+      </div>
+    </div>
+    <svg class="cue" viewBox="0 0 34 34" aria-hidden="true">
+      <path d="M6 3v20l5-5 3 7 5-2-3-6h8z" fill="#fffdf6" stroke="#17171c" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</main>
+
+<div class="wrap">
+  <div class="note">
+    <b>为什么不做「换皮」而是「装壳」？/ Why a shell, not a reskin?</b><br>
+    原应用是一个 853KB 的单文件，10 个场景的插图都以内嵌数据存在里面，整份改写等于重画全部场景、还会丢数据。装壳只加一层，什么都不会丢；纸感底色已通过同源样式注入到里面，不需要改原文件。
+    <br><br>
+    The original is a single 853 KB file with every scene image embedded as data; rewriting it would mean redrawing all ten scenes and risking data loss. This shell adds a layer, loses nothing, and bleeds the paper tone into the app via same-origin styling — the original file stays untouched.
+  </div>
+</div>
+
+<footer class="foot wrap">
+  <span>© 2026 高忠帅 · PiCas</span>
+  <span>Ink shell · 墨线外壳</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var frame = document.getElementById('app');
+  var fb = document.getElementById('fb');
+
+  /* 纸感注入：同源时把应用底色改成纸色，边框改细墨线。
+     跨域/失败时静默跳过，不影响应用本身。 */
+  function ink(){
+    try{
+      var d = frame.contentDocument;
+      if(!d || !d.head) return;
+      var s = d.createElement('style');
+      s.setAttribute('data-ink','1');
+      s.textContent =
+        "html,body{background:#f5efdf !important;background-image:none !important;}" +
+        "body{color:#17171c;}" +
+        "*{scrollbar-width:thin;}" +
+        "::selection{background:#d9432c;color:#f5efdf;}";
+      d.head.appendChild(s);
+    }catch(e){ /* cross-origin: ignore */ }
+  }
+
+  frame.addEventListener('load', function(){
+    fb.style.display = 'none';
+    ink();
+  });
+
+  /* 若 2.5 秒后应用仍为空，提示全屏打开 */
+  setTimeout(function(){
+    try{
+      var d = frame.contentDocument;
+      var t = d && d.body ? d.body.innerText.trim() : '';
+      if(!t) fb.style.display = 'grid';
+    }catch(e){ /* ignore */ }
+  }, 2500);
+})();
+</script>
+</body>
+</html>
