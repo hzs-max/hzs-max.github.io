@@ -197,15 +197,6 @@ h1 em{font-style:normal;color:var(--fire)}
     fb.style.display = 'none';
     ink();
   });
-
-  /* 若 2.5 秒后应用仍为空，提示全屏打开 */
-  setTimeout(function(){
-    try{
-      var d = frame.contentDocument;
-      var t = d && d.body ? d.body.innerText.trim() : '';
-      if(!t) fb.style.display = 'grid';
-    }catch(e){ /* ignore */ }
-  }, 2500);
 })();
 </script>
 </body>
