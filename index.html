@@ -45,7 +45,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 /* ---------- shared type ---------- */
 .kicker{font-family:"Special Elite",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.sec{padding:52px 0;position:relative}
+.sec{padding-top:52px;padding-bottom:52px;position:relative}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;border-bottom:2px solid var(--ink);padding-bottom:10px;flex-wrap:wrap}
 .sec-head h2{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:clamp(24px,4vw,34px);line-height:1.1;letter-spacing:-.01em}
 .sec-head h2 span{display:block;font-family:"Special Elite",monospace;font-size:10.5px;letter-spacing:.2em;color:var(--muted);font-weight:400;margin-top:5px;text-transform:uppercase}
@@ -55,7 +55,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .tag{display:inline-block;font-family:"Special Elite",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid var(--ink);padding:1px 6px;margin-right:6px;vertical-align:2px}
 
 /* ---------- hero ---------- */
-.hero{padding:40px 0 30px;position:relative}
+.hero{padding-top:40px;padding-bottom:30px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
 .hero h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(36px,7.4vw,62px);line-height:1.02;letter-spacing:-.02em;margin:10px 0 4px}
 .hero h1 em{font-style:normal;color:var(--fire)}
@@ -76,7 +76,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .portrait{width:100%;display:block;cursor:pointer;background:var(--panel);border:2px solid var(--ink);border-radius:50%;box-shadow:8px 8px 0 rgba(23,23,28,.85);transition:transform .18s ease}
 .portrait:hover{transform:rotate(-1.2deg) translateY(-2px)}
 .portrait:active{transform:scale(.985)}
-.portrait .mood{display:none}
+.portrait .mood{display:none;animation:pop .26s ease both}
 .portrait.m-normal #p-normal,.portrait.m-happy #p-happy,.portrait.m-surprised #p-surprised,.portrait.m-wink #p-wink{display:block}
 .bubble{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--panel);border:2px solid var(--ink);border-radius:14px;padding:6px 12px;text-align:center;white-space:nowrap;box-shadow:3px 3px 0 rgba(23,23,28,.75);z-index:3}
 .bubble b{display:block;font-size:12px;line-height:1.3}
@@ -86,6 +86,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 @keyframes tap{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(8deg)}}
 .float{animation:float 4s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pop{0%{opacity:.25;transform:translateY(3px) scale(.94)}100%{opacity:1;transform:none}}
 
 /* ---------- about ---------- */
 .about-grid{display:grid;grid-template-columns:1fr;gap:22px}
@@ -150,7 +151,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .ccard .val{font-size:14px;font-weight:700;word-break:break-all}
 
 /* ---------- foot ---------- */
-.foot{border-top:2px solid var(--ink);margin-top:30px;padding:18px 0 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.foot{border-top:2px solid var(--ink);margin-top:30px;padding-top:18px;padding-bottom:40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:200;background:rgba(18,17,22,.93);display:flex;align-items:center;justify-content:center;padding:22px}
@@ -180,7 +181,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .proj-grid{grid-template-columns:repeat(3,1fr)}
   .skill-grid{grid-template-columns:repeat(3,1fr)}
   .media-grid{grid-template-columns:repeat(4,1fr)}
-  .sec{padding:64px 0}
+  .sec{padding-top:64px;padding-bottom:64px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -248,31 +249,22 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         <button type="button" class="portrait m-normal" id="avatar" aria-label="Hand-drawn portrait of Zhongshuai G. Touch my head to change my expression.">
           <svg viewBox="0 0 300 300" role="img" aria-hidden="true">
             <circle cx="150" cy="150" r="149" fill="#fffdf6"/>
-            <!-- 网点 -->
             <g stroke="#17171c" stroke-width="1.1" opacity=".18">
               <circle cx="46" cy="70" r="1"/><circle cx="62" cy="52" r="1"/><circle cx="80" cy="80" r="1"/>
               <circle cx="240" cy="66" r="1"/><circle cx="258" cy="86" r="1"/><circle cx="226" cy="44" r="1"/>
               <circle cx="52" cy="230" r="1"/><circle cx="72" cy="250" r="1"/><circle cx="248" cy="238" r="1"/>
             </g>
-            <!-- 肩 -->
             <path d="M92 300c6-38 26-56 58-56s52 18 58 56" fill="#f0e4c8" stroke="#17171c" stroke-width="3.4"/>
             <path d="M136 246l14 14 14-14" fill="none" stroke="#17171c" stroke-width="3"/>
             <path d="M150 260v40" stroke="#17171c" stroke-width="2.4"/>
-            <!-- 脖子 -->
             <path d="M136 224v26M164 224v26" stroke="#17171c" stroke-width="3.2"/>
-            <!-- 耳朵 -->
             <path d="M92 140c-10-2-16 6-12 16 3 8 10 10 15 6" fill="#f7e8cc" stroke="#17171c" stroke-width="3"/>
             <path d="M208 140c10-2 16 6 12 16-3 8-10 10-15 6" fill="#f7e8cc" stroke="#17171c" stroke-width="3"/>
-            <!-- 脸 -->
             <path d="M96 132c0-32 24-56 54-56s54 24 54 56v34c0 34-24 60-54 60s-54-26-54-60z" fill="#f7e8cc" stroke="#17171c" stroke-width="3.4"/>
-            <!-- 头发 -->
             <path d="M92 128c-4-38 22-64 58-64 34 0 60 24 58 62-6-20-14-30-26-34-16 8-38 10-58 2-14 6-26 16-32 34z" fill="#2b2438" stroke="#17171c" stroke-width="3"/>
             <path d="M118 74c10 8 26 12 44 10" stroke="#f7e8cc" stroke-width="2" fill="none" opacity=".7"/>
-            <!-- 眉 -->
             <path d="M116 126c8-4 16-4 23 0M161 126c8-4 16-4 23 0" stroke="#2b2438" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-            <!-- 腮红 -->
             <g fill="#e89a86" opacity=".38"><ellipse cx="117" cy="168" rx="11" ry="6"/><ellipse cx="183" cy="168" rx="11" ry="6"/></g>
-            <!-- 鼻 -->
             <path d="M150 148v14l-5 4" stroke="#17171c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
 
             <!-- mood: normal -->
@@ -282,20 +274,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
               <path d="M136 186c9 7 19 7 28 0" stroke="#b8342a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
             </g>
             <!-- mood: happy -->
-            <g class="mood" id="p-happy" style="display:none">
+            <g class="mood" id="p-happy">
               <path d="M119 146c5-8 12-8 17 0M164 146c5-8 12-8 17 0" stroke="#17171c" stroke-width="3" fill="none" stroke-linecap="round"/>
               <path d="M133 180c10 15 24 15 34 0-11 5-23 5-34 0z" fill="#b8342a" stroke="#17171c" stroke-width="2.4"/>
               <path d="M140 190c6 4 14 4 20 0" stroke="#e8857a" stroke-width="3" fill="none" stroke-linecap="round"/>
             </g>
             <!-- mood: surprised -->
-            <g class="mood" id="p-surprised" style="display:none">
+            <g class="mood" id="p-surprised">
               <circle cx="127" cy="143" r="6.4" fill="#17171c"/><circle cx="173" cy="143" r="6.4" fill="#17171c"/>
               <circle cx="129" cy="141" r="2" fill="#fff"/><circle cx="175" cy="141" r="2" fill="#fff"/>
               <path d="M120 122c5-5 11-5 16-2M164 120c5-3 11-3 16 2" stroke="#2b2438" stroke-width="2.8" fill="none" stroke-linecap="round"/>
               <ellipse cx="150" cy="188" rx="8" ry="10" fill="#b8342a" stroke="#17171c" stroke-width="2.2"/>
             </g>
             <!-- mood: wink -->
-            <g class="mood" id="p-wink" style="display:none">
+            <g class="mood" id="p-wink">
               <path d="M119 145c5-7 12-7 17 0" stroke="#17171c" stroke-width="3" fill="none" stroke-linecap="round"/>
               <circle cx="173" cy="143" r="4.6" fill="#17171c"/><circle cx="174.6" cy="141.4" r="1.5" fill="#fff"/>
               <path d="M136 185c10 9 20 7 28-2" stroke="#b8342a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
@@ -326,10 +318,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <figure class="desk rv">
         <svg viewBox="0 0 560 360" role="img" aria-label="Hand-drawn desk scene: laptop with code, a toy car, a game controller, a mug and a notebook">
           <rect width="560" height="360" fill="#efe6d2"/>
-          <!-- 桌面 -->
           <path d="M0 300h560" stroke="#17171c" stroke-width="3"/>
           <path d="M0 316h560M0 330h560" stroke="#17171c" stroke-width="1.2" opacity=".35"/>
-          <!-- 窗与外景 -->
           <g stroke="#17171c" fill="none" opacity=".85">
             <rect x="392" y="34" width="120" height="96" stroke-width="2.6"/>
             <path d="M452 34v96M392 82h120" stroke-width="1.6"/>
@@ -338,7 +328,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <g stroke="#b9841c" stroke-width="2" fill="none" opacity=".8">
             <path d="M410 120c8-22 16-30 26-34M432 120c4-16 10-24 18-28M470 120c6-18 14-26 22-28"/>
           </g>
-          <!-- 笔记本 -->
           <g stroke="#17171c" fill="none">
             <path d="M96 300l18-96h168l18 96z" fill="#fffdf6" stroke-width="3"/>
             <path d="M104 292l16-80h152l16 80z" fill="#2b2438" stroke-width="2"/>
@@ -350,13 +339,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
             </g>
             <path d="M78 300h240l-6 10H84z" fill="#f0e4c8" stroke-width="2.6"/>
           </g>
-          <!-- 马克杯 -->
           <g stroke="#17171c" fill="none">
             <path d="M330 258h44v34c0 8-6 12-22 12s-22-4-22-12z" fill="#fffdf6" stroke-width="2.8"/>
             <path d="M374 264c12 0 14 18 0 18" stroke-width="2.6"/>
             <path d="M340 250c-4-8 4-10 0-18M352 250c-4-8 4-10 0-18M364 250c-4-8 4-10 0-18" stroke="#7d7768" stroke-width="2"/>
           </g>
-          <!-- 小车 -->
           <g stroke="#17171c" fill="none">
             <path d="M34 296v-14l10-16h56l12 16v14z" fill="#e7dcc2" stroke-width="2.6"/>
             <path d="M48 266h20v14H40zM74 266h18l8 14H74z" fill="#fffdf6" stroke-width="2"/>
@@ -366,27 +353,23 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
             <circle cx="94" cy="298" r="3.4" fill="#17171c"/>
             <path d="M100 272h8M14 284h14" stroke-width="2"/>
           </g>
-          <!-- 游戏手柄 -->
           <g stroke="#17171c" fill="none">
             <path d="M228 296h64c10 0 14-8 10-16l-8-14c-4-8-12-8-18-4l-8 6h-18l-8-6c-6-4-14-4-18 4l-8 14c-4 8 0 16 10 16z" fill="#e7dcc2" stroke-width="2.8"/>
             <path d="M240 280h12M246 274v12" stroke-width="2.6"/>
             <circle cx="278" cy="276" r="3" fill="#d9432c" stroke="none"/>
             <circle cx="284" cy="284" r="3" fill="#17171c" stroke="none"/>
           </g>
-          <!-- 书 -->
           <g stroke="#17171c" fill="none">
             <path d="M420 300v-10h104v10z" fill="#e7dcc2" stroke-width="2.4"/>
             <path d="M424 290v-9h96v9z" fill="#fffdf6" stroke-width="2.2"/>
             <path d="M428 281v-8h88v8z" fill="#e7dcc2" stroke-width="2.2"/>
             <path d="M432 273l6-3 4 3 5-3 6 3" stroke-width="1.8"/>
           </g>
-          <!-- 植物 -->
           <g stroke="#17171c" fill="none">
             <path d="M498 300v-26h34v26z" fill="#e7dcc2" stroke-width="2.4"/>
             <path d="M515 274c-2-18-10-26-18-30M515 274c2-20 10-28 20-30M515 274c0-14 2-22 6-28" stroke="#6f7a3c" stroke-width="2.6"/>
             <path d="M497 244c-8-4-12 2-10 8 6 2 10 0 10-8zM533 244c8-4 12 2 10 8-6 2-10 0-10-8z" fill="#6f7a3c" stroke-width="1.8"/>
           </g>
-          <!-- 笔 -->
           <g stroke="#17171c" stroke-width="2.4" fill="none" stroke-linecap="round">
             <path d="M166 322l58-8"/><path d="M224 314l8-2-6 6z" fill="#17171c"/>
           </g>
@@ -410,13 +393,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <svg viewBox="0 0 340 210" role="img" aria-label="Hand-drawn camera taking a picture of a scene">
             <rect width="340" height="210" fill="#efe6d2"/>
             <g stroke="#17171c" fill="none" opacity=".55"><path d="M24 34h2M60 22h2M296 40h2M318 26h2M40 178h2M304 172h2"/></g>
-            <!-- 相片堆 -->
             <g stroke="#17171c" fill="#fffdf6">
               <rect x="26" y="96" width="86" height="66" stroke-width="2.4" transform="rotate(-7 69 129)"/>
               <path d="M38 148l22-26 14 16 10-10 16 20" stroke-width="2" fill="none" transform="rotate(-7 69 129)"/>
               <circle cx="96" cy="116" r="5" stroke-width="2" transform="rotate(-7 69 129)"/>
             </g>
-            <!-- 相机 -->
             <g stroke="#17171c" fill="none">
               <path d="M140 74h30l8-14h56l8 14h28c8 0 12 6 12 14v66c0 8-4 14-12 14H140c-8 0-12-6-12-14V88c0-8 4-14 12-14z" fill="#fffdf6" stroke-width="3"/>
               <circle cx="212" cy="116" r="34" fill="#e7dcc2" stroke-width="3"/>
@@ -426,11 +407,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
               <rect x="150" y="86" width="18" height="9" fill="#d9432c" stroke-width="2"/>
               <path d="M262 84h14" stroke-width="2.4"/>
             </g>
-            <!-- 闪光 -->
             <g stroke="#b9841c" stroke-width="2.4" fill="none">
               <path d="M266 44l4-12M280 52l10-8M288 66h12M250 38l-4-10"/>
             </g>
-            <!-- 对话泡泡（教学） -->
             <g stroke="#17171c" fill="#fffdf6">
               <path d="M42 34h96c6 0 10 4 10 10v26c0 6-4 10-10 10H70l-14 14V80H42c-6 0-10-4-10-10V44c0-6 4-10 10-10z" stroke-width="2.6"/>
             </g>
@@ -442,7 +421,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <h3>PiCas <span class="badge">Learning</span></h3>
           <p class="en">A picture-based English app for IELTS: funny daily-life cartoons, vocabulary, quizzes and speaking.</p>
           <p class="zh">看图学英语的雅思应用：搞笑生活漫画、词汇、测验与口语。</p>
-          <a class="go" href="https://hzs-max.github.io/picas/" target="_blank" rel="noopener">Open PiCas <span>→</span></a>
+          <a class="go" href="https://hzs-max.github.io/picas.html" target="_blank" rel="noopener">Open PiCas <span>→</span></a>
         </div>
       </article>
 
@@ -453,26 +432,21 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
             <rect width="340" height="210" fill="#efe6d2"/>
             <path d="M0 178h340" stroke="#17171c" stroke-width="3"/>
             <g stroke="#17171c" stroke-width="1" opacity=".3"><path d="M0 192h340M0 202h340"/></g>
-            <!-- 左火柴人 -->
             <g stroke="#17171c" stroke-width="3.4" fill="none" stroke-linecap="round">
               <circle cx="96" cy="88" r="14"/>
               <path d="M96 102v34M96 112l-20 12M96 112l22-8M96 136l-14 40M96 136l16 40"/>
               <path d="M76 124l-12 4" stroke-width="2.6"/>
             </g>
-            <!-- 拳 -->
             <circle cx="60" cy="128" r="7" fill="#d9432c" stroke="#17171c" stroke-width="2.4"/>
-            <!-- 右火柴人 -->
             <g stroke="#17171c" stroke-width="3.4" fill="none" stroke-linecap="round">
               <circle cx="248" cy="88" r="14"/>
               <path d="M248 102v34M248 112l-22 8M248 112l20-12M248 136l-14 40M248 136l16 40"/>
             </g>
-            <!-- 火 -->
             <g stroke="#d9432c" fill="#e8893a" stroke-width="2">
               <path d="M206 116c-12-6-24-4-30 6 8-2 12 2 14 8 2-8 8-10 16-14z"/>
               <path d="M196 100c-4-10 2-18 10-20-4 8 0 12 0 18z"/>
               <path d="M212 96c-8-8-6-18 2-24 0 10 6 14 4 22z"/>
             </g>
-            <!-- 情绪炸弹 -->
             <g stroke="#17171c" fill="#fffdf6">
               <path d="M160 40h48c6 0 10 4 10 10v20c0 6-4 10-10 10h-30l-12 12V80h-6c-6 0-10-4-10-10V50c0-6 4-10 10-10z" stroke-width="2.4"/>
             </g>
@@ -498,17 +472,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
               <rect x="166" y="24" width="148" height="72" stroke-width="2.6"/>
               <rect x="26" y="106" width="288" height="80" stroke-width="2.6"/>
             </g>
-            <!-- 格子1：城堡 -->
             <g stroke="#17171c" fill="none">
               <path d="M46 96V66h12V56h10v10h10V54h10v12h10V56h10v10h12v30" stroke-width="2"/>
               <path d="M84 96V80a7 7 0 0 1 14 0v16" stroke-width="1.8"/>
             </g>
-            <!-- 格子2：对话 -->
             <g stroke="#17171c" fill="none">
               <path d="M186 40h58c5 0 8 3 8 8v18c0 5-3 8-8 8h-34l-12 10V74h-12c-5 0-8-3-8-8V48c0-5 3-8 8-8z" stroke-width="2.2"/>
               <path d="M196 52h38M196 62h26" stroke-width="1.8" opacity=".6"/>
             </g>
-            <!-- 格子3：驴 -->
             <g stroke="#17171c" fill="none" stroke-linecap="round">
               <path d="M132 178v-14l-4-16M164 178v-14l-4-16" stroke-width="2.2"/>
               <path d="M114 150c0-14 14-20 28-20s26 8 26 20-10 14-24 14-30 0-30-14z" fill="#f7e8cc" stroke-width="2.6"/>
@@ -518,7 +489,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
               <path d="M166 110l-4-14 7 11zM172 110l3-14 2 12z" fill="#f7e8cc" stroke-width="2"/>
               <circle cx="170" cy="118" r="1.6" fill="#17171c"/>
             </g>
-            <!-- 网点 -->
             <g stroke="#17171c" opacity=".18"><path d="M40 118h2M60 118h2M80 118h2M100 118h2M120 118h2M140 118h2"/></g>
           </svg>
         </div>
