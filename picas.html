@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiCas — 看图学英语 · Picture English</title>
+<meta name="description" content="PiCas 高忠帅的看图学英语应用：手绘生活场景，一张图一句话，中英双语。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5efdf'/%3E%3Crect x='5' y='10' width='22' height='15' rx='3' fill='none' stroke='%2317171c' stroke-width='2'/%3E%3Ccircle cx='16' cy='17.5' r='4.4' fill='none' stroke='%2317171c' stroke-width='2'/%3E%3Ccircle cx='16' cy='17.5' r='1.7' fill='%23d9432c'/%3E%3Cpath d='M11 10l2-3h6l2 3' fill='none' stroke='%2317171c' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Special+Elite&display=swap">
+<style>
+:root{
+  --paper:#f5efdf;--paper2:#efe6d2;--panel:#fffdf6;
+  --ink:#17171c;--ink2:#4a4854;--muted:#7d7768;
+  --fire:#d9432c;--gold:#b9841c;--sage:#6f7a3c;--sky:#8fb8d6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.68;font-size:15.5px;
+  background-image:
+    radial-gradient(circle at 12% -4%,rgba(217,67,44,.07),transparent 52%),
+    radial-gradient(circle at 104% 70%,rgba(111,122,60,.08),transparent 55%);
+  background-attachment:fixed;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:60;background:rgba(245,239,223,.93);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Special Elite",monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+.brand .seal{width:30px;height:30px;border:2px solid var(--ink);display:grid;place-items:center;background:var(--panel);box-shadow:2px 2px 0 var(--ink)}
+.brand .seal svg{width:18px;height:18px;display:block}
+.nav-links{display:flex;gap:14px;font-size:12.5px;font-weight:500;color:var(--ink2)}
+.nav-links a:hover{color:var(--fire)}
+
+/* hero */
+.hero{padding-top:38px;padding-bottom:30px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
+.kicker{font-family:"Special Elite",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(50px,11vw,96px);line-height:.94;letter-spacing:-.03em;margin:8px 0 2px}
+h1 em{font-style:normal;color:var(--fire)}
+.h-zh{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(14px,2.6vw,17px);letter-spacing:.22em;color:var(--ink2);margin:12px 0 14px}
+.lead{font-size:14.5px;color:var(--ink2);max-width:44ch}
+.lead+.lead{margin-top:8px}
+.lead b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--panel);padding:10px 16px;font-size:13px;font-weight:700;box-shadow:4px 4px 0 var(--ink);transition:.13s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:#000}
+.btn.ghost{border-style:dashed;box-shadow:none;font-weight:500}
+.btn.ghost:hover{background:var(--paper2);transform:none}
+
+/* cover art */
+.cover{position:relative;border:2px solid var(--ink);background:var(--paper2);box-shadow:8px 8px 0 rgba(23,23,28,.85);overflow:hidden}
+.cover svg{display:block;width:100%;height:auto}
+.cover .stamp{position:absolute;left:10px;top:10px;font-family:"Special Elite",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid var(--ink);background:var(--panel);padding:2px 7px}
+
+/* sections */
+.sec{padding-top:44px;padding-bottom:44px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head h2{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(22px,3.8vw,30px);line-height:1.12;min-width:0;flex:1 1 auto}
+.sec-head h2 span{display:block;font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:400;margin-top:4px;text-transform:uppercase}
+.sec-num{font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.16em;color:var(--fire);flex:0 0 auto}
+
+/* method */
+.method{display:grid;grid-template-columns:1fr;gap:14px}
+.m-card{border:2px solid var(--ink);background:var(--panel);padding:15px 16px;box-shadow:4px 4px 0 rgba(23,23,28,.8);display:flex;gap:13px;align-items:flex-start}
+.m-card .ic{flex:0 0 44px;width:44px;height:44px}
+.m-card .ic svg{width:44px;height:44px;display:block}
+.m-card h3{font-size:15px;font-weight:700;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.m-card h3 em{font-style:normal;font-family:"Special Elite",monospace;font-size:9.5px;letter-spacing:.16em;color:var(--fire);border:1.5px solid var(--fire);padding:0 5px}
+.m-card p{font-size:12.5px;color:var(--ink2);margin-top:3px}
+
+/* scenes */
+.scenes{display:grid;grid-template-columns:1fr;gap:18px}
+.scene{border:2px solid var(--ink);background:var(--panel);box-shadow:6px 6px 0 rgba(23,23,28,.85);display:flex;flex-direction:column;transition:.16s}
+.scene:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 rgba(23,23,28,.85)}
+.scene .art{border-bottom:2px solid var(--ink);background:var(--paper2);overflow:hidden}
+.scene .art svg{display:block;width:100%;height:auto}
+.scene .body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.scene h3{font-family:"Noto Serif SC",serif;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.scene h3 span{font-family:"Special Elite",monospace;font-size:9px;letter-spacing:.14em;color:var(--muted);border:1.5px solid rgba(23,23,28,.4);padding:1px 6px}
+.words{display:flex;flex-wrap:wrap;gap:5px}
+.w{font-size:11px;padding:2px 8px;border:1.5px solid rgba(23,23,28,.5);border-radius:999px;color:var(--ink2)}
+.w b{font-weight:700;color:var(--ink)}
+.w.hot{border-color:var(--fire);color:var(--fire)}
+.say{font-size:13px;font-weight:700}
+.say+.zh{font-size:12px;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.step{border:2px solid var(--ink);background:var(--panel);padding:12px 12px 13px;box-shadow:4px 4px 0 rgba(23,23,28,.7);position:relative}
+.step .n{font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;color:var(--fire);display:block}
+.step h4{font-size:13.5px;font-weight:700;margin:2px 0 2px}
+.step p{font-size:11.5px;color:var(--muted);line-height:1.5}
+.step svg{position:absolute;right:10px;top:10px;width:22px;height:22px;opacity:.8}
+
+/* band */
+.band{margin-top:8px;border:2px solid var(--ink);border-left:8px solid var(--fire);background:var(--panel);box-shadow:6px 6px 0 rgba(23,23,28,.8);padding:18px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.band h3{font-family:"Noto Serif SC",serif;font-weight:900;font-size:19px}
+.band p{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+.foot{border-top:2px solid var(--ink);margin-top:34px;padding-top:16px;padding-bottom:40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.rv.on{opacity:1;transform:none}
+
+@media(min-width:700px){
+  .method{grid-template-columns:repeat(3,1fr)}
+  .scenes{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(5,1fr)}
+  .sec{padding-top:54px;padding-bottom:54px}
+}
+@media(min-width:900px){
+  .hero-grid{grid-template-columns:1.02fr .98fr;gap:36px}
+}
+@media(max-width:560px){
+  .nav-in{height:54px}
+  .bt{display:none}
+  .nav-links{gap:10px;font-size:11.5px}
+  .hero{padding-top:26px;padding-bottom:22px}
+  .sec-head h2 span{font-size:9px;letter-spacing:.14em}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a href="https://hzs-max.github.io/" class="brand" aria-label="Back to profile">
+      <span class="seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#17171c" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="14" r="1.4" fill="#d9432c" stroke="none"/><path d="M8 7l2-3h4l2 3"/></svg>
+      </span>
+      <span class="bt">PiCas · 看图学英语</span>
+    </a>
+    <div class="nav-links">
+      <a href="https://hzs-max.github.io/">主页 / Profile</a>
+      <a href="https://hzs-max.github.io/comic.html">漫画 / Comic</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Picture + Picasso <span style="color:var(--fire)">/</span> No.01 — 2026</div>
+        <h1>Pi<em>Cas</em></h1>
+        <p class="h-zh">看 图 学 英 语</p>
+        <p class="lead"><b>A picture you can talk about.</b> Every scene is a hand-drawn moment of ordinary life — the mug, the queue, the receipt. You describe it out loud, and the words stay.</p>
+        <p class="lead">一张图就是一句话的起点：手绘的日常场景，杯子、队列、小票。你先说出来，词才留得住。</p>
+        <div class="cta">
+          <a href="https://hzs-max.github.io/picas/" class="btn solid">进入应用 / Enter PiCas
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#scenes" class="btn">先看三张样张</a>
+          <a href="https://hzs-max.github.io/comic.html" class="btn ghost">读漫画</a>
+        </div>
+        <p class="kicker" style="margin-top:18px">Hand-drawn in ink · 墨线手绘 · EN / 中文</p>
+      </div>
+
+      <div class="cover rv">
+        <span class="stamp">Cover · 封面</span>
+        <svg viewBox="0 0 520 430" role="img" aria-label="手绘封面：一台相机对准街角的长椅、路灯和树，词语卡片从照片里飞出来">
+          <rect width="520" height="430" fill="#efe6d2"/>
+          <!-- 网点 -->
+          <g fill="#17171c" opacity=".14">
+            <circle cx="36" cy="30" r="1.2"/><circle cx="58" cy="44" r="1.2"/><circle cx="80" cy="26" r="1.2"/>
+            <circle cx="470" cy="392" r="1.2"/><circle cx="492" cy="374" r="1.2"/><circle cx="448" cy="406" r="1.2"/>
+          </g>
+
+          <!-- 画面框（照片） -->
+          <g transform="rotate(-2.4 300 150)">
+            <rect x="176" y="34" width="318" height="228" fill="#fffdf6" stroke="#17171c" stroke-width="3"/>
+            <rect x="188" y="46" width="294" height="204" fill="#f7f0dd" stroke="#17171c" stroke-width="1.4"/>
+            <!-- 地平线 -->
+            <path d="M188 208h294" stroke="#17171c" stroke-width="2"/>
+            <path d="M188 218h294M188 226h294" stroke="#17171c" stroke-width="1" opacity=".3"/>
+            <!-- 树 -->
+            <g stroke="#17171c" fill="none" stroke-linecap="round">
+              <path d="M236 208v-46" stroke-width="3"/>
+              <path d="M236 176l-14-16M236 188l16-18M236 200l-12-12" stroke-width="2.2"/>
+              <circle cx="236" cy="128" r="26" fill="#dfe4c6" stroke-width="2.4"/>
+              <circle cx="218" cy="140" r="17" fill="#dfe4c6" stroke-width="2.2"/>
+              <circle cx="254" cy="140" r="16" fill="#dfe4c6" stroke-width="2.2"/>
+            </g>
+            <!-- 路灯 -->
+            <g stroke="#17171c" fill="none" stroke-linecap="round">
+              <path d="M356 208v-92" stroke-width="3"/>
+              <path d="M356 116h34" stroke-width="2.6"/>
+              <path d="M390 116v14" stroke-width="2.4"/>
+              <path d="M378 130h24l-4 12h-16z" fill="#f6e2a6" stroke-width="2"/>
+              <path d="M370 208h-14M356 208h14" stroke-width="3"/>
+            </g>
+            <!-- 长椅 -->
+            <g stroke="#17171c" fill="none" stroke-linecap="round">
+              <path d="M272 208v-20h76v20M272 188h76" stroke-width="2.8"/>
+              <path d="M280 208v10M340 208v10" stroke-width="2.4"/>
+              <path d="M276 196h68" stroke-width="1.4" opacity=".6"/>
+              <path d="M292 188v-12M328 188v-12M292 176h36" stroke-width="2.4"/>
+            </g>
+            <!-- 鸟 -->
+            <g stroke="#17171c" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".8">
+              <path d="M410 78c4-5 8-5 11 0M424 78c4-5 8-5 11 0"/>
+            </g>
+          </g>
+
+          <!-- 相机 -->
+          <g stroke="#17171c" fill="none">
+            <path d="M52 316h132l14-24h44l14 24h18c10 0 16 8 16 18v50c0 10-6 18-16 18H52c-10 0-16-8-16-18v-50c0-10 6-18 16-18z" fill="#fffdf6" stroke-width="3.2"/>
+            <circle cx="152" cy="368" r="40" fill="#e7dcc2" stroke-width="3"/>
+            <circle cx="152" cy="368" r="26" fill="#2b2438" stroke-width="2.8"/>
+            <circle cx="152" cy="368" r="13" fill="#17171c"/>
+            <circle cx="143" cy="358" r="4.6" fill="#fffdf6" opacity=".85" stroke="none"/>
+            <rect x="62" y="330" width="20" height="10" fill="#d9432c" stroke-width="2"/>
+            <path d="M232 330h16" stroke-width="2.4"/>
+          </g>
+          <!-- 闪光 -->
+          <g stroke="#b9841c" stroke-width="2.6" fill="none" stroke-linecap="round">
+            <path d="M186 268l6-18M206 282l14-14M164 258l-12-12M222 258h18"/>
+          </g>
+
+          <!-- 词语卡 -->
+          <g transform="rotate(-7 404 268)">
+            <rect x="352" y="240" width="104" height="56" fill="#fffdf6" stroke="#17171c" stroke-width="2.6"/>
+            <text x="364" y="264" font-family="Special Elite,monospace" font-size="15" fill="#17171c">bench</text>
+            <text x="364" y="284" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#7d7768">长椅</text>
+          </g>
+          <g transform="rotate(6 320 300)">
+            <rect x="270" y="286" width="98" height="52" fill="#fffdf6" stroke="#17171c" stroke-width="2.6"/>
+            <text x="282" y="308" font-family="Special Elite,monospace" font-size="15" fill="#17171c">lamp</text>
+            <text x="282" y="327" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#7d7768">路灯</text>
+          </g>
+          <g transform="rotate(-3 466 350)">
+            <rect x="416" y="322" width="94" height="50" fill="#fffdf6" stroke="#17171c" stroke-width="2.6"/>
+            <text x="428" y="344" font-family="Special Elite,monospace" font-size="15" fill="#17171c">tree</text>
+            <text x="428" y="362" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#7d7768">树</text>
+          </g>
+          <!-- 指向虚线 -->
+          <g stroke="#d9432c" stroke-width="1.8" fill="none" stroke-dasharray="5 5" opacity=".8">
+            <path d="M214 286l46 -6"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ METHOD ============ -->
+  <section class="sec wrap" id="method">
+    <div class="sec-head rv">
+      <h2>一张图怎么变成一句话<span>The method / 方法</span></h2>
+      <span class="sec-num">01</span>
+    </div>
+    <div class="method">
+      <div class="m-card rv">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <path d="M4 24c5-8 12-12 20-12s15 4 20 12c-5 8-12 12-20 12S9 32 4 24z" fill="#efe6d2"/>
+            <circle cx="24" cy="24" r="6.4" fill="#fffdf6"/>
+            <circle cx="24" cy="24" r="2.6" fill="#d9432c" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h3>看见 <em>LOOK</em></h3>
+          <p>先别查词。图里有什么？三个名词就够：mug、plate、window。</p>
+        </div>
+      </div>
+      <div class="m-card rv">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <path d="M6 10h36v22H22l-9 8v-8H6z" fill="#efe6d2"/>
+            <path d="M14 18h20M14 25h13" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <h3>说出 <em>SAY</em></h3>
+          <p>把名词连成一句话，用你现在的水平说，不追求漂亮，先追求说完。</p>
+        </div>
+      </div>
+      <div class="m-card rv">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <path d="M10 8h20l8 8v24H10z" fill="#efe6d2"/>
+            <path d="M30 8v9h8" stroke-width="2"/>
+            <path d="M16 24h14M16 30h10" stroke-width="2"/>
+            <path d="M32 34l3 3 5-6" stroke="#d9432c" stroke-width="2.2"/>
+          </svg>
+        </div>
+        <div>
+          <h3>留下 <em>KEEP</em></h3>
+          <p>只记这一张图里的词，截图存手机，第二天看着图复述一遍。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENES ============ -->
+  <section class="sec wrap" id="scenes">
+    <div class="sec-head rv">
+      <h2>三张样张场景<span>Sample scenes / 场景</span></h2>
+      <span class="sec-num">02</span>
+    </div>
+    <div class="scenes">
+
+      <!-- 早餐 -->
+      <article class="scene rv">
+        <div class="art">
+          <svg viewBox="0 0 340 210" role="img" aria-label="手绘早餐桌：马克杯、煎蛋吐司、手机和叉子">
+            <rect width="340" height="210" fill="#efe6d2"/>
+            <!-- 墙上挂画 + 时钟 -->
+            <g stroke="#17171c" fill="none" stroke-linejoin="round">
+              <rect x="28" y="34" width="72" height="54" fill="#fffdf6" stroke-width="2.4"/>
+              <path d="M32 84l20-18 14 12 12-9 18 15" stroke-width="1.8" opacity=".75"/>
+              <circle cx="78" cy="50" r="4.6" stroke-width="1.6"/>
+              <path d="M64 28v6M64 88v6" stroke-width="1.6" opacity=".5"/>
+              <circle cx="268" cy="56" r="19" fill="#fffdf6" stroke-width="2.6"/>
+              <path d="M268 44v12l9 5" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M268 37v-4M287 56h4M249 56h-4" stroke-width="1.6" opacity=".55"/>
+            </g>
+            <path d="M0 150h340" stroke="#17171c" stroke-width="3"/>
+            <path d="M0 162h340M0 172h340" stroke="#17171c" stroke-width="1" opacity=".3"/>
+            <!-- 盘子 + 蛋 + 吐司 -->
+            <g stroke="#17171c" fill="none">
+              <ellipse cx="126" cy="146" rx="62" ry="12" fill="#fffdf6" stroke-width="2.6"/>
+              <rect x="88" y="112" width="62" height="34" rx="4" fill="#e7dcc2" stroke-width="2.6"/>
+              <path d="M112 130c0-12 14-12 14 0 0-9 10-9 10 0 0 8-12 8-12 8s-12 0-12-8z" fill="#f6e2a6" stroke-width="2"/>
+              <circle cx="126" cy="128" r="6" fill="#e2a53a" stroke-width="2"/>
+            </g>
+            <!-- 马克杯 -->
+            <g stroke="#17171c" fill="none">
+              <path d="M206 108h44v30c0 8-6 12-22 12s-22-4-22-12z" fill="#fffdf6" stroke-width="2.8"/>
+              <path d="M250 114c12 0 13 17 0 17" stroke-width="2.6"/>
+              <path d="M216 100c-4-8 4-10 0-18M228 100c-4-8 4-10 0-18M240 100c-4-8 4-10 0-18" stroke="#7d7768" stroke-width="2"/>
+            </g>
+            <!-- 手机 -->
+            <g stroke="#17171c" fill="none">
+              <rect x="286" y="104" width="34" height="52" rx="5" fill="#fffdf6" stroke-width="2.6"/>
+              <path d="M292 114h22M292 122h16M292 130h20M292 138h12" stroke="#8fb8d6" stroke-width="2"/>
+              <circle cx="303" cy="150" r="2.4" fill="#d9432c" stroke="none"/>
+            </g>
+            <!-- 叉子 -->
+            <g stroke="#17171c" stroke-width="2.4" fill="none" stroke-linecap="round">
+              <path d="M46 118v40M40 118v12h12v-12M46 118v12"/>
+            </g>
+            <!-- 面包屑 -->
+            <g fill="#b9841c" opacity=".6"><circle cx="70" cy="146" r="1.6"/><circle cx="180" cy="152" r="1.4"/><circle cx="196" cy="144" r="1.2"/></g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>早餐桌上的英语 <span>01</span></h3>
+          <div class="words">
+            <span class="w"><b>mug</b> 马克杯</span>
+            <span class="w"><b>plate</b> 盘子</span>
+            <span class="w"><b>toast</b> 吐司</span>
+            <span class="w hot">steam</span>
+          </div>
+          <p class="say">“The egg sits on the toast, and the mug is still steaming.”</p>
+          <p class="zh">蛋在吐司上，杯子还在冒热气。</p>
+        </div>
+      </article>
+
+      <!-- 地铁 -->
+      <article class="scene rv">
+        <div class="art">
+          <svg viewBox="0 0 340 210" role="img" aria-label="手绘地铁车厢：站着的人、吊环扶手、车窗和手机">
+            <rect width="340" height="210" fill="#efe6d2"/>
+            <path d="M0 178h340" stroke="#17171c" stroke-width="3"/>
+            <!-- 车窗 -->
+            <g stroke="#17171c" fill="none">
+              <rect x="26" y="32" width="120" height="66" fill="#dfe8ee" stroke-width="2.6"/>
+              <path d="M86 32v66M26 65h120" stroke-width="1.4" opacity=".7"/>
+              <path d="M40 88c10-10 20-10 30 0" stroke="#8fb8d6" stroke-width="2"/>
+            </g>
+            <!-- 站牌 -->
+            <g stroke="#17171c" fill="none">
+              <rect x="168" y="40" width="106" height="30" fill="#fffdf6" stroke-width="2.4"/>
+              <text x="178" y="60" font-family="Special Elite,monospace" font-size="11" fill="#17171c">NEXT STOP</text>
+            </g>
+            <!-- 扶手杆 + 吊环 -->
+            <g stroke="#17171c" fill="none" stroke-linecap="round">
+              <path d="M20 24h250" stroke-width="3.4"/>
+              <path d="M230 24v22" stroke-width="2.4"/>
+              <ellipse cx="230" cy="56" rx="11" ry="10" stroke-width="2.4" fill="#fffdf6"/>
+              <path d="M60 24v14M60 38v6" stroke-width="2.2"/>
+            </g>
+            <!-- 站着的乘客（火柴人，带包） -->
+            <g stroke="#17171c" stroke-width="3.2" fill="none" stroke-linecap="round">
+              <circle cx="126" cy="82" r="13"/>
+              <path d="M126 95v42M126 104l-16 14M126 104l18 6M126 137l-12 40M126 137l13 40"/>
+            </g>
+            <g stroke="#17171c" fill="none">
+              <rect x="96" y="108" width="22" height="26" rx="3" fill="#e7dcc2" stroke-width="2.2"/>
+              <path d="M118 112l4 6" stroke-width="2"/>
+              <rect x="146" y="100" width="12" height="18" rx="2" fill="#fffdf6" stroke-width="2"/>
+            </g>
+            <!-- 坐着的人 -->
+            <g stroke="#17171c" stroke-width="3" fill="none" stroke-linecap="round">
+              <circle cx="272" cy="112" r="11"/>
+              <path d="M272 123v22M272 130l-16 6M272 130l16 6M272 145l-12 16M272 145l14 16"/>
+            </g>
+            <g stroke="#17171c" fill="none">
+              <path d="M240 164h64" stroke-width="2.8"/>
+              <path d="M248 164v14M296 164v14" stroke-width="2.4"/>
+            </g>
+            <!-- 动态线 -->
+            <g stroke="#17171c" stroke-width="1.6" opacity=".35">
+              <path d="M40 120h40M40 132h26M300 88h18M300 96h12"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>早高峰地铁 <span>02</span></h3>
+          <div class="words">
+            <span class="w"><b>strap</b> 吊环</span>
+            <span class="w"><b>carriage</b> 车厢</span>
+            <span class="w hot">packed</span>
+          </div>
+          <p class="say">“The carriage is packed, so I hold the strap with one hand.”</p>
+          <p class="zh">车厢挤满了人，我一只手抓着吊环。</p>
+        </div>
+      </article>
+
+      <!-- 便利店 -->
+      <article class="scene rv">
+        <div class="art">
+          <svg viewBox="0 0 340 210" role="img" aria-label="手绘便利店：货架、店员、小票和扫码枪">
+            <rect width="340" height="210" fill="#efe6d2"/>
+            <path d="M0 182h340" stroke="#17171c" stroke-width="3"/>
+            <!-- 吊灯 + OPEN 牌 -->
+            <g stroke="#17171c" fill="none" stroke-linejoin="round">
+              <path d="M256 0v12" stroke-width="2"/>
+              <path d="M238 12h36l-7 15h-22z" fill="#f6e2a6" stroke-width="2.2"/>
+              <path d="M248 27l-3 7M264 27l3 7" stroke-width="1.4" opacity=".5"/>
+              <path d="M180 14v12" stroke-width="1.8"/>
+              <rect x="166" y="26" width="58" height="20" fill="#fffdf6" stroke-width="2.2"/>
+              <text x="174" y="40" font-family="Special Elite,monospace" font-size="10" fill="#d9432c">OPEN</text>
+            </g>
+            <g stroke="#17171c" fill="none">
+              <rect x="16" y="30" width="132" height="140" fill="#fffdf6" stroke-width="2.6"/>
+              <path d="M16 76h132M16 122h132" stroke-width="2.4"/>
+              <g fill="#e7dcc2" stroke-width="1.8">
+                <rect x="26" y="44" width="16" height="26"/><rect x="46" y="46" width="14" height="24"/>
+                <rect x="64" y="42" width="18" height="28"/><rect x="86" y="48" width="12" height="22"/>
+                <rect x="102" y="44" width="16" height="26"/><rect x="122" y="46" width="14" height="24"/>
+              </g>
+              <g fill="#dfe8ee" stroke-width="1.8">
+                <rect x="26" y="88" width="14" height="30"/><rect x="44" y="90" width="16" height="28"/>
+                <rect x="66" y="86" width="12" height="32"/><rect x="84" y="92" width="18" height="26"/>
+                <rect x="108" y="88" width="14" height="30"/>
+              </g>
+              <g fill="#e7dcc2" stroke-width="1.8">
+                <rect x="26" y="134" width="18" height="30"/><rect x="50" y="136" width="14" height="28"/>
+                <rect x="70" y="132" width="16" height="32"/>
+              </g>
+              <path d="M16 182v-12h132v12" stroke-width="2.2" fill="#efe6d2"/>
+            </g>
+            <!-- 收银台 -->
+            <g stroke="#17171c" fill="none">
+              <path d="M170 182v-34h150v34" fill="#e7dcc2" stroke-width="3"/>
+              <path d="M170 148h150" stroke-width="2.6"/>
+              <rect x="196" y="120" width="40" height="28" rx="3" fill="#fffdf6" stroke-width="2.4"/>
+              <path d="M204 130h24M204 138h16" stroke="#8fb8d6" stroke-width="2"/>
+              <path d="M248 132l14-10 4 6-14 10z" fill="#fffdf6" stroke-width="2"/>
+            </g>
+            <!-- 店员 -->
+            <g stroke="#17171c" stroke-width="3" fill="none" stroke-linecap="round">
+              <circle cx="296" cy="86" r="12"/>
+              <path d="M296 98v30M296 106l-20 8M296 106l16 12M296 128l-10 20M296 128l10 20"/>
+              <path d="M284 70h24" stroke-width="2.4"/>
+            </g>
+            <!-- 小票 -->
+            <g stroke="#17171c" fill="#fffdf6">
+              <path d="M182 150l26-6 3 22-26 6z" stroke-width="2"/>
+            </g>
+            <g stroke="#17171c" stroke-width="1.2" opacity=".55">
+              <path d="M188 156l16-4M189 162l14-3"/>
+            </g>
+            <!-- 篮筐 -->
+            <g stroke="#17171c" fill="none">
+              <path d="M300 168h30l-4 14h-22z" fill="#e7dcc2" stroke-width="2.2"/>
+              <path d="M306 168l4-8M318 168l-2-8" stroke-width="1.8"/>
+            </g>
+            <!-- 价签 -->
+            <g stroke="#17171c" fill="none">
+              <rect x="112" y="86" width="22" height="12" fill="#fffdf6" stroke-width="1.6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>便利店结账 <span>03</span></h3>
+          <div class="words">
+            <span class="w"><b>shelf</b> 货架</span>
+            <span class="w"><b>receipt</b> 小票</span>
+            <span class="w"><b>change</b> 零钱</span>
+            <span class="w hot">tap to pay</span>
+          </div>
+          <p class="say">“I tapped my phone to pay and asked for the receipt.”</p>
+          <p class="zh">我刷手机付了钱，又要了一张小票。</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ STEPS ============ -->
+  <section class="sec wrap" id="how">
+    <div class="sec-head rv">
+      <h2>一节课走五步<span>How a lesson runs / 流程</span></h2>
+      <span class="sec-num">03</span>
+    </div>
+    <div class="steps">
+      <div class="step rv">
+        <span class="n">STEP 01</span>
+        <h4>看图 Look</h4>
+        <p>十秒，只看不查。</p>
+      </div>
+      <div class="step rv">
+        <span class="n">STEP 02</span>
+        <h4>点词 Tap</h4>
+        <p>点图上物件，出词和音标。</p>
+      </div>
+      <div class="step rv">
+        <span class="n">STEP 03</span>
+        <h4>造句 Build</h4>
+        <p>把词拖成一句话。</p>
+      </div>
+      <div class="step rv">
+        <span class="n">STEP 04</span>
+        <h4>录音 Speak</h4>
+        <p>说出来，对比参考音。</p>
+      </div>
+      <div class="step rv">
+        <span class="n">STEP 05</span>
+        <h4>复述 Retell</h4>
+        <p>关掉字幕，再讲一遍。</p>
+      </div>
+    </div>
+
+    <div class="band rv">
+      <div>
+        <h3>今天就从一张图开始</h3>
+        <p>应用直接跑在浏览器里，手机也能开 · runs in your browser, phone friendly</p>
+      </div>
+      <a href="https://hzs-max.github.io/picas/" class="btn solid">进入 PiCas
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot wrap">
+    <span>© 2026 高忠帅 · PiCas</span>
+    <span>Picture English · 看图学英语</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var els = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+    Array.prototype.forEach.call(els, function(el){ io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(els, function(el){ el.classList.add('on'); });
+  }
+})();
+</script>
+</body>
+</html>
