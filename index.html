@@ -1,1956 +1,943 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zhongshuai G — Portfolio</title>
-  <meta name="description" content="Personal portfolio of Zhongshuai G — automotive software, pixel games, and AI." />
-  <style>
-    /* ===== CSS Variables ===== */
-    :root {
-      --bg: #FFF8EE;
-      --card: #FFFFFF;
-      --primary: #2A9D8F;
-      --primary-dark: #21867A;
-      --primary-light: #E6F5F2;
-      --accent: #E76F51;
-      --accent-dark: #D85A3B;
-      --accent-light: #FDE8E1;
-      --text: #2D2A26;
-      --text-muted: #7A7368;
-      --border: #EDE3D3;
-      --shadow: 0 4px 20px rgba(45, 42, 38, 0.06);
-      --shadow-lg: 0 8px 30px rgba(45, 42, 38, 0.1);
-      --radius: 16px;
-      --radius-sm: 12px;
-      --radius-pill: 999px;
-    }
-
-    /* ===== Reset & Base ===== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 80px;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    /* ===== Utility Classes ===== */
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .section {
-      padding: 80px 0;
-    }
-
-    .section-title {
-      font-size: 28px;
-      font-weight: 700;
-      margin-bottom: 32px;
-      position: relative;
-      padding-left: 14px;
-    }
-
-    .section-title::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 6px;
-      bottom: 6px;
-      width: 4px;
-      border-radius: 2px;
-      background: linear-gradient(180deg, var(--primary), var(--accent));
-    }
-
-    .section-title-en {
-      font-size: 15px;
-      color: var(--text-muted);
-      font-weight: 500;
-      display: block;
-      margin-top: 2px;
-    }
-
-    /* Language label pill */
-    .lang-label {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-      font-weight: 600;
-      margin-right: 8px;
-      vertical-align: middle;
-      letter-spacing: 0.3px;
-    }
-    .lang-label.en {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-    }
-    .lang-label.zh {
-      background: var(--accent-light);
-      color: var(--accent-dark);
-    }
-
-    /* Reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal.delay-1 { transition-delay: 0.1s; }
-    .reveal.delay-2 { transition-delay: 0.2s; }
-    .reveal.delay-3 { transition-delay: 0.3s; }
-    .reveal.delay-4 { transition-delay: 0.4s; }
-    .reveal.delay-5 { transition-delay: 0.5s; }
-
-    /* ===== Navigation ===== */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      transition: background-color 0.3s ease, backdrop-filter 0.3s ease,
-                  box-shadow 0.3s ease;
-      background: transparent;
-    }
-    .nav.scrolled {
-      background: rgba(255, 248, 238, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 1px 0 rgba(45, 42, 38, 0.06);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--text);
-    }
-    .nav-logo-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-      box-shadow: 0 2px 8px rgba(42, 157, 143, 0.3);
-    }
-
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 4px;
-      list-style: none;
-    }
-    .nav-links a {
-      display: block;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: color 0.2s ease, background-color 0.2s ease;
-    }
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--text);
-      background: rgba(42, 157, 143, 0.08);
-    }
-    .nav-links a:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    .nav-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      transition: background-color 0.2s ease;
-    }
-    .nav-toggle:hover { background: rgba(45, 42, 38, 0.06); }
-    .nav-toggle:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    .mobile-menu {
-      display: none;
-      position: absolute;
-      top: 64px;
-      left: 0;
-      right: 0;
-      background: var(--card);
-      box-shadow: var(--shadow-lg);
-      padding: 8px;
-      border-bottom-left-radius: var(--radius);
-      border-bottom-right-radius: var(--radius);
-    }
-    .mobile-menu.open { display: block; }
-    .mobile-menu a {
-      display: block;
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--text);
-    }
-    .mobile-menu a:hover,
-    .mobile-menu a:focus-visible {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-    }
-
-    /* ===== Hero ===== */
-    .hero {
-      padding: 60px 0 80px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: -100px;
-      right: -100px;
-      width: 400px;
-      height: 400px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(42, 157, 143, 0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      bottom: -50px;
-      left: -100px;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(231, 111, 81, 0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      display: flex;
-      flex-direction: column-reverse;
-      align-items: center;
-      gap: 40px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-content {
-      flex: 1;
-      text-align: center;
-    }
-    .hero-avatar-wrap {
-      flex-shrink: 0;
-    }
-
-    .hero-name {
-      font-size: 36px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 20px;
-      color: var(--text);
-      letter-spacing: -0.5px;
-    }
-    .hero-name span {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-
-    .hero-tagline {
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-    .hero-tagline.zh { margin-bottom: 24px; }
-
-    .hero-location {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-    }
-    .hero-location svg { flex-shrink: 0; }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px 24px;
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 600;
-      transition: transform 0.2s ease, box-shadow 0.2s ease,
-                  background-color 0.2s ease, color 0.2s ease;
-      white-space: nowrap;
-    }
-    .btn:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(42, 157, 143, 0.3);
-    }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(42, 157, 143, 0.35);
-    }
-    .btn-secondary {
-      background: var(--card);
-      color: var(--primary-dark);
-      border: 1.5px solid var(--primary);
-    }
-    .btn-secondary:hover {
-      background: var(--primary-light);
-      transform: translateY(-2px);
-    }
-    .btn-icon {
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border-radius: 50%;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text);
-      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-    .btn-icon:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-    .btn-icon:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    /* Avatar */
-    .hero-avatar {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
-      box-shadow: 0 8px 30px rgba(42, 157, 143, 0.15),
-                  0 0 0 6px rgba(255, 255, 255, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: float 3.5s ease-in-out infinite;
-      overflow: hidden;
-    }
-    .hero-avatar svg { width: 100%; height: 100%; }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    /* ===== About ===== */
-    .about-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 32px;
-      box-shadow: var(--shadow);
-    }
-    .about-card p {
-      margin-bottom: 18px;
-      color: var(--text);
-      font-size: 15px;
-      line-height: 1.8;
-    }
-    .about-card p:last-child { margin-bottom: 0; }
-
-    /* ===== Projects ===== */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    .project-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .project-thumb {
-      height: 140px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .project-thumb svg {
-      width: 70%;
-      max-height: 100px;
-    }
-
-    .project-body {
-      padding: 24px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .project-title {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .badge-accent {
-      background: var(--accent-light);
-      color: var(--accent-dark);
-    }
-
-    .project-desc {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-    .project-desc:last-of-type { margin-bottom: 18px; }
-
-    .project-footer {
-      margin-top: auto;
-      padding-top: 4px;
-    }
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--primary);
-      transition: gap 0.2s ease, color 0.2s ease;
-    }
-    .project-link:hover {
-      gap: 10px;
-      color: var(--primary-dark);
-    }
-    .project-link:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-      border-radius: 4px;
-    }
-    .project-link.disabled {
-      color: var(--text-muted);
-      cursor: default;
-      font-weight: 500;
-    }
-
-    /* ===== Skills ===== */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .skill-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .skill-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .skill-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .skill-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .skill-icon.teal { background: var(--primary-light); color: var(--primary); }
-    .skill-icon.accent { background: var(--accent-light); color: var(--accent); }
-    .skill-icon.sand { background: #F5EFE2; color: #A68B5B; }
-
-    .skill-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .skill-title-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-      display: block;
-    }
-
-    .skill-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .chip {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 500;
-      background: #F5F0E6;
-      color: var(--text);
-    }
-    .chip.teal { background: var(--primary-light); color: var(--primary-dark); }
-    .chip.accent { background: var(--accent-light); color: var(--accent-dark); }
-
-    .focus-card {
-      background: linear-gradient(135deg, var(--accent-light), #FFF1EB);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-    .focus-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--card);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(231, 111, 81, 0.15);
-    }
-    .focus-content h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-    .focus-content ul {
-      list-style: none;
-      font-size: 14px;
-      color: var(--text);
-    }
-    .focus-content li {
-      position: relative;
-      padding-left: 18px;
-      margin-bottom: 4px;
-    }
-    .focus-content li::before {
-      content: "✦";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-size: 10px;
-      top: 6px;
-    }
-
-    /* ===== Contact ===== */
-    .contact-intro {
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 36px;
-    }
-    .contact-intro p {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      line-height: 1.8;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .contact-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-      text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      display: block;
-    }
-    .contact-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-    }
-    .contact-card:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    .contact-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-    }
-    .contact-icon.teal { background: var(--primary); }
-    .contact-icon.dark { background: var(--text); }
-
-    .contact-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-    .contact-value {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      word-break: break-all;
-    }
-
-    .contact-footer-text {
-      text-align: center;
-      font-size: 14px;
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    /* ===== Footer ===== */
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    /* ===== Responsive: tablet ===== */
-    @media (min-width: 640px) {
-      .projects-grid { grid-template-columns: repeat(2, 1fr); }
-      .skills-grid { grid-template-columns: repeat(2, 1fr); }
-      .contact-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    /* ===== Responsive: desktop ===== */
-    @media (min-width: 768px) {
-      .section { padding: 100px 0; }
-      .section-title { font-size: 32px; }
-
-      .nav-links { display: flex; }
-      .nav-toggle { display: none; }
-      .mobile-menu { display: none !important; }
-
-      .hero { padding: 80px 0 100px; }
-      .hero-inner {
-        flex-direction: row;
-        gap: 60px;
-        text-align: left;
-      }
-      .hero-content { text-align: left; }
-      .hero-name { font-size: 52px; }
-      .hero-tagline { font-size: 17px; }
-      .hero-buttons { justify-content: flex-start; }
-      .hero-avatar { width: 240px; height: 240px; }
-
-      .about-card { padding: 40px; }
-      .about-card p { font-size: 16px; }
-      .hero-name-zh { font-size: 24px; }
-      .media-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    }
-
-    /* ===== Responsive: large desktop ===== */
-    @media (min-width: 1024px) {
-      .projects-grid { grid-template-columns: repeat(3, 1fr); }
-      .skills-grid { grid-template-columns: repeat(3, 1fr); }
-      .media-grid { grid-template-columns: repeat(4, 1fr); }
-      .hero-name { font-size: 56px; }
-    }
-
-    /* ===== Chinese name in hero ===== */
-    .hero-name-zh {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 6px;
-      margin: -8px 0 18px;
-    }
-
-    /* ===== Abstract art (hero) ===== */
-    .hero-art {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-    .art { position: absolute; }
-    .art-blob { top: 4%; left: 3%; width: 130px; animation: drift 9s ease-in-out infinite; }
-    .art-spiral { top: 8%; right: 6%; width: 72px; animation: spinSlow 22s linear infinite; }
-    .art-triangle { bottom: 16%; left: 8%; width: 56px; animation: drift2 11s ease-in-out infinite; }
-    .art-wave { bottom: 8%; right: 10%; width: 96px; animation: drift 10s ease-in-out infinite reverse; }
-    .art-plus-1 { top: 26%; left: 16%; width: 24px; animation: pulseSoft 3.2s ease-in-out infinite; }
-    .art-plus-2 { bottom: 28%; right: 22%; width: 18px; animation: pulseSoft 4s ease-in-out infinite; }
-    .art-dot-1 { top: 14%; left: 42%; width: 16px; animation: pulseSoft 3.6s ease-in-out infinite; }
-    .art-dot-2 { bottom: 22%; left: 38%; width: 12px; animation: pulseSoft 4.4s ease-in-out infinite; }
-    .art-dot-3 { top: 46%; right: 12%; width: 14px; animation: pulseSoft 3s ease-in-out infinite; }
-
-    @keyframes drift {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(14px, -16px) rotate(8deg); }
-    }
-    @keyframes drift2 {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(-14px, 12px) rotate(-10deg); }
-    }
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
-    @keyframes pulseSoft {
-      0%, 100% { opacity: 0.35; transform: scale(1); }
-      50% { opacity: 0.85; transform: scale(1.12); }
-    }
-
-    /* ===== Interactive avatar ===== */
-    .hero-avatar { cursor: pointer; }
-    .hero-avatar .expr { display: none; }
-    .hero-avatar.mood-normal #expr-normal { display: inline; }
-    .hero-avatar.mood-happy #expr-happy { display: inline; }
-    .hero-avatar.mood-surprised #expr-surprised { display: inline; }
-    .hero-avatar.mood-wink #expr-wink { display: inline; }
-
-    .hero-avatar-wrap { position: relative; }
-    .avatar-bubble {
-      position: absolute;
-      left: 50%;
-      bottom: calc(100% + 16px);
-      transform: translateX(-50%);
-      background: #fff;
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      padding: 8px 14px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .avatar-bubble .bubble-en { display: block; font-size: 13px; font-weight: 700; }
-    .avatar-bubble .bubble-zh { display: block; font-size: 11px; color: var(--text-muted); }
-    .avatar-bubble::after {
-      content: "";
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      border: 7px solid transparent;
-      border-top-color: #fff;
-    }
-    .avatar-hand {
-      position: absolute;
-      right: -6px;
-      bottom: 6px;
-      width: 38px;
-      height: 38px;
-      z-index: 2;
-      animation: handTap 1.5s ease-in-out infinite;
-    }
-    @keyframes handTap {
-      0%, 100% { transform: translateY(0) rotate(-8deg); }
-      50% { transform: translateY(-8px) rotate(6deg); }
-    }
-
-    /* ===== Vlog & daily life gallery ===== */
-    #vlog { position: relative; overflow: hidden; }
-    #vlog .container { position: relative; z-index: 1; }
-    .vlog-art { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-    .vlog-art-blob { position: absolute; top: -40px; right: -60px; width: 220px; opacity: 0.5; }
-    .vlog-art-spiral { position: absolute; bottom: -30px; left: -40px; width: 140px; opacity: 0.4; }
-
-    .vlog-intro { color: var(--text-muted); font-size: 15px; margin-bottom: 24px; }
-    .media-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    .media-card, .media-add, .media-placeholder {
-      aspect-ratio: 1 / 1;
-      border-radius: var(--radius);
-    }
-    .media-card {
-      background: var(--card);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .media-view { display: block; width: 100%; flex: 1; position: relative; padding: 0; overflow: hidden; }
-    .media-view img, .media-view video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .media-play {
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.55);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      padding-left: 3px;
-    }
-    .media-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      border-top: 1px solid var(--border);
-    }
-    .media-kind { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--text-muted); }
-    .media-delete {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-    }
-    .media-delete:hover { background: var(--accent-light); color: var(--accent-dark); }
-    .media-add {
-      border: 2px dashed var(--primary);
-      background: var(--primary-light);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: var(--primary-dark);
-      font-weight: 600;
-      font-size: 14px;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-    .media-add:hover { transform: translateY(-3px); background: #D8F0EB; }
-    .media-placeholder {
-      border: 2px dashed var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #C9BFAF;
-    }
-    .media-note { margin-top: 18px; font-size: 12.5px; color: var(--text-muted); font-style: italic; }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      background: rgba(30, 26, 22, 0.82);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .lightbox[hidden] { display: none; }
-    .lightbox-content { max-width: 100%; max-height: 100%; display: flex; justify-content: center; }
-    .lightbox-content img, .lightbox-content video {
-      max-width: 100%;
-      max-height: 85vh;
-      border-radius: 12px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-    }
-    .lightbox-close {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff;
-      font-size: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .lightbox-close:hover { background: rgba(255, 255, 255, 0.3); }
-
-    /* ===== Accessibility: reduced motion ===== */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高忠帅 · Zhongshuai G — Ink Portfolio</title>
+<meta name="description" content="Zhongshuai G 高忠帅 — automotive software, pixel games, AI. Hand-drawn ink portfolio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5efdf'/%3E%3Ccircle cx='16' cy='12' r='6' fill='none' stroke='%2317171c' stroke-width='2'/%3E%3Cpath d='M16 18v9M16 21l-6 4M16 21l6 4' stroke='%2317171c' stroke-width='2'/%3E%3Cpath d='M10 9l2-4 4 3 4-3 2 4' stroke='%23d9432c' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Special+Elite&display=swap">
+<style>
+:root{
+  --paper:#f5efdf;--paper2:#efe6d2;--panel:#fffdf6;
+  --ink:#17171c;--ink2:#4a4854;--muted:#7d7768;
+  --fire:#d9432c;--gold:#b9841c;--sage:#6f7a3c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.68;font-size:15.5px;
+  background-image:radial-gradient(circle at 15% -5%,rgba(217,67,44,.07),transparent 52%),
+    radial-gradient(circle at 105% 60%,rgba(111,122,60,.07),transparent 55%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:90;background:rgba(245,239,223,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Special Elite",monospace;letter-spacing:.1em;font-size:12.5px;text-transform:uppercase}
+.brand .seal{width:30px;height:30px;border:2px solid var(--ink);display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-weight:900;font-size:13px;background:var(--panel);box-shadow:2px 2px 0 var(--ink)}
+.nav-links{display:none;gap:2px;list-style:none}
+.nav-links a{display:block;padding:6px 10px;font-size:12.5px;font-weight:500;color:var(--ink2);border-bottom:2px solid transparent;transition:.15s}
+.nav-links a:hover{color:var(--fire);border-bottom-color:var(--fire)}
+.nav-toggle{width:36px;height:36px;border:2px solid var(--ink);display:grid;place-items:center;background:var(--panel);box-shadow:2px 2px 0 var(--ink)}
+.mmenu{display:none;position:absolute;left:0;right:0;top:60px;background:var(--paper);border-bottom:2px solid var(--ink);padding:8px}
+.mmenu.open{display:block}
+.mmenu a{display:block;padding:10px 12px;font-size:14px;border-bottom:1px dashed rgba(23,23,28,.3)}
+.mmenu a:last-child{border-bottom:0}
+
+/* ---------- shared type ---------- */
+.kicker{font-family:"Special Elite",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.sec{padding:52px 0;position:relative}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;border-bottom:2px solid var(--ink);padding-bottom:10px;flex-wrap:wrap}
+.sec-head h2{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:clamp(24px,4vw,34px);line-height:1.1;letter-spacing:-.01em}
+.sec-head h2 span{display:block;font-family:"Special Elite",monospace;font-size:10.5px;letter-spacing:.2em;color:var(--muted);font-weight:400;margin-top:5px;text-transform:uppercase}
+.sec-num{font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.16em;color:var(--fire)}
+.p{color:var(--ink2);font-size:14.5px;line-height:1.85}
+.p+.p{margin-top:12px}
+.tag{display:inline-block;font-family:"Special Elite",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid var(--ink);padding:1px 6px;margin-right:6px;vertical-align:2px}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 0 30px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
+.hero h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(36px,7.4vw,62px);line-height:1.02;letter-spacing:-.02em;margin:10px 0 4px}
+.hero h1 em{font-style:normal;color:var(--fire)}
+.hero .zhname{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(15px,2.4vw,19px);letter-spacing:.34em;color:var(--ink2);margin:10px 0 18px}
+.hero p.lead{font-size:14.5px;color:var(--ink2);max-width:46ch}
+.hero p.lead b{font-weight:700;color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);background:var(--panel);padding:9px 15px;font-size:13px;font-weight:700;box-shadow:4px 4px 0 var(--ink);transition:.13s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:#000}
+.btn.ghost{border-style:dashed;box-shadow:none;font-weight:500}
+.btn.ghost:hover{background:var(--paper2);transform:none}
+
+/* portrait */
+.portrait-wrap{position:relative;justify-self:center;width:min(300px,78vw)}
+.portrait{width:100%;display:block;cursor:pointer;background:var(--panel);border:2px solid var(--ink);border-radius:50%;box-shadow:8px 8px 0 rgba(23,23,28,.85);transition:transform .18s ease}
+.portrait:hover{transform:rotate(-1.2deg) translateY(-2px)}
+.portrait:active{transform:scale(.985)}
+.portrait .mood{display:none}
+.portrait.m-normal #p-normal,.portrait.m-happy #p-happy,.portrait.m-surprised #p-surprised,.portrait.m-wink #p-wink{display:block}
+.bubble{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--panel);border:2px solid var(--ink);border-radius:14px;padding:6px 12px;text-align:center;white-space:nowrap;box-shadow:3px 3px 0 rgba(23,23,28,.75);z-index:3}
+.bubble b{display:block;font-size:12px;line-height:1.3}
+.bubble i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4}
+.bubble:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--ink)}
+.handcue{position:absolute;right:-6px;bottom:2px;width:40px;animation:tap 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes tap{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(8deg)}}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.desk{border:2px solid var(--ink);background:var(--paper2);box-shadow:6px 6px 0 rgba(23,23,28,.85);padding:0;overflow:hidden}
+.desk svg{display:block;width:100%;height:auto}
+.caption{padding:9px 12px;border-top:2px solid var(--ink);background:var(--panel);font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- projects ---------- */
+.proj-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.card{border:2px solid var(--ink);background:var(--panel);box-shadow:6px 6px 0 rgba(23,23,28,.85);display:flex;flex-direction:column;transition:.16s ease}
+.card:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 rgba(23,23,28,.85)}
+.card .art{background:var(--paper2);border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
+.card .art svg{display:block;width:100%;height:auto}
+.card .body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{font-family:"Noto Serif SC",serif;font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card .badge{font-family:"Special Elite",monospace;font-size:9px;letter-spacing:.14em;border:1.5px solid var(--fire);color:var(--fire);padding:1px 6px}
+.card .en{font-size:13px;color:var(--ink2)}
+.card .zh{font-size:12.5px;color:var(--muted)}
+.card .go{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;border-top:1px dashed rgba(23,23,28,.35);width:100%;justify-content:space-between}
+.card .go:hover{color:var(--fire)}
+
+/* ---------- skills ---------- */
+.skill-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.skill{border:2px solid var(--ink);background:var(--panel);padding:13px 14px;display:flex;gap:12px;align-items:flex-start;box-shadow:4px 4px 0 rgba(23,23,28,.8)}
+.skill>div:last-child{min-width:0;flex:1}
+.skill .ic{flex:0 0 40px;width:40px;height:40px}
+.skill .ic svg{width:40px;height:40px;display:block}
+.skill h4{font-size:14px;font-weight:700;line-height:1.3}
+.skill .sub{font-size:11px;color:var(--muted);margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{max-width:100%;font-size:11px;padding:2px 8px;border:1.5px solid rgba(23,23,28,.55);border-radius:999px;color:var(--ink2)}
+.chip.hot{border-color:var(--fire);color:var(--fire)}
+.now{margin-top:16px;border:2px solid var(--ink);border-left:8px solid var(--fire);background:var(--panel);padding:14px 16px;box-shadow:4px 4px 0 rgba(23,23,28,.8)}
+.now h4{font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;color:var(--fire)}
+.now ul{list-style:none;font-size:13.5px;color:var(--ink2)}
+.now li{padding-left:18px;position:relative;margin-bottom:3px}
+.now li:before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;background:var(--fire);transform:rotate(45deg)}
+
+/* ---------- vlog ---------- */
+.vlog-note{font-size:13px;color:var(--ink2);margin-bottom:16px;max-width:66ch}
+.media-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.media-card,.media-add,.media-placeholder{aspect-ratio:1/1;border:2px solid var(--ink)}
+.media-add{background:var(--paper2);border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:12px;font-weight:700;color:var(--ink2);padding:10px;box-shadow:4px 4px 0 rgba(23,23,28,.6);transition:.15s}
+.media-add:hover{background:#e7dcc2;transform:translate(-1px,-1px)}
+.media-placeholder{border-style:dashed;border-color:rgba(23,23,28,.3);display:grid;place-items:center;color:rgba(23,23,28,.28)}
+.media-card{background:var(--panel);display:flex;flex-direction:column;overflow:hidden;box-shadow:4px 4px 0 rgba(23,23,28,.7)}
+.media-view{display:block;width:100%;flex:1;position:relative;padding:0;overflow:hidden}
+.media-view img,.media-view video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92)}
+.media-play{position:absolute;inset:0;margin:auto;width:44px;height:44px;border:2px solid var(--paper);border-radius:50%;background:rgba(23,23,28,.7);color:var(--paper);display:grid;place-items:center;font-size:15px;padding-left:3px}
+.media-bar{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;border-top:2px solid var(--ink)}
+.media-kind{font-family:"Special Elite",monospace;font-size:9px;letter-spacing:.16em;color:var(--muted)}
+.media-del{width:24px;height:24px;display:grid;place-items:center;border:1.5px solid transparent}
+.media-del:hover{border-color:var(--fire);color:var(--fire)}
+.media-note{margin-top:14px;font-size:11.5px;color:var(--muted);border-top:1px dashed rgba(23,23,28,.3);padding-top:10px}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.ccard{border:2px solid var(--ink);background:var(--panel);padding:16px;display:flex;align-items:center;gap:14px;box-shadow:4px 4px 0 rgba(23,23,28,.8);transition:.15s}
+.ccard:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(23,23,28,.8)}
+.ccard .ic{flex:0 0 44px}
+.ccard .clab{font-family:"Special Elite",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ccard .val{font-size:14px;font-weight:700;word-break:break-all}
+
+/* ---------- foot ---------- */
+.foot{border-top:2px solid var(--ink);margin-top:30px;padding:18px 0 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(18,17,22,.93);display:flex;align-items:center;justify-content:center;padding:22px}
+.lb[hidden]{display:none}
+.lb .x{position:absolute;top:16px;right:18px;width:42px;height:42px;border:2px solid var(--paper);color:var(--paper);font-size:20px;display:grid;place-items:center}
+.lb .x:hover{background:rgba(255,255,255,.15)}
+.lb img,.lb video{max-width:100%;max-height:86vh;border:2px solid var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:859px){.portrait-wrap{margin-top:40px}}
+@media(min-width:680px){
+  .media-grid{grid-template-columns:repeat(3,1fr)}
+  .contact-grid{grid-template-columns:repeat(2,1fr)}
+  .skill-grid{grid-template-columns:repeat(2,1fr)}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:860px){
+  .nav-links{display:flex}
+  .nav-toggle{display:none}
+  .hero-grid{grid-template-columns:1.35fr .85fr;gap:40px}
+  .hero h1{font-size:clamp(44px,5vw,62px)}
+  .about-grid{grid-template-columns:1.05fr 1fr;align-items:start;gap:28px}
+  .proj-grid{grid-template-columns:repeat(3,1fr)}
+  .skill-grid{grid-template-columns:repeat(3,1fr)}
+  .media-grid{grid-template-columns:repeat(4,1fr)}
+  .sec{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
 
-  <!-- ===== Navigation ===== -->
-  <nav class="nav" id="nav" aria-label="Main navigation">
-    <div class="container nav-inner">
-      <a href="#hero" class="nav-logo" aria-label="Zhongshuai G - Home">
-        <span class="nav-logo-badge">Z.G</span>
-        <span>Zhongshuai G</span>
-      </a>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="Back to top">
+      <span class="seal">忠</span>
+      <span>Zhongshuai G · 高忠帅</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About / 关于</a></li>
+      <li><a href="#work">Work / 项目</a></li>
+      <li><a href="#skills">Skills / 技能</a></li>
+      <li><a href="#vlog">Vlog / 影像</a></li>
+      <li><a href="#contact">Contact / 联系</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mmenu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="#about">About / 关于</a>
+    <a href="#work">Work / 项目</a>
+    <a href="#skills">Skills / 技能</a>
+    <a href="#vlog">Vlog / 影像</a>
+    <a href="#contact">Contact / 联系</a>
+  </div>
+</nav>
 
-      <ul class="nav-links">
-        <li><a href="#hero">Home / 首页</a></li>
-        <li><a href="#about">About / 关于</a></li>
-        <li><a href="#projects">Projects / 项目</a></li>
-        <li><a href="#skills">Skills / 技能</a></li>
-        <li><a href="#vlog">Vlog / 影像</a></li>
-        <li><a href="#contact">Contact / 联系</a></li>
-      </ul>
+<main id="top">
 
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#hero" onclick="closeMobileMenu()">Home / 首页</a>
-      <a href="#about" onclick="closeMobileMenu()">About / 关于</a>
-      <a href="#projects" onclick="closeMobileMenu()">Projects / 项目</a>
-      <a href="#skills" onclick="closeMobileMenu()">Skills / 技能</a>
-      <a href="#vlog" onclick="closeMobileMenu()">Vlog / 影像</a>
-      <a href="#contact" onclick="closeMobileMenu()">Contact / 联系</a>
-    </div>
-  </nav>
-
-  <main>
-    <!-- ===== Hero ===== -->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true">
-        <svg class="art art-blob" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path fill="#2A9D8F" fill-opacity="0.15" d="M100 20 C140 20 180 55 180 100 C180 145 145 180 100 180 C60 180 25 150 20 105 C15 60 60 20 100 20 Z"/>
-        </svg>
-        <svg class="art art-spiral" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path d="M100 100 C 108 100 112 106 110 112 C 106 122 92 124 84 116 C 74 106 76 88 90 82 C 106 75 124 86 128 102 C 133 122 118 140 98 142 C 74 144 58 124 62 102 C 66 78 90 64 112 70"
-            stroke="#E76F51" stroke-width="5" fill="none" stroke-linecap="round"/>
-        </svg>
-        <svg class="art art-triangle" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path d="M100 30 L170 150 L30 150 Z" fill="none" stroke="#F4A261" stroke-width="6" stroke-linejoin="round"/>
-        </svg>
-        <svg class="art art-wave" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 60 Q 30 30 50 60 T 90 60 T 130 60 T 170 60" fill="none" stroke="#2A9D8F" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-        <svg class="art art-plus-1" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 4 V36 M4 20 H36" stroke="#E76F51" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-        <svg class="art art-plus-2" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 4 V36 M4 20 H36" stroke="#2A9D8F" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-        <svg class="art art-dot-1" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="14" fill="#F4A261"/></svg>
-        <svg class="art art-dot-2" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="14" fill="#2A9D8F"/></svg>
-        <svg class="art art-dot-3" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="14" fill="#E76F51"/></svg>
-      </div>
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <h1 class="hero-name reveal" id="hero-title">
-            Hi, I'm <span>Zhongshuai G</span>
-          </h1>
-          <p class="hero-name-zh reveal delay-1">高忠帅</p>
-          <p class="hero-tagline reveal delay-1">
-            <span class="lang-label en">EN</span>
-            Learning by building — automotive software, pixel games, and AI.
-          </p>
-          <p class="hero-tagline zh reveal delay-2">
-            <span class="lang-label zh">中文</span>
-            在创造中学习——车载软件、像素游戏与人工智能。
-          </p>
-          <div class="hero-location reveal delay-3">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            Shanghai, China / 中国上海
-          </div>
-          <div class="hero-buttons reveal delay-3">
-            <a href="#projects" class="btn btn-primary">
-              View Projects
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-            <a href="https://github.com/hzs-max" class="btn-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-            </a>
-          </div>
+  <!-- ================= HERO ================= -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Ink Portfolio <span style="color:var(--fire)">/</span> No.01 — 2026</div>
+        <h1>Hi, I'm<br><em>Zhongshuai G</em></h1>
+        <p class="zhname">高 忠 帅</p>
+        <p class="lead"><b>Learning by building</b> — automotive software, pixel games, and AI. Everything here is drawn by hand, in ink lines.</p>
+        <p class="lead" style="margin-top:8px">在创造中学习——车载软件、像素游戏与人工智能。这一页的每个图形都是手绘的墨线。</p>
+        <div class="hero-cta">
+          <a href="#work" class="btn solid">See the work
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="https://hzs-max.github.io/comic.html" class="btn" target="_blank" rel="noopener">Read the comic</a>
+          <a href="#contact" class="btn ghost">Say hello</a>
         </div>
+        <p class="kicker" style="margin-top:18px">Shanghai, China · 中国上海</p>
+      </div>
 
-        <div class="hero-avatar-wrap reveal delay-2">
-          <div class="avatar-bubble" id="avatarBubble" aria-live="polite">
-            <span class="bubble-en" id="bubbleEn">Touch my head!</span>
-            <span class="bubble-zh" id="bubbleZh">摸摸我的头</span>
-          </div>
-          <button type="button" class="hero-avatar mood-normal" id="heroAvatar"
-            aria-label="Interactive avatar of Zhongshuai G — touch my head to change my expression">
-            <!-- Custom inline SVG avatar with switchable expressions -->
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style="stop-color:#E6F5F2"/>
-                  <stop offset="100%" style="stop-color:#FDE8E1"/>
-                </linearGradient>
-              </defs>
-              <circle cx="100" cy="100" r="100" fill="url(#bgGrad)"/>
-              <!-- Hair back -->
-              <path d="M 50 75 Q 45 45 75 35 Q 100 25 130 38 Q 155 48 152 80 L 148 75 Q 140 60 125 55 Q 105 48 85 52 Q 65 56 55 70 Z" fill="#4A3728"/>
-              <!-- Face -->
-              <ellipse cx="100" cy="100" rx="45" ry="50" fill="#F5D6B8"/>
-              <!-- Hair front / bangs -->
-              <path d="M 58 78 Q 55 55 80 48 Q 100 42 125 50 Q 145 58 143 82 L 138 78 Q 132 65 120 62 Q 105 58 92 60 Q 75 62 65 72 Z" fill="#4A3728"/>
-              <!-- Ears -->
-              <ellipse cx="56" cy="102" rx="6" ry="9" fill="#F5D6B8"/>
-              <ellipse cx="144" cy="102" rx="6" ry="9" fill="#F5D6B8"/>
-              <!-- Nose -->
-              <path d="M 100 108 Q 97 118 100 122 Q 103 118 100 108" stroke="#D4B090" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-              <!-- Cheeks -->
-              <ellipse cx="72" cy="120" rx="7" ry="4" fill="#F4B8A8" opacity="0.6"/>
-              <ellipse cx="128" cy="120" rx="7" ry="4" fill="#F4B8A8" opacity="0.6"/>
-              <!-- Neck -->
-              <rect x="90" y="145" width="20" height="15" fill="#F5D6B8"/>
-              <!-- Shirt / collar -->
-              <path d="M 60 200 Q 60 170 85 160 L 95 165 L 100 158 L 105 165 L 115 160 Q 140 170 140 200 Z" fill="#2A9D8F"/>
-              <!-- Collar detail -->
-              <path d="M 85 160 L 95 165 L 100 158 L 105 165 L 115 160 L 110 170 L 100 167 L 90 170 Z" fill="#21867A"/>
+      <div class="portrait-wrap float">
+        <div class="bubble" aria-live="polite">
+          <b id="bubEn">Touch my head!</b>
+          <i id="bubZh">摸摸我的头</i>
+        </div>
+        <button type="button" class="portrait m-normal" id="avatar" aria-label="Hand-drawn portrait of Zhongshuai G. Touch my head to change my expression.">
+          <svg viewBox="0 0 300 300" role="img" aria-hidden="true">
+            <circle cx="150" cy="150" r="149" fill="#fffdf6"/>
+            <!-- 网点 -->
+            <g stroke="#17171c" stroke-width="1.1" opacity=".18">
+              <circle cx="46" cy="70" r="1"/><circle cx="62" cy="52" r="1"/><circle cx="80" cy="80" r="1"/>
+              <circle cx="240" cy="66" r="1"/><circle cx="258" cy="86" r="1"/><circle cx="226" cy="44" r="1"/>
+              <circle cx="52" cy="230" r="1"/><circle cx="72" cy="250" r="1"/><circle cx="248" cy="238" r="1"/>
+            </g>
+            <!-- 肩 -->
+            <path d="M92 300c6-38 26-56 58-56s52 18 58 56" fill="#f0e4c8" stroke="#17171c" stroke-width="3.4"/>
+            <path d="M136 246l14 14 14-14" fill="none" stroke="#17171c" stroke-width="3"/>
+            <path d="M150 260v40" stroke="#17171c" stroke-width="2.4"/>
+            <!-- 脖子 -->
+            <path d="M136 224v26M164 224v26" stroke="#17171c" stroke-width="3.2"/>
+            <!-- 耳朵 -->
+            <path d="M92 140c-10-2-16 6-12 16 3 8 10 10 15 6" fill="#f7e8cc" stroke="#17171c" stroke-width="3"/>
+            <path d="M208 140c10-2 16 6 12 16-3 8-10 10-15 6" fill="#f7e8cc" stroke="#17171c" stroke-width="3"/>
+            <!-- 脸 -->
+            <path d="M96 132c0-32 24-56 54-56s54 24 54 56v34c0 34-24 60-54 60s-54-26-54-60z" fill="#f7e8cc" stroke="#17171c" stroke-width="3.4"/>
+            <!-- 头发 -->
+            <path d="M92 128c-4-38 22-64 58-64 34 0 60 24 58 62-6-20-14-30-26-34-16 8-38 10-58 2-14 6-26 16-32 34z" fill="#2b2438" stroke="#17171c" stroke-width="3"/>
+            <path d="M118 74c10 8 26 12 44 10" stroke="#f7e8cc" stroke-width="2" fill="none" opacity=".7"/>
+            <!-- 眉 -->
+            <path d="M116 126c8-4 16-4 23 0M161 126c8-4 16-4 23 0" stroke="#2b2438" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <!-- 腮红 -->
+            <g fill="#e89a86" opacity=".38"><ellipse cx="117" cy="168" rx="11" ry="6"/><ellipse cx="183" cy="168" rx="11" ry="6"/></g>
+            <!-- 鼻 -->
+            <path d="M150 148v14l-5 4" stroke="#17171c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
 
-              <!-- Expression: normal -->
-              <g class="expr" id="expr-normal">
-                <path d="M 75 90 Q 80 87 87 90" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                <path d="M 113 90 Q 120 87 125 90" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                <circle cx="80" cy="102" r="4" fill="#2D2A26"/>
-                <circle cx="120" cy="102" r="4" fill="#2D2A26"/>
-                <circle cx="81.5" cy="100.5" r="1.5" fill="#fff"/>
-                <circle cx="121.5" cy="100.5" r="1.5" fill="#fff"/>
-                <path d="M 88 132 Q 100 140 112 132" stroke="#C2553A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              </g>
+            <!-- mood: normal -->
+            <g class="mood" id="p-normal">
+              <circle cx="127" cy="143" r="4.6" fill="#17171c"/><circle cx="173" cy="143" r="4.6" fill="#17171c"/>
+              <circle cx="128.6" cy="141.4" r="1.5" fill="#fff"/><circle cx="174.6" cy="141.4" r="1.5" fill="#fff"/>
+              <path d="M136 186c9 7 19 7 28 0" stroke="#b8342a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- mood: happy -->
+            <g class="mood" id="p-happy" style="display:none">
+              <path d="M119 146c5-8 12-8 17 0M164 146c5-8 12-8 17 0" stroke="#17171c" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M133 180c10 15 24 15 34 0-11 5-23 5-34 0z" fill="#b8342a" stroke="#17171c" stroke-width="2.4"/>
+              <path d="M140 190c6 4 14 4 20 0" stroke="#e8857a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- mood: surprised -->
+            <g class="mood" id="p-surprised" style="display:none">
+              <circle cx="127" cy="143" r="6.4" fill="#17171c"/><circle cx="173" cy="143" r="6.4" fill="#17171c"/>
+              <circle cx="129" cy="141" r="2" fill="#fff"/><circle cx="175" cy="141" r="2" fill="#fff"/>
+              <path d="M120 122c5-5 11-5 16-2M164 120c5-3 11-3 16 2" stroke="#2b2438" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+              <ellipse cx="150" cy="188" rx="8" ry="10" fill="#b8342a" stroke="#17171c" stroke-width="2.2"/>
+            </g>
+            <!-- mood: wink -->
+            <g class="mood" id="p-wink" style="display:none">
+              <path d="M119 145c5-7 12-7 17 0" stroke="#17171c" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="173" cy="143" r="4.6" fill="#17171c"/><circle cx="174.6" cy="141.4" r="1.5" fill="#fff"/>
+              <path d="M136 185c10 9 20 7 28-2" stroke="#b8342a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+              <path d="M206 118c6-6 12-8 18-6" stroke="#d9432c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </button>
+        <svg class="handcue" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M9 4v22l6-6 4 8 5-3-4-7h9z" fill="#fffdf6" stroke="#17171c" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
 
-              <!-- Expression: happy laugh -->
-              <g class="expr" id="expr-happy">
-                <path d="M 73 103 Q 80 95 87 103" stroke="#2D2A26" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-                <path d="M 113 103 Q 120 95 127 103" stroke="#2D2A26" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-                <path d="M 82 130 Q 100 150 118 130 Q 100 138 82 130 Z" fill="#8C3A28"/>
-                <path d="M 90 140 Q 100 148 110 140 Q 100 143 90 140 Z" fill="#E8857A"/>
-              </g>
+<!-- ================= ABOUT ================= -->
+  <section class="sec wrap" id="about">
+    <div class="sec-head rv">
+      <h2>About me<span>01 / 关于我</span></h2>
+      <span class="sec-num">01</span>
+    </div>
+    <div class="about-grid">
+      <div class="rv">
+        <p class="p"><span class="tag">EN</span>I'm a final-year university student who turns curiosity into working things: vehicle communication protocols, stick-figure game worlds, and AI tools that actually help someone. Right now most of my hours go into automotive testing — CAN bus and CANoe — plus game development from mechanics to line art, AI application toolchains, and IELTS.</p>
+        <p class="p"><span class="tag">中文</span>我是一名大四学生，喜欢把好奇心变成能跑起来的东西：车载通信协议、火柴人游戏世界、真正能帮到人的 AI 工具。目前大部分时间投入在汽车测试（CAN 总线与 CANoe）、从玩法到线描美术的游戏开发、AI 应用工具链，以及雅思备考。</p>
+        <p class="p">Self-driven, hands-on, always learning by doing. ·  自驱、动手派，永远在实践中学习。</p>
+      </div>
 
-              <!-- Expression: surprised -->
-              <g class="expr" id="expr-surprised">
-                <path d="M 74 85 Q 80 82 87 85" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                <path d="M 113 85 Q 120 82 125 85" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                <circle cx="80" cy="102" r="5.5" fill="#2D2A26"/>
-                <circle cx="120" cy="102" r="5.5" fill="#2D2A26"/>
-                <circle cx="82" cy="100" r="1.8" fill="#fff"/>
-                <circle cx="122" cy="100" r="1.8" fill="#fff"/>
-                <ellipse cx="100" cy="135" rx="6.5" ry="8.5" fill="#8C3A28"/>
-              </g>
+      <figure class="desk rv">
+        <svg viewBox="0 0 560 360" role="img" aria-label="Hand-drawn desk scene: laptop with code, a toy car, a game controller, a mug and a notebook">
+          <rect width="560" height="360" fill="#efe6d2"/>
+          <!-- 桌面 -->
+          <path d="M0 300h560" stroke="#17171c" stroke-width="3"/>
+          <path d="M0 316h560M0 330h560" stroke="#17171c" stroke-width="1.2" opacity=".35"/>
+          <!-- 窗与外景 -->
+          <g stroke="#17171c" fill="none" opacity=".85">
+            <rect x="392" y="34" width="120" height="96" stroke-width="2.6"/>
+            <path d="M452 34v96M392 82h120" stroke-width="1.6"/>
+            <circle cx="420" cy="60" r="10" stroke-width="1.8"/>
+          </g>
+          <g stroke="#b9841c" stroke-width="2" fill="none" opacity=".8">
+            <path d="M410 120c8-22 16-30 26-34M432 120c4-16 10-24 18-28M470 120c6-18 14-26 22-28"/>
+          </g>
+          <!-- 笔记本 -->
+          <g stroke="#17171c" fill="none">
+            <path d="M96 300l18-96h168l18 96z" fill="#fffdf6" stroke-width="3"/>
+            <path d="M104 292l16-80h152l16 80z" fill="#2b2438" stroke-width="2"/>
+            <g stroke="#8fb8d6" stroke-width="2" opacity=".9">
+              <path d="M126 226h34M126 238h56M126 250h44M126 262h64M126 274h36"/>
+            </g>
+            <g stroke="#d9432c" stroke-width="2">
+              <path d="M176 226h14M196 238h10M184 262h18"/>
+            </g>
+            <path d="M78 300h240l-6 10H84z" fill="#f0e4c8" stroke-width="2.6"/>
+          </g>
+          <!-- 马克杯 -->
+          <g stroke="#17171c" fill="none">
+            <path d="M330 258h44v34c0 8-6 12-22 12s-22-4-22-12z" fill="#fffdf6" stroke-width="2.8"/>
+            <path d="M374 264c12 0 14 18 0 18" stroke-width="2.6"/>
+            <path d="M340 250c-4-8 4-10 0-18M352 250c-4-8 4-10 0-18M364 250c-4-8 4-10 0-18" stroke="#7d7768" stroke-width="2"/>
+          </g>
+          <!-- 小车 -->
+          <g stroke="#17171c" fill="none">
+            <path d="M34 296v-14l10-16h56l12 16v14z" fill="#e7dcc2" stroke-width="2.6"/>
+            <path d="M48 266h20v14H40zM74 266h18l8 14H74z" fill="#fffdf6" stroke-width="2"/>
+            <circle cx="52" cy="298" r="10" fill="#f0e4c8" stroke-width="2.6"/>
+            <circle cx="94" cy="298" r="10" fill="#f0e4c8" stroke-width="2.6"/>
+            <circle cx="52" cy="298" r="3.4" fill="#17171c"/>
+            <circle cx="94" cy="298" r="3.4" fill="#17171c"/>
+            <path d="M100 272h8M14 284h14" stroke-width="2"/>
+          </g>
+          <!-- 游戏手柄 -->
+          <g stroke="#17171c" fill="none">
+            <path d="M228 296h64c10 0 14-8 10-16l-8-14c-4-8-12-8-18-4l-8 6h-18l-8-6c-6-4-14-4-18 4l-8 14c-4 8 0 16 10 16z" fill="#e7dcc2" stroke-width="2.8"/>
+            <path d="M240 280h12M246 274v12" stroke-width="2.6"/>
+            <circle cx="278" cy="276" r="3" fill="#d9432c" stroke="none"/>
+            <circle cx="284" cy="284" r="3" fill="#17171c" stroke="none"/>
+          </g>
+          <!-- 书 -->
+          <g stroke="#17171c" fill="none">
+            <path d="M420 300v-10h104v10z" fill="#e7dcc2" stroke-width="2.4"/>
+            <path d="M424 290v-9h96v9z" fill="#fffdf6" stroke-width="2.2"/>
+            <path d="M428 281v-8h88v8z" fill="#e7dcc2" stroke-width="2.2"/>
+            <path d="M432 273l6-3 4 3 5-3 6 3" stroke-width="1.8"/>
+          </g>
+          <!-- 植物 -->
+          <g stroke="#17171c" fill="none">
+            <path d="M498 300v-26h34v26z" fill="#e7dcc2" stroke-width="2.4"/>
+            <path d="M515 274c-2-18-10-26-18-30M515 274c2-20 10-28 20-30M515 274c0-14 2-22 6-28" stroke="#6f7a3c" stroke-width="2.6"/>
+            <path d="M497 244c-8-4-12 2-10 8 6 2 10 0 10-8zM533 244c8-4 12 2 10 8-6 2-10 0-10-8z" fill="#6f7a3c" stroke-width="1.8"/>
+          </g>
+          <!-- 笔 -->
+          <g stroke="#17171c" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M166 322l58-8"/><path d="M224 314l8-2-6 6z" fill="#17171c"/>
+          </g>
+        </svg>
+        <div class="caption">Fig. 1 — where the work happens / 工作台</div>
+      </figure>
+    </div>
+  </section>
 
-              <!-- Expression: wink -->
-              <g class="expr" id="expr-wink">
-                <path d="M 74 88 Q 80 85 87 88" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                <path d="M 113 90 Q 120 87 125 90" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                <path d="M 73 103 Q 80 95 87 103" stroke="#2D2A26" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-                <circle cx="120" cy="102" r="4" fill="#2D2A26"/>
-                <circle cx="121.5" cy="100.5" r="1.5" fill="#fff"/>
-                <path d="M 88 133 Q 102 138 112 130" stroke="#C2553A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              </g>
-            </svg>
-          </button>
-          <svg class="avatar-hand" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M10 4 L10 30 L16 24 L20 32 L24 30 L20 22 L28 22 Z" fill="#2D2A26" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- ================= WORK ================= -->
+  <section class="sec wrap" id="work">
+    <div class="sec-head rv">
+      <h2>Work<span>02 / 项目</span></h2>
+      <span class="sec-num">02</span>
+    </div>
+    <div class="proj-grid">
+
+      <!-- PiCas -->
+      <article class="card rv">
+        <div class="art">
+          <svg viewBox="0 0 340 210" role="img" aria-label="Hand-drawn camera taking a picture of a scene">
+            <rect width="340" height="210" fill="#efe6d2"/>
+            <g stroke="#17171c" fill="none" opacity=".55"><path d="M24 34h2M60 22h2M296 40h2M318 26h2M40 178h2M304 172h2"/></g>
+            <!-- 相片堆 -->
+            <g stroke="#17171c" fill="#fffdf6">
+              <rect x="26" y="96" width="86" height="66" stroke-width="2.4" transform="rotate(-7 69 129)"/>
+              <path d="M38 148l22-26 14 16 10-10 16 20" stroke-width="2" fill="none" transform="rotate(-7 69 129)"/>
+              <circle cx="96" cy="116" r="5" stroke-width="2" transform="rotate(-7 69 129)"/>
+            </g>
+            <!-- 相机 -->
+            <g stroke="#17171c" fill="none">
+              <path d="M140 74h30l8-14h56l8 14h28c8 0 12 6 12 14v66c0 8-4 14-12 14H140c-8 0-12-6-12-14V88c0-8 4-14 12-14z" fill="#fffdf6" stroke-width="3"/>
+              <circle cx="212" cy="116" r="34" fill="#e7dcc2" stroke-width="3"/>
+              <circle cx="212" cy="116" r="22" fill="#2b2438" stroke-width="2.6"/>
+              <circle cx="212" cy="116" r="11" fill="#17171c"/>
+              <circle cx="204" cy="108" r="4" fill="#fffdf6" opacity=".8" stroke="none"/>
+              <rect x="150" y="86" width="18" height="9" fill="#d9432c" stroke-width="2"/>
+              <path d="M262 84h14" stroke-width="2.4"/>
+            </g>
+            <!-- 闪光 -->
+            <g stroke="#b9841c" stroke-width="2.4" fill="none">
+              <path d="M266 44l4-12M280 52l10-8M288 66h12M250 38l-4-10"/>
+            </g>
+            <!-- 对话泡泡（教学） -->
+            <g stroke="#17171c" fill="#fffdf6">
+              <path d="M42 34h96c6 0 10 4 10 10v26c0 6-4 10-10 10H70l-14 14V80H42c-6 0-10-4-10-10V44c0-6 4-10 10-10z" stroke-width="2.6"/>
+            </g>
+            <text x="52" y="58" font-family="Noto Sans SC,sans-serif" font-size="13" font-weight="700" fill="#17171c">“A camera.”</text>
+            <text x="52" y="74" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#7d7768">一台相机</text>
           </svg>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== About ===== -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <h2 class="section-title reveal" id="about-title">
-          About Me
-          <span class="section-title-en">关于我</span>
-        </h2>
-        <div class="about-card reveal delay-1">
-          <p>
-            <span class="lang-label en">EN</span>
-            I'm a final-year university student who loves turning curiosity into working projects. Whether it's decoding vehicle communication protocols, crafting pixel-art game worlds, or building AI-powered tools that actually help people — I get my energy from making things that work. Right now I'm deepening my automotive testing skills with CAN bus and CANoe, exploring game development from mechanics to pixel art, experimenting with AI application toolchains, and preparing for IELTS. Self-driven, hands-on, and always learning by doing.
-          </p>
-          <p>
-            <span class="lang-label zh">中文</span>
-            我是一名大四学生，喜欢把好奇心变成能跑起来的项目。无论是解码车载通信协议、打造像素游戏世界，还是构建真正能帮到人的 AI 工具——我都从"把东西做出来"中获得能量。目前我正在深耕汽车测试领域的 CAN 总线与 CANoe 技术，探索从玩法到像素美术的游戏开发，实验 AI 应用工具链的搭建，同时也在备考雅思。自驱型选手，动手派，永远在实践中学习。
-          </p>
+        <div class="body">
+          <h3>PiCas <span class="badge">Learning</span></h3>
+          <p class="en">A picture-based English app for IELTS: funny daily-life cartoons, vocabulary, quizzes and speaking.</p>
+          <p class="zh">看图学英语的雅思应用：搞笑生活漫画、词汇、测验与口语。</p>
+          <a class="go" href="https://hzs-max.github.io/picas/" target="_blank" rel="noopener">Open PiCas <span>→</span></a>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- ===== Projects ===== -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <h2 class="section-title reveal" id="projects-title">
-          Featured Projects
-          <span class="section-title-en">精选项目</span>
-        </h2>
-
-        <div class="projects-grid">
-          <!-- Project 1: PiCas -->
-          <article class="project-card reveal delay-1">
-            <div class="project-thumb" style="background: linear-gradient(135deg, #F9C74F, #F4A261);" aria-hidden="true">
-              <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
-                <!-- Camera body -->
-                <rect x="55" y="30" width="90" height="65" rx="14" fill="#FFF8EE" opacity="0.95"/>
-                <!-- Lens -->
-                <circle cx="100" cy="62" r="22" fill="#2D2A26"/>
-                <circle cx="100" cy="62" r="16" fill="#3D3A34"/>
-                <circle cx="100" cy="62" r="10" fill="#2D2A26"/>
-                <circle cx="94" cy="56" r="4" fill="#5A5650" opacity="0.6"/>
-                <!-- Flash -->
-                <rect x="125" y="40" width="12" height="8" rx="2" fill="#E0D8CB"/>
-                <!-- Button -->
-                <rect x="70" y="25" width="16" height="6" rx="2" fill="#E76F51"/>
-                <!-- Picture preview frame -->
-                <rect x="25" y="50" width="35" height="45" rx="4" fill="#fff" opacity="0.9" transform="rotate(-8 42 72)"/>
-                <rect x="29" y="54" width="27" height="32" rx="2" fill="#2A9D8F" opacity="0.3" transform="rotate(-8 42 72)"/>
-                <!-- Sparkles -->
-                <circle cx="165" cy="45" r="3" fill="#fff" opacity="0.8"/>
-                <circle cx="160" cy="70" r="2" fill="#fff" opacity="0.6"/>
-                <circle cx="175" cy="60" r="2.5" fill="#fff" opacity="0.7"/>
-              </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-header">
-                <h3 class="project-title">PiCas</h3>
-              </div>
-              <p class="project-desc">
-                <span class="lang-label en">EN</span>
-                A fun picture-based English learning app for IELTS, with funny daily-life cartoons, full lessons, quizzes, and speaking practice.
-              </p>
-              <p class="project-desc">
-                <span class="lang-label zh">中文</span>
-                一款有趣的看图学英语应用，面向雅思备考，包含搞笑生活漫画、完整课程、测验与口语练习。
-              </p>
-              <div class="project-footer">
-                <a href="https://hzs-max.github.io/picas/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open PiCas website in new tab">
-                  Open PiCas
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: Fire Color Life -->
-          <article class="project-card reveal delay-2">
-            <div class="project-thumb" style="background: linear-gradient(135deg, #2D2A26, #4A3F35);" aria-hidden="true">
-              <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
-                <!-- Ground / pixels -->
-                <rect x="0" y="100" width="200" height="20" fill="#1A1815"/>
-                <rect x="10" y="100" width="10" height="4" fill="#3D3428"/>
-                <rect x="30" y="100" width="8" height="4" fill="#3D3428"/>
-                <rect x="60" y="100" width="12" height="4" fill="#3D3428"/>
-                <rect x="90" y="100" width="8" height="4" fill="#3D3428"/>
-                <rect x="120" y="100" width="10" height="4" fill="#3D3428"/>
-                <rect x="150" y="100" width="8" height="4" fill="#3D3428"/>
-                <rect x="180" y="100" width="10" height="4" fill="#3D3428"/>
-
-                <!-- Left stick figure (fighter) - pixel style -->
-                <g fill="#FFF8EE">
-                  <!-- Head -->
-                  <rect x="48" y="28" width="14" height="14" rx="2"/>
-                  <!-- Body -->
-                  <rect x="52" y="42" width="6" height="22"/>
-                  <!-- Arms -->
-                  <rect x="38" y="46" width="14" height="5"/>
-                  <rect x="58" y="48" width="12" height="5"/>
-                  <!-- Legs -->
-                  <rect x="46" y="64" width="5" height="18"/>
-                  <rect x="58" y="64" width="5" height="18"/>
-                  <!-- Feet -->
-                  <rect x="44" y="82" width="8" height="4" rx="1"/>
-                  <rect x="58" y="82" width="8" height="4" rx="1"/>
-                </g>
-                <!-- Left fighter punch effect -->
-                <g fill="#E76F51">
-                  <rect x="30" y="44" width="10" height="9" rx="2"/>
-                  <rect x="24" y="46" width="6" height="5" rx="1"/>
-                </g>
-
-                <!-- Right stick figure -->
-                <g fill="#FFF8EE">
-                  <rect x="138" y="28" width="14" height="14" rx="2"/>
-                  <rect x="142" y="42" width="6" height="22"/>
-                  <rect x="148" y="46" width="14" height="5"/>
-                  <rect x="130" y="48" width="12" height="5"/>
-                  <rect x="136" y="64" width="5" height="18"/>
-                  <rect x="148" y="64" width="5" height="18"/>
-                  <rect x="134" y="82" width="8" height="4" rx="1"/>
-                  <rect x="148" y="82" width="8" height="4" rx="1"/>
-                </g>
-                <!-- Right fighter fire effect -->
-                <g fill="#E76F51">
-                  <rect x="160" y="44" width="10" height="9" rx="2"/>
-                </g>
-                <g fill="#F9C74F">
-                  <rect x="166" y="46" width="6" height="5" rx="1"/>
-                </g>
-
-                <!-- Fire sparks -->
-                <circle cx="100" cy="35" r="2" fill="#F9C74F"/>
-                <circle cx="90" cy="50" r="1.5" fill="#E76F51"/>
-                <circle cx="110" cy="45" r="2" fill="#F9C74F"/>
-                <circle cx="100" cy="60" r="1.5" fill="#E76F51"/>
-                <circle cx="85" cy="30" r="1.5" fill="#F9C74F"/>
-                <circle cx="115" cy="32" r="1.5" fill="#F9C74F"/>
-                <circle cx="100" cy="22" r="1" fill="#E76F51"/>
-              </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-header">
-                <h3 class="project-title">火彩人生</h3>
-                <span class="badge badge-accent">Playable · 可玩</span>
-              </div>
-              <p class="project-desc">
-                <span class="lang-label en">EN</span>
-                A 2D pixel emotion-fighting game with stick-figure characters, telling life feelings through combat.
-              </p>
-              <p class="project-desc">
-                <span class="lang-label zh">中文</span>
-                一款 2D 像素风情绪格斗游戏，以火柴人角色用格斗表达生活情绪。
-              </p>
-              <div class="project-footer">
-                <a href="https://hzs-max.github.io/fire-color-life/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Play Fire Color Life game in new tab">
-                  Play the game · 开始游戏
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: vnpy / Automotive -->
-          <article class="project-card reveal delay-3">
-            <div class="project-thumb" style="background: linear-gradient(135deg, #EDE3D3, #D8C9B0);" aria-hidden="true">
-              <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
-                <!-- Car silhouette (side view) -->
-                <g fill="#2D2A26" opacity="0.85">
-                  <path d="M 25 75 L 35 55 Q 45 45 60 42 L 100 40 Q 115 42 125 52 L 145 55 Q 160 58 170 72 L 175 75 L 175 85 L 25 85 Z"/>
-                  <!-- Windows -->
-                  <path d="M 50 52 Q 55 48 65 47 L 95 46 Q 105 47 112 55 L 50 55 Z" fill="#EDE3D3" opacity="0.5"/>
-                  <path d="M 105 48 Q 115 50 122 56 L 140 56 L 140 55 Q 130 48 118 47 Z" fill="#EDE3D3" opacity="0.5"/>
-                  <!-- Wheels -->
-                  <circle cx="55" cy="85" r="12" fill="#2D2A26"/>
-                  <circle cx="55" cy="85" r="6" fill="#7A7368"/>
-                  <circle cx="145" cy="85" r="12" fill="#2D2A26"/>
-                  <circle cx="145" cy="85" r="6" fill="#7A7368"/>
-                </g>
-
-                <!-- Chart / candlestick on right side -->
-                <g transform="translate(140, 20)">
-                  <!-- Axis -->
-                  <line x1="0" y1="0" x2="0" y2="65" stroke="#2A9D8F" stroke-width="1.5" opacity="0.6"/>
-                  <line x1="0" y1="65" x2="50" y2="65" stroke="#2A9D8F" stroke-width="1.5" opacity="0.6"/>
-                  <!-- Candlestick 1 -->
-                  <line x1="10" y1="15" x2="10" y2="40" stroke="#2A9D8F" stroke-width="1.5"/>
-                  <rect x="7" y="22" width="6" height="14" fill="#2A9D8F" rx="1"/>
-                  <!-- Candlestick 2 -->
-                  <line x1="22" y1="10" x2="22" y2="35" stroke="#E76F51" stroke-width="1.5"/>
-                  <rect x="19" y="18" width="6" height="12" fill="#E76F51" rx="1"/>
-                  <!-- Candlestick 3 -->
-                  <line x1="34" y1="25" x2="34" y2="55" stroke="#2A9D8F" stroke-width="1.5"/>
-                  <rect x="31" y="32" width="6" height="18" fill="#2A9D8F" rx="1"/>
-                </g>
-
-                <!-- Signal wave -->
-                <path d="M 15 30 Q 25 20 35 30 T 55 30" stroke="#2A9D8F" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="3 2"/>
-              </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-header">
-                <h3 class="project-title">vnpy · Automotive</h3>
-              </div>
-              <p class="project-desc">
-                <span class="lang-label en">EN</span>
-                Hands-on study of vnpy, an open-source Python quant-trading framework, plus CAN-bus/CANoe vehicle testing practice and protocol document processing.
-              </p>
-              <p class="project-desc">
-                <span class="lang-label zh">中文</span>
-                动手学习开源 Python 量化交易框架 vnpy，并实践 CAN 总线/CANoe 车载测试与协议文档处理。
-              </p>
-              <div class="project-footer">
-                <a href="https://github.com/hzs-max/vnpy" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View vnpy repository on GitHub">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                  View on GitHub
-                </a>
-              </div>
-            </div>
-          </article>
+      <!-- 火彩人生 -->
+      <article class="card rv">
+        <div class="art">
+          <svg viewBox="0 0 340 210" role="img" aria-label="Two stick figures duelling, one throwing fire">
+            <rect width="340" height="210" fill="#efe6d2"/>
+            <path d="M0 178h340" stroke="#17171c" stroke-width="3"/>
+            <g stroke="#17171c" stroke-width="1" opacity=".3"><path d="M0 192h340M0 202h340"/></g>
+            <!-- 左火柴人 -->
+            <g stroke="#17171c" stroke-width="3.4" fill="none" stroke-linecap="round">
+              <circle cx="96" cy="88" r="14"/>
+              <path d="M96 102v34M96 112l-20 12M96 112l22-8M96 136l-14 40M96 136l16 40"/>
+              <path d="M76 124l-12 4" stroke-width="2.6"/>
+            </g>
+            <!-- 拳 -->
+            <circle cx="60" cy="128" r="7" fill="#d9432c" stroke="#17171c" stroke-width="2.4"/>
+            <!-- 右火柴人 -->
+            <g stroke="#17171c" stroke-width="3.4" fill="none" stroke-linecap="round">
+              <circle cx="248" cy="88" r="14"/>
+              <path d="M248 102v34M248 112l-22 8M248 112l20-12M248 136l-14 40M248 136l16 40"/>
+            </g>
+            <!-- 火 -->
+            <g stroke="#d9432c" fill="#e8893a" stroke-width="2">
+              <path d="M206 116c-12-6-24-4-30 6 8-2 12 2 14 8 2-8 8-10 16-14z"/>
+              <path d="M196 100c-4-10 2-18 10-20-4 8 0 12 0 18z"/>
+              <path d="M212 96c-8-8-6-18 2-24 0 10 6 14 4 22z"/>
+            </g>
+            <!-- 情绪炸弹 -->
+            <g stroke="#17171c" fill="#fffdf6">
+              <path d="M160 40h48c6 0 10 4 10 10v20c0 6-4 10-10 10h-30l-12 12V80h-6c-6 0-10-4-10-10V50c0-6 4-10 10-10z" stroke-width="2.4"/>
+            </g>
+            <text x="168" y="62" font-family="Special Elite,monospace" font-size="11" fill="#17171c">MOOD = WEAPON</text>
+            <g stroke="#17171c" stroke-width="2" fill="none" opacity=".7"><path d="M170 74h24M198 74h14"/></g>
+          </svg>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== Skills ===== -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <h2 class="section-title reveal" id="skills-title">
-          Skills &amp; Learning
-          <span class="section-title-en">技能与学习</span>
-        </h2>
-
-        <div class="skills-grid">
-          <!-- Skill 1: Programming -->
-          <div class="skill-card reveal delay-1">
-            <div class="skill-header">
-              <div class="skill-icon teal" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </div>
-              <div>
-                <div class="skill-title">Programming &amp; Data</div>
-                <span class="skill-title-sub">编程与数据</span>
-              </div>
-            </div>
-            <div class="skill-chips">
-              <span class="chip teal">Python</span>
-              <span class="chip teal">JavaScript</span>
-              <span class="chip teal">TypeScript basics</span>
-              <span class="chip">Git</span>
-            </div>
-          </div>
-
-          <!-- Skill 2: Automotive -->
-          <div class="skill-card reveal delay-2">
-            <div class="skill-header">
-              <div class="skill-icon teal" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 17h14M5 17a2 2 0 0 1-2-2V11l2-5h14l2 5v4a2 2 0 0 1-2 2M7.5 17a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM16.5 17a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>
-                </svg>
-              </div>
-              <div>
-                <div class="skill-title">Automotive</div>
-                <span class="skill-title-sub">车载软件</span>
-              </div>
-            </div>
-            <div class="skill-chips">
-              <span class="chip teal">CAN bus</span>
-              <span class="chip teal">CANoe</span>
-              <span class="chip">Protocol parsing</span>
-              <span class="chip">Software testing</span>
-            </div>
-          </div>
-
-          <!-- Skill 3: Game & Art -->
-          <div class="skill-card reveal delay-3">
-            <div class="skill-header">
-              <div class="skill-icon accent" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="7" width="20" height="12" rx="3"></rect>
-                  <line x1="8" y1="11" x2="8" y2="15"></line>
-                  <line x1="6" y1="13" x2="10" y2="13"></line>
-                  <line x1="15" y1="12" x2="15.01" y2="12"></line>
-                  <line x1="18" y1="14" x2="18.01" y2="14"></line>
-                </svg>
-              </div>
-              <div>
-                <div class="skill-title">Game &amp; Art</div>
-                <span class="skill-title-sub">游戏与美术</span>
-              </div>
-            </div>
-            <div class="skill-chips">
-              <span class="chip accent">2D Pixel art</span>
-              <span class="chip accent">Game design</span>
-              <span class="chip">TA basics</span>
-            </div>
-          </div>
-
-          <!-- Skill 4: AI & Tools -->
-          <div class="skill-card reveal delay-4">
-            <div class="skill-header">
-              <div class="skill-icon sand" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3l1.912 5.813h6.113l-4.943 3.587 1.888 5.813L12 14.626l-4.97 3.587 1.888-5.813L3.975 8.813h6.113z"/>
-                </svg>
-              </div>
-              <div>
-                <div class="skill-title">AI &amp; Tools</div>
-                <span class="skill-title-sub">人工智能与工具</span>
-              </div>
-            </div>
-            <div class="skill-chips">
-              <span class="chip">AI toolchains</span>
-              <span class="chip">Prompt workflows</span>
-            </div>
-          </div>
-
-          <!-- Skill 5: Languages -->
-          <div class="skill-card reveal delay-5">
-            <div class="skill-header">
-              <div class="skill-icon sand" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-              </div>
-              <div>
-                <div class="skill-title">Languages</div>
-                <span class="skill-title-sub">语言</span>
-              </div>
-            </div>
-            <div class="skill-chips">
-              <span class="chip">English (IELTS prep)</span>
-              <span class="chip">Chinese (Native)</span>
-            </div>
-          </div>
+        <div class="body">
+          <h3>火彩人生 <span class="badge">Playable</span></h3>
+          <p class="en">A 2D side-scrolling emotion game: anger fires rockets, joy makes you invincible, sadness gives blue armour.</p>
+          <p class="zh">2D 横版情绪游戏：愤怒发射火箭，快乐无敌，悲伤化作蓝色护甲。</p>
+          <a class="go" href="https://hzs-max.github.io/fire-color-life/" target="_blank" rel="noopener">Play the game <span>→</span></a>
         </div>
+      </article>
 
-        <!-- Focus card -->
-        <div class="focus-card reveal">
-          <div class="focus-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <circle cx="12" cy="12" r="6"></circle>
-              <circle cx="12" cy="12" r="2"></circle>
-            </svg>
-          </div>
-          <div class="focus-content">
-            <h3>What I'm focused on now / 目前专注</h3>
-            <ul>
-              <li>Automotive testing skills · 车载测试技能</li>
-              <li>IELTS preparation · 雅思备考</li>
-              <li>Expanding Fire Color Life · 持续迭代《火彩人生》</li>
-            </ul>
-          </div>
+      <!-- 漫画 -->
+      <article class="card rv">
+        <div class="art">
+          <svg viewBox="0 0 340 210" role="img" aria-label="A comic page with three panels and a donkey">
+            <rect width="340" height="210" fill="#efe6d2"/>
+            <g stroke="#17171c" fill="#fffdf6">
+              <rect x="26" y="24" width="130" height="72" stroke-width="2.6"/>
+              <rect x="166" y="24" width="148" height="72" stroke-width="2.6"/>
+              <rect x="26" y="106" width="288" height="80" stroke-width="2.6"/>
+            </g>
+            <!-- 格子1：城堡 -->
+            <g stroke="#17171c" fill="none">
+              <path d="M46 96V66h12V56h10v10h10V54h10v12h10V56h10v10h12v30" stroke-width="2"/>
+              <path d="M84 96V80a7 7 0 0 1 14 0v16" stroke-width="1.8"/>
+            </g>
+            <!-- 格子2：对话 -->
+            <g stroke="#17171c" fill="none">
+              <path d="M186 40h58c5 0 8 3 8 8v18c0 5-3 8-8 8h-34l-12 10V74h-12c-5 0-8-3-8-8V48c0-5 3-8 8-8z" stroke-width="2.2"/>
+              <path d="M196 52h38M196 62h26" stroke-width="1.8" opacity=".6"/>
+            </g>
+            <!-- 格子3：驴 -->
+            <g stroke="#17171c" fill="none" stroke-linecap="round">
+              <path d="M132 178v-14l-4-16M164 178v-14l-4-16" stroke-width="2.2"/>
+              <path d="M114 150c0-14 14-20 28-20s26 8 26 20-10 14-24 14-30 0-30-14z" fill="#f7e8cc" stroke-width="2.6"/>
+              <path d="M110 128c-6-2-8 6-2 10" stroke-width="2.2"/>
+              <path d="M156 130c2-12 6-18 10-20l-8 2c-4 4-6 12-6 20z" fill="#f7e8cc" stroke-width="2.4"/>
+              <path d="M162 112l14 4c4 2 4 8 0 10l-13-1c-4-3-4-10-1-13z" fill="#f7e8cc" stroke-width="2.4"/>
+              <path d="M166 110l-4-14 7 11zM172 110l3-14 2 12z" fill="#f7e8cc" stroke-width="2"/>
+              <circle cx="170" cy="118" r="1.6" fill="#17171c"/>
+            </g>
+            <!-- 网点 -->
+            <g stroke="#17171c" opacity=".18"><path d="M40 118h2M60 118h2M80 118h2M100 118h2M120 118h2M140 118h2"/></g>
+          </svg>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== My vlog and daily life ===== -->
-    <section class="section" id="vlog" aria-labelledby="vlog-title">
-      <div class="vlog-art" aria-hidden="true">
-        <svg class="vlog-art-blob" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path fill="#2A9D8F" fill-opacity="0.12" d="M100 20 C140 20 180 55 180 100 C180 145 145 180 100 180 C60 180 25 150 20 105 C15 60 60 20 100 20 Z"/>
-        </svg>
-        <svg class="vlog-art-spiral" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path d="M100 100 C 108 100 112 106 110 112 C 106 122 92 124 84 116 C 74 106 76 88 90 82 C 106 75 124 86 128 102 C 133 122 118 140 98 142 C 74 144 58 124 62 102 C 66 78 90 64 112 70"
-            stroke="#E76F51" stroke-width="5" fill="none" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="container">
-        <h2 class="section-title reveal" id="vlog-title">
-          My vlog and daily life
-          <span class="section-title-en">我的影像与日常</span>
-        </h2>
-        <p class="vlog-intro reveal delay-1">
-          <span class="lang-label en">EN</span>
-          A little gallery of my everyday moments — photos and vlogs. Tap “Add” to keep them here on this device.
-          <br />
-          <span class="lang-label zh">中文</span>
-          存放日常照片与短视频的小空间，点击“添加”即可保存在本机浏览器中。
-        </p>
-
-        <div class="media-grid reveal delay-2" id="mediaGrid">
-          <button type="button" class="media-add" id="mediaAddBtn" aria-label="Add photo or video">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="16"></line>
-              <line x1="8" y1="12" x2="16" y2="12"></line>
-            </svg>
-            <span>Add photo / video<br />添加照片或视频</span>
-          </button>
-
-          <div class="media-placeholder" aria-hidden="true">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-              <circle cx="12" cy="13" r="4"></circle>
-            </svg>
-          </div>
-
-          <div class="media-placeholder" aria-hidden="true">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-              <line x1="7" y1="2" x2="7" y2="22"></line>
-              <line x1="17" y1="2" x2="17" y2="22"></line>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <line x1="2" y1="7" x2="7" y2="7"></line>
-              <line x1="2" y1="17" x2="7" y2="17"></line>
-              <line x1="17" y1="17" x2="22" y2="17"></line>
-              <line x1="17" y1="7" x2="22" y2="7"></line>
-            </svg>
-          </div>
+        <div class="body">
+          <h3>火彩人生漫画 <span class="badge">Comic</span></h3>
+          <p class="en">The story, drawn panel by panel in ink: a dragon, a donkey, and a prince called Fiona.</p>
+          <p class="zh">把故事一格一格画成墨线漫画：一条火龙、一头驴，和一位叫 Fiona 的王子。</p>
+          <a class="go" href="https://hzs-max.github.io/comic.html" target="_blank" rel="noopener">Read the comic <span>→</span></a>
         </div>
+      </article>
 
-        <p class="media-note reveal delay-3">
-          Items added here are stored privately in this browser on this device. To make a photo or vlog visible to every visitor on every device, send me the file and I will embed it permanently. ·
-          添加的内容私密保存在本机浏览器；若想让所有访客在任何设备都能看到，把文件发给我，我会永久嵌入网站。
-        </p>
-
-        <input type="file" id="mediaFileInput" accept="image/*,video/*" multiple hidden />
-      </div>
-    </section>
-
-    <!-- ===== Contact ===== -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <h2 class="section-title reveal" id="contact-title" style="text-align: center; padding-left: 0;">
-          Contact
-          <span class="section-title-en">联系</span>
-        </h2>
-        <style>
-          #contact .section-title::before { display: none; }
-          #contact .section-title { padding-left: 0; }
-        </style>
-
-        <div class="contact-intro reveal delay-1">
-          <p>
-            <span class="lang-label en">EN</span>
-            Thanks for stopping by! I'm always happy to chat about projects, ideas, or opportunities.
-          </p>
-          <p>
-            <span class="lang-label zh">中文</span>
-            感谢你的到访！我很乐意聊聊项目、想法或合作机会。
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <a href="mailto:2181064067@qq.com" class="contact-card reveal delay-2" aria-label="Send email to 2181064067@qq.com">
-            <div class="contact-icon teal" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </div>
-            <div class="contact-label">Email · 邮箱</div>
-            <div class="contact-value">2181064067@qq.com</div>
-          </a>
-
-          <a href="https://github.com/hzs-max" class="contact-card reveal delay-3" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub profile">
-            <div class="contact-icon dark" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-            </div>
-            <div class="contact-label">GitHub</div>
-            <div class="contact-value">hzs-max</div>
-          </a>
-        </div>
-
-        <p class="contact-footer-text reveal delay-4">
-          Open to internship conversations and interesting collaborations ·
-          <br class="hidden md:hidden" />
-          欢迎实习机会与有趣的合作交流。
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===== Footer ===== -->
-  <footer class="footer">
-    <div class="container">
-      © 2026 Zhongshuai G · Made with curiosity · 用好奇心制作
     </div>
+  </section>
+
+<!-- ================= SKILLS ================= -->
+  <section class="sec wrap" id="skills">
+    <div class="sec-head rv">
+      <h2>Skills &amp; learning<span>03 / 技能与学习</span></h2>
+      <span class="sec-num">03</span>
+    </div>
+    <div class="skill-grid">
+
+      <div class="skill rv">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <rect x="4" y="6" width="40" height="34" rx="4" fill="#efe6d2"/>
+            <path d="M4 16h40"/>
+            <circle cx="10" cy="11" r="1.6" fill="#d9432c" stroke="none"/>
+            <circle cx="16" cy="11" r="1.6" fill="#17171c" stroke="none"/>
+            <path d="M20 24l-5 5 5 5M28 24l5 5-5 5M25 22l-2 14"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Programming &amp; Data</h4>
+          <div class="sub">编程与数据</div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Git</span></div>
+        </div>
+      </div>
+
+      <div class="skill rv">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <path d="M8 32v-7l5-11h22l5 11v7" fill="#efe6d2"/>
+            <path d="M6 32h36v6H6z" fill="#efe6d2"/>
+            <path d="M14 26h5v5h-5zM29 26h5v5h-5z" fill="#fffdf6"/>
+            <circle cx="15" cy="38" r="4" fill="#efe6d2"/>
+            <circle cx="33" cy="38" r="4" fill="#efe6d2"/>
+            <path d="M20 20h8" stroke="#d9432c"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Automotive</h4>
+          <div class="sub">车载软件</div>
+          <div class="chips"><span class="chip hot">CAN bus</span><span class="chip hot">CANoe</span><span class="chip">Protocol parsing</span><span class="chip">Testing</span></div>
+        </div>
+      </div>
+
+      <div class="skill rv">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <path d="M14 34h20c5 0 8-4 6-9l-3-10c-1-4-5-5-8-3l-4 3h-4l-4-3c-3-2-7-1-8 3l-3 10c-2 5 1 9 6 9z" fill="#efe6d2"/>
+            <path d="M15 22v8M11 26h8" stroke="#d9432c"/>
+            <circle cx="31" cy="24" r="2.2" fill="#17171c" stroke="none"/>
+            <circle cx="36" cy="29" r="2.2" fill="#17171c" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Game &amp; Art</h4>
+          <div class="sub">游戏与美术</div>
+          <div class="chips"><span class="chip hot">Ink line art</span><span class="chip">Game design</span><span class="chip">TA basics</span></div>
+        </div>
+      </div>
+
+      <div class="skill rv">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <rect x="12" y="12" width="24" height="22" rx="4" fill="#efe6d2"/>
+            <path d="M24 8v4M18 38h12"/>
+            <circle cx="19" cy="22" r="2.4" fill="#17171c" stroke="none"/>
+            <circle cx="29" cy="22" r="2.4" fill="#17171c" stroke="none"/>
+            <path d="M19 29c3 3 7 3 10 0" stroke="#d9432c"/>
+            <path d="M36 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#b9841c" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <div>
+          <h4>AI &amp; Tools</h4>
+          <div class="sub">人工智能与工具</div>
+          <div class="chips"><span class="chip">AI toolchains</span><span class="chip">Prompt workflows</span></div>
+        </div>
+      </div>
+
+      <div class="skill rv">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <path d="M6 10h26c3 0 5 2 5 5v10c0 3-2 5-5 5H20l-9 8v-8H6c-3 0-5-2-5-5V15c0-3 2-5 5-5z" fill="#efe6d2"/>
+            <path d="M12 20h10M12 26h18" stroke-width="2"/>
+            <path d="M36 26h5v9l6-6" stroke="#d9432c" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Languages</h4>
+          <div class="sub">语言</div>
+          <div class="chips"><span class="chip hot">English · IELTS</span><span class="chip">Chinese · Native</span></div>
+        </div>
+      </div>
+
+      <div class="skill rv">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <path d="M24 42s14-13 14-24A14 14 0 1 0 10 18c0 11 14 24 14 24z" fill="#efe6d2"/>
+            <circle cx="24" cy="18" r="5" stroke="#d9432c"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Based in Shanghai</h4>
+          <div class="sub">常驻上海 · 九亭</div>
+          <div class="chips"><span class="chip">Open to internships</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="now rv">
+      <h4>Focused on right now / 目前专注</h4>
+      <ul>
+        <li>Automotive testing with CAN bus &amp; CANoe · 车载测试</li>
+        <li>IELTS preparation · 雅思备考</li>
+        <li>Expanding 火彩人生 into a full story game · 把《火彩人生》做成完整故事游戏</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= VLOG ================= -->
+  <section class="sec wrap" id="vlog">
+    <div class="sec-head rv">
+      <h2>My vlog and daily life<span>04 / 我的影像与日常</span></h2>
+      <span class="sec-num">04</span>
+    </div>
+    <p class="vlog-note rv">A corner reserved for your own footage — drop photos or vlogs in here and they stay on this device. · 这里留给你自己的影像：照片和 vlog 放进来，会保存在本机。</p>
+    <div class="media-grid rv" id="mediaGrid">
+      <button type="button" class="media-add" id="mediaAdd" aria-label="Add photo or video">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <rect x="6" y="14" width="36" height="26" rx="3"/>
+          <path d="M18 14l3-6h6l3 6"/>
+          <circle cx="24" cy="27" r="7"/>
+          <path d="M36 34v-8M32 30h8" stroke="#d9432c"/>
+        </svg>
+        <span>Add photo / video<br>添加照片或视频</span>
+      </button>
+      <div class="media-placeholder" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="7" y="9" width="34" height="30" rx="2" stroke-dasharray="5 5"/>
+          <path d="M14 32l8-11 6 8 4-5 6 8"/>
+          <circle cx="17" cy="17" r="3"/>
+        </svg>
+      </div>
+      <div class="media-placeholder" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="6" y="12" width="24" height="24" rx="3" stroke-dasharray="5 5"/>
+          <path d="M30 22l12-7v18l-12-7z"/>
+        </svg>
+      </div>
+      <div class="media-placeholder" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M8 16h32v20H8z" stroke-dasharray="5 5"/>
+          <path d="M12 10l4 6M20 10l4 6M28 10l4 6M36 10l4 6"/>
+        </svg>
+      </div>
+    </div>
+    <p class="media-note rv">Added items live privately in this browser. Want a photo visible to every visitor? Send it to me and I will draw it into the page permanently. ·  添加的内容只保存在本机浏览器；想让所有访客都看到，把文件发我，我把它永久画进页面。</p>
+    <input type="file" id="mediaInput" accept="image/*,video/*" multiple hidden>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="sec wrap" id="contact">
+    <div class="sec-head rv">
+      <h2>Say hello<span>05 / 联系</span></h2>
+      <span class="sec-num">05</span>
+    </div>
+    <p class="vlog-note rv">Happy to talk about internships, projects, or anything drawn in ink. · 欢迎聊实习、项目，或任何跟手绘有关的事。</p>
+    <div class="contact-grid">
+      <a class="ccard rv" href="mailto:2181064067@qq.com" aria-label="Email 2181064067@qq.com">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <rect x="5" y="11" width="38" height="26" rx="3" fill="#efe6d2"/>
+            <path d="M6 14l18 13 18-13"/>
+            <path d="M6 35l12-10M42 35l-12-10" opacity=".6"/>
+          </svg>
+        </div>
+        <div><div class="clab">Email · 邮箱</div><div class="val">2181064067@qq.com</div></div>
+      </a>
+      <a class="ccard rv" href="https://github.com/hzs-max" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <path d="M24 6c-9 0-16 7-16 16 0 7 5 13 11 15 1 0 1-1 1-2v-3c-4 1-5-2-5-2-1-2-2-3-2-3-2-1 0-1 0-1 2 0 3 2 3 2 2 3 5 2 6 1 0-1 1-2 1-3-4 0-7-2-7-7 0-2 1-4 2-5 0-1-1-2 0-4 0 0 2-1 5 2 2 0 3-1 5-1s3 1 5 1c3-3 5-2 5-2 1 2 0 3 0 4 1 1 2 3 2 5 0 5-3 7-7 7 1 1 1 2 1 3v5c0 1 0 2 1 2 6-2 11-8 11-15 0-9-7-16-16-16z" fill="#efe6d2"/>
+          </svg>
+        </div>
+        <div><div class="clab">GitHub</div><div class="val">hzs-max</div></div>
+      </a>
+      <a class="ccard rv" href="https://hzs-max.github.io/comic.html" target="_blank" rel="noopener">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <rect x="7" y="8" width="34" height="32" rx="2" fill="#efe6d2"/>
+            <path d="M7 22h34M24 8v14M7 40l6-6M41 40l-6-6"/>
+            <circle cx="17" cy="15" r="3" stroke="#d9432c"/>
+          </svg>
+        </div>
+        <div><div class="clab">Comic · 漫画</div><div class="val">Read 火彩人生</div></div>
+      </a>
+      <a class="ccard rv" href="https://hzs-max.github.io/picas/" target="_blank" rel="noopener">
+        <div class="ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#17171c" stroke-width="2.4" stroke-linecap="round">
+            <rect x="7" y="13" width="34" height="24" rx="4" fill="#efe6d2"/>
+            <circle cx="24" cy="25" r="8"/>
+            <circle cx="24" cy="25" r="3" fill="#d9432c" stroke="none"/>
+            <path d="M32 17h4"/>
+          </svg>
+        </div>
+        <div><div class="clab">App · 应用</div><div class="val">PiCas</div></div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot wrap">
+    <span>© 2026 高忠帅 · Zhongshuai G</span>
+    <span>Drawn in ink · 墨线手绘</span>
   </footer>
+</main>
 
-  <!-- ===== Lightbox ===== -->
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Media viewer">
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close viewer">&times;</button>
-    <div class="lightbox-content" id="lightboxContent"></div>
-  </div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Media viewer">
+  <button type="button" class="x" id="lbClose" aria-label="Close">&times;</button>
+  <div id="lbBody"></div>
+</div>
 
-  <script>
-    // ===== Navigation scroll effect =====
-    const nav = document.getElementById('nav');
-    let lastScroll = 0;
+<script>
+(function(){
+  "use strict";
 
-    function onScroll() {
-      const scrollY = window.scrollY;
-      if (scrollY > 20) {
-        nav.classList.add('scrolled');
-      } else {
-        nav.classList.remove('scrolled');
-      }
-      lastScroll = scrollY;
-    }
+  /* nav */
+  var navToggle = document.getElementById('navToggle');
+  var mmenu = document.getElementById('mmenu');
+  navToggle.addEventListener('click', function(){
+    var open = mmenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mmenu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ mmenu.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); }
+  });
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+  /* reveal */
+  var rvs = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); } });
+    }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+    Array.prototype.forEach.call(rvs, function(el){ io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(rvs, function(el){ el.classList.add('on'); });
+  }
 
-    // ===== Mobile menu toggle =====
-    const navToggle = document.getElementById('navToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
+  /* avatar moods */
+  var avatar = document.getElementById('avatar');
+  var bubEn = document.getElementById('bubEn');
+  var bubZh = document.getElementById('bubZh');
+  var moods = ['m-normal','m-happy','m-surprised','m-wink'];
+  var text = {
+    normal:['Touch my head!','摸摸我的头'],
+    happy:['Heehee, that tickles!','嘻嘻，好痒！'],
+    surprised:['Whoa! You surprised me!','哇，你吓到我啦！'],
+    wink:['Stay curious, my friend.','保持好奇，朋友。']
+  };
+  var order = ['normal','surprised','wink','happy'];
+  var idx = 0;
+  function setMood(m){
+    moods.forEach(function(c){ avatar.classList.remove(c); });
+    avatar.classList.add('m-' + m);
+    bubEn.textContent = text[m][0];
+    bubZh.textContent = text[m][1];
+  }
+  avatar.addEventListener('mouseenter', function(){ if(avatar.classList.contains('m-normal')) setMood('happy'); });
+  avatar.addEventListener('mouseleave', function(){ idx = 0; setMood('normal'); });
+  function next(){
+    idx = (idx + 1) % order.length;
+    setMood(order[idx]);
+  }
+  avatar.addEventListener('click', next);
+  avatar.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); next(); }
+  });
 
-    navToggle.addEventListener('click', function () {
-      const isOpen = mobileMenu.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  /* media gallery (IndexedDB) */
+  var DB = 'picas-profile-v2', STORE = 'media';
+  var dbp = null;
+  function openDB(){
+    if(dbp) return dbp;
+    dbp = new Promise(function(res, rej){
+      var req = indexedDB.open(DB, 1);
+      req.onupgradeneeded = function(){
+        var db = req.result;
+        if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, {keyPath:'id'});
+      };
+      req.onsuccess = function(){ res(req.result); };
+      req.onerror = function(){ rej(req.error); };
     });
-
-    function closeMobileMenu() {
-      mobileMenu.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    }
-
-    // Close mobile menu when clicking outside
-    document.addEventListener('click', function (e) {
-      if (!nav.contains(e.target) && mobileMenu.classList.contains('open')) {
-        closeMobileMenu();
-      }
+    return dbp;
+  }
+  function all(){
+    return openDB().then(function(db){
+      return new Promise(function(res, rej){
+        var r = db.transaction(STORE).objectStore(STORE).getAll();
+        r.onsuccess = function(){ res(r.result); };
+        r.onerror = function(){ rej(r.error); };
+      });
     });
-
-    // ===== Scroll reveal animation =====
-    const revealElements = document.querySelectorAll('.reveal');
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
+  }
+  function put(rec){
+    return openDB().then(function(db){
+      return new Promise(function(res, rej){
+        var r = db.transaction(STORE,'readwrite').objectStore(STORE).put(rec);
+        r.onsuccess = function(){ res(); };
+        r.onerror = function(){ rej(r.error); };
       });
-
-      revealElements.forEach(function (el) {
-        observer.observe(el);
-      });
-    } else {
-      // Fallback: show everything
-      revealElements.forEach(function (el) {
-        el.classList.add('visible');
-      });
-    }
-
-    // ===== Close mobile menu on Escape =====
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-        closeMobileMenu();
-        navToggle.focus();
-      }
     });
-
-    // ===== Interactive avatar: expressions =====
-    const avatar = document.getElementById('heroAvatar');
-    const bubbleEn = document.getElementById('bubbleEn');
-    const bubbleZh = document.getElementById('bubbleZh');
-    const moodClasses = ['mood-normal', 'mood-happy', 'mood-surprised', 'mood-wink'];
-    const moodTexts = {
-      normal: ['Touch my head!', '摸摸我的头'],
-      happy: ['Heehee, that tickles!', '嘻嘻，好痒！'],
-      surprised: ['Whoa! You surprised me!', '哇，你吓到我啦！'],
-      wink: ['Stay curious, my friend.', '保持好奇，朋友。']
-    };
-    const cycle = ['normal', 'surprised', 'wink', 'happy'];
-    let moodIndex = 0;
-
-    function setMood(mood) {
-      moodClasses.forEach(function (c) { avatar.classList.remove(c); });
-      avatar.classList.add('mood-' + mood);
-      bubbleEn.textContent = moodTexts[mood][0];
-      bubbleZh.textContent = moodTexts[mood][1];
-    }
-
-    avatar.addEventListener('mouseenter', function () {
-      if (avatar.classList.contains('mood-normal')) setMood('happy');
+  }
+  function del(id){
+    return openDB().then(function(db){
+      return new Promise(function(res, rej){
+        var r = db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);
+        r.onsuccess = function(){ res(); };
+        r.onerror = function(){ rej(r.error); };
+      });
     });
-    avatar.addEventListener('mouseleave', function () {
-      moodIndex = 0;
-      setMood('normal');
-    });
-    avatar.addEventListener('click', function () {
-      moodIndex = (moodIndex + 1) % cycle.length;
-      setMood(cycle[moodIndex]);
-    });
-    avatar.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        moodIndex = (moodIndex + 1) % cycle.length;
-        setMood(cycle[moodIndex]);
-      }
-    });
+  }
 
-    // ===== Media gallery (IndexedDB) =====
-    const DB_NAME = 'picas-profile-v2';
-    const STORE = 'media';
-    let dbPromise = null;
+  var grid = document.getElementById('mediaGrid');
+  var addBtn = document.getElementById('mediaAdd');
+  var input = document.getElementById('mediaInput');
+  var holders = grid.querySelectorAll('.media-placeholder');
+  var urls = {};
 
-    function openDB() {
-      if (dbPromise) return dbPromise;
-      dbPromise = new Promise(function (resolve, reject) {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = function () {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(STORE)) {
-            db.createObjectStore(STORE, { keyPath: 'id' });
-          }
-        };
-        req.onsuccess = function () { resolve(req.result); };
-        req.onerror = function () { reject(req.error); };
-      });
-      return dbPromise;
-    }
+  function esc(s){ return String(s || 'media').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  function urlOf(rec){
+    if(!urls[rec.id]) urls[rec.id] = URL.createObjectURL(rec.blob);
+    return urls[rec.id];
+  }
 
-    function idbAll() {
-      return openDB().then(function (db) {
-        return new Promise(function (resolve, reject) {
-          const r = db.transaction(STORE).objectStore(STORE).getAll();
-          r.onsuccess = function () { resolve(r.result); };
-          r.onerror = function () { reject(r.error); };
-        });
-      });
-    }
+  var lb = document.getElementById('lb');
+  var lbBody = document.getElementById('lbBody');
+  function openLb(rec){
+    var isV = rec.type.indexOf('video/') === 0;
+    lbBody.innerHTML = isV
+      ? '<video src="' + urlOf(rec) + '" controls autoplay playsinline></video>'
+      : '<img src="' + urlOf(rec) + '" alt="' + esc(rec.name) + '">';
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb(){
+    lb.hidden = true;
+    lbBody.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !lb.hidden) closeLb(); });
 
-    function idbPut(rec) {
-      return openDB().then(function (db) {
-        return new Promise(function (resolve, reject) {
-          const r = db.transaction(STORE, 'readwrite').objectStore(STORE).put(rec);
-          r.onsuccess = function () { resolve(); };
-          r.onerror = function () { reject(r.error); };
-        });
-      });
-    }
+  var trashSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
 
-    function idbDel(id) {
-      return openDB().then(function (db) {
-        return new Promise(function (resolve, reject) {
-          const r = db.transaction(STORE, 'readwrite').objectStore(STORE).delete(id);
-          r.onsuccess = function () { resolve(); };
-          r.onerror = function () { reject(r.error); };
-        });
-      });
-    }
-
-    const mediaGrid = document.getElementById('mediaGrid');
-    const addBtn = document.getElementById('mediaAddBtn');
-    const fileInput = document.getElementById('mediaFileInput');
-    const placeholders = mediaGrid.querySelectorAll('.media-placeholder');
-    const objectUrls = new Map();
-
-    function escapeAttr(s) {
-      return String(s || 'media').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-    }
-
-    function urlFor(rec) {
-      if (!objectUrls.has(rec.id)) objectUrls.set(rec.id, URL.createObjectURL(rec.blob));
-      return objectUrls.get(rec.id);
-    }
-
-    function openLightbox(rec) {
-      const url = urlFor(rec);
-      const isVideo = rec.type.startsWith('video/');
-      const safeName = escapeAttr(rec.name);
-      lightboxContent.innerHTML = isVideo
-        ? '<video src="' + url + '" controls autoplay playsinline></video>'
-        : '<img src="' + url + '" alt="' + safeName + '">';
-      lightbox.hidden = false;
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-      lightbox.hidden = true;
-      lightboxContent.innerHTML = '';
-      document.body.style.overflow = '';
-    }
-
-    function renderMedia(items) {
-      mediaGrid.querySelectorAll('.media-card').forEach(function (n) { n.remove(); });
-      const sorted = items.slice().sort(function (a, b) { return a.createdAt - b.createdAt; });
-      sorted.forEach(function (rec) {
-        const url = urlFor(rec);
-        const isVideo = rec.type.startsWith('video/');
-        const safeName = escapeAttr(rec.name);
-        const card = document.createElement('div');
-        card.className = 'media-card';
-        card.innerHTML =
-          '<button type="button" class="media-view" aria-label="View ' + safeName + '">' +
-            (isVideo
-              ? '<video src="' + url + '" muted playsinline preload="metadata"></video><span class="media-play">&#9654;</span>'
-              : '<img src="' + url + '" alt="' + safeName + '">') +
-          '</button>' +
-          '<div class="media-bar">' +
-            '<span class="media-kind">' + (isVideo ? 'VLOG' : 'PHOTO') + '</span>' +
-            '<button type="button" class="media-delete" aria-label="Delete ' + safeName + '">' +
-              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-                '<polyline points="3 6 5 6 21 6"></polyline>' +
-                '<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>' +
-              '</svg>' +
-            '</button>' +
-          '</div>';
-        card.querySelector('.media-view').addEventListener('click', function () { openLightbox(rec); });
-        card.querySelector('.media-delete').addEventListener('click', async function () {
-          if (confirm('Remove this item from this device? · 确定从本机删除？')) {
-            await idbDel(rec.id);
-            const u = objectUrls.get(rec.id);
-            if (u) { URL.revokeObjectURL(u); objectUrls.delete(rec.id); }
-            loadMedia();
-          }
-        });
-        mediaGrid.appendChild(card);
-      });
-      placeholders.forEach(function (p) { p.style.display = sorted.length ? 'none' : ''; });
-    }
-
-    async function loadMedia() {
-      try {
-        const items = await idbAll();
-        renderMedia(items || []);
-      } catch (err) {
-        console.error('Media load failed:', err);
-      }
-    }
-
-    addBtn.addEventListener('click', function () { fileInput.click(); });
-    fileInput.addEventListener('change', async function () {
-      const files = Array.from(fileInput.files || []);
-      try {
-        for (const f of files) {
-          await idbPut({
-            id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
-            type: f.type || 'application/octet-stream',
-            name: f.name,
-            blob: f,
-            createdAt: Date.now()
+  function render(items){
+    Array.prototype.forEach.call(grid.querySelectorAll('.media-card'), function(n){ n.remove(); });
+    items.slice().sort(function(a,b){ return a.createdAt - b.createdAt; }).forEach(function(rec){
+      var isV = rec.type.indexOf('video/') === 0;
+      var card = document.createElement('div');
+      card.className = 'media-card';
+      card.innerHTML =
+        '<button type="button" class="media-view" aria-label="View ' + esc(rec.name) + '">' +
+          (isV ? '<video src="' + urlOf(rec) + '" muted playsinline preload="metadata"></video><span class="media-play">&#9654;</span>'
+               : '<img src="' + urlOf(rec) + '" alt="' + esc(rec.name) + '">') +
+        '</button>' +
+        '<div class="media-bar"><span class="media-kind">' + (isV ? 'VLOG' : 'PHOTO') + '</span>' +
+        '<button type="button" class="media-del" aria-label="Delete ' + esc(rec.name) + '">' + trashSvg + '</button></div>';
+      card.querySelector('.media-view').addEventListener('click', function(){ openLb(rec); });
+      card.querySelector('.media-del').addEventListener('click', function(){
+        if(confirm('Remove from this device? · 从本机删除？')){
+          del(rec.id).then(function(){
+            if(urls[rec.id]){ URL.revokeObjectURL(urls[rec.id]); delete urls[rec.id]; }
+            load();
           });
         }
-      } catch (err) {
-        console.error(err);
-        alert('Could not save the file (storage may be full). · 保存失败，存储空间可能已满。');
-      }
-      fileInput.value = '';
-      loadMedia();
+      });
+      grid.appendChild(card);
     });
+    Array.prototype.forEach.call(holders, function(p){ p.style.display = items.length ? 'none' : ''; });
+  }
 
-    // Lightbox wiring
-    const lightbox = document.getElementById('lightbox');
-    const lightboxContent = document.getElementById('lightboxContent');
-    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
-    });
+  function load(){
+    all().then(function(items){ render(items || []); }).catch(function(err){ console.error('media load', err); });
+  }
 
-    loadMedia();
-  </script>
+  addBtn.addEventListener('click', function(){ input.click(); });
+  input.addEventListener('change', function(){
+    var files = Array.prototype.slice.call(input.files || []);
+    var chain = Promise.resolve();
+    files.forEach(function(f){
+      chain = chain.then(function(){
+        return put({
+          id:'m_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+          type: f.type || 'application/octet-stream',
+          name: f.name,
+          blob: f,
+          createdAt: Date.now()
+        });
+      });
+    });
+    chain.then(function(){ input.value = ''; load(); })
+         .catch(function(err){ console.error(err); alert('Could not save (storage may be full). · 保存失败，存储可能已满。'); });
+  });
+
+  load();
+})();
+</script>
 </body>
 </html>
