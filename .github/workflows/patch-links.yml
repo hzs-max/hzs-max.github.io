@@ -1,0 +1,14 @@
+name: patch-links
+on:
+  push:
+    paths:
+      - "patch/links.py"
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply
+        run: python3 patch/links.py
