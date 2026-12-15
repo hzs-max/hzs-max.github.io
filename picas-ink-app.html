@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PiCas · 墨线版应用 / The Inked App</title>
+<meta name="description" content="PiCas 看图学英语，墨线皮肤版：纸底、墨边、硬阴影。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5efdf'/%3E%3Crect x='9' y='4' width='14' height='24' rx='3' fill='none' stroke='%2317171c' stroke-width='2'/%3E%3Ccircle cx='16' cy='23' r='1.8' fill='%23d9432c'/%3E%3C/svg%3E">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#f5efdf;color:#17171c;
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  #app{display:block;width:100%;height:100vh;height:100dvh;border:0;background:#f5efdf}
+  #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;
+    background:#f5efdf;z-index:9;padding:24px;text-align:center;transition:opacity .35s ease}
+  #boot.gone{opacity:0;pointer-events:none}
+  #boot .seal{width:50px;height:50px;border:3px solid #17171c;background:#fffdf6;box-shadow:5px 5px 0 #17171c;
+    display:grid;place-items:center}
+  #boot .seal svg{width:25px;height:25px}
+  #boot b{font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:.04em}
+  #boot small{font-size:11.5px;color:#7d7768}
+  #boot .bar{width:170px;height:6px;border:2px solid #17171c;background:#fffdf6;overflow:hidden}
+  #boot .bar i{display:block;height:100%;width:36%;background:#d9432c;animation:run 1.05s ease-in-out infinite}
+  @keyframes run{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
+  .tap{position:fixed;right:10px;bottom:10px;z-index:8;display:flex;align-items:center;gap:6px;
+    border:2px solid #17171c;background:#fffdf6;box-shadow:3px 3px 0 #17171c;padding:5px 9px;
+    font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:#17171c;text-decoration:none;opacity:.5;transition:.15s}
+  .tap:hover{opacity:1;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #17171c}
+</style>
+</head>
+<body>
+
+<div id="boot">
+  <div class="seal" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#17171c" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="15" rx="3"/><circle cx="12" cy="13.5" r="4.2"/><circle cx="12" cy="13.5" r="1.5" fill="#17171c"/><path d="M8 6l1.6-2.4h4.8L16 6"/></svg>
+  </div>
+  <b>正在给应用换墨线</b>
+  <small>Inking the app…</small>
+  <div class="bar"><i></i></div>
+</div>
+
+<a class="tap" href="https://hzs-max.github.io/picas-ink.html">Ink · 说明</a>
+
+<iframe id="app" title="PiCas 应用" allow="microphone; camera; autoplay"></iframe>
+
+<script>
+(function () {
+  "use strict";
+
+  var qs = new URLSearchParams(location.search);
+  var APP = qs.get("app") || "picas/index.html";
+  var CSS = qs.get("css") || "ink-skin.css";
+
+  var frame = document.getElementById("app");
+  var boot = document.getElementById("boot");
+  var skinText = null;
+
+  // 兜底：取不到 ink-skin.css 时也用这套核心 token
+  var FALLBACK = [
+    ":root{--background:#f5efdf;--foreground:#17171c;--card:#fffdf6;--card-foreground:#17171c;",
+    "--primary:#17171c;--primary-foreground:#f5efdf;--secondary:#efe6d2;--secondary-foreground:#17171c;",
+    "--muted:#efe6d2;--muted-foreground:#7d7768;--accent:#efe6d2;--accent-foreground:#17171c;",
+    "--border:#17171c;--input:#c9c1ad;--ring:#d9432c;--destructive:#d9432c;--radius:2px;",
+    "--font-serif:\"Noto Serif SC\",Georgia,serif}",
+    "html,body{background:#f5efdf!important;color:#17171c}",
+    "h1,h2,h3,h4{font-family:\"Noto Serif SC\",serif!important;font-weight:900!important}"
+  ].join("");
+
+  function ink() {
+    var d;
+    try { d = frame.contentDocument; } catch (e) { return false; }
+    if (!d || !d.head) return false;
+    if (d.getElementById("ink-skin")) return true;
+
+    var st = d.createElement("style");
+    st.id = "ink-skin";
+    st.textContent = skinText || FALLBACK;
+    d.head.appendChild(st);
+
+    var lk = d.createElement("link");
+    lk.rel = "stylesheet";
+    lk.href = "https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap";
+    d.head.appendChild(lk);
+
+    if (d.documentElement) d.documentElement.style.background = "#f5efdf";
+    return true;
+  }
+
+  function hideBoot() {
+    if (boot) boot.classList.add("gone");
+  }
+
+  // 先取皮肤文本（同源），再挂 iframe，避免注入时机落在样式到位之前
+  fetch(CSS, { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.text() : ""; })
+    .catch(function () { return ""; })
+    .then(function (txt) { skinText = txt || null; })
+
+    .then(function () {
+      frame.addEventListener("load", function () {
+        ink();
+        var n = 0;
+        var t = setInterval(function () { ink(); if (++n > 14) clearInterval(t); }, 250);
+        setTimeout(hideBoot, 380);
+        // 应用是 SPA：路由切换会重建节点，补一次墨色底
+        try {
+          var d = frame.contentDocument;
+          if (d && d.body && !d.body.dataset.ink) {
+            d.body.dataset.ink = "1";
+            d.body.style.background = "#f5efdf";
+          }
+        } catch (e) {}
+      });
+      frame.src = APP;
+    });
+})();
+</script>
+</body>
+</html>

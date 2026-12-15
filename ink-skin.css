@@ -1,0 +1,76 @@
+/* PiCas 墨线皮肤 / Ink skin
+   只覆盖应用自身的语义色变量与少量结构套色，不改动应用逻辑。
+   Overrides the app's semantic tokens only; no logic is touched. */
+
+:root{
+  --background:#f5efdf;            /* 纸 */
+  --foreground:#17171c;            /* 墨 */
+  --card:#fffdf6;
+  --card-foreground:#17171c;
+  --popover:#fffdf6;
+  --popover-foreground:#17171c;
+  --primary:#17171c;               /* 主按钮：实墨底 */
+  --primary-foreground:#f5efdf;
+  --secondary:#efe6d2;
+  --secondary-foreground:#17171c;
+  --muted:#efe6d2;
+  --muted-foreground:#7d7768;
+  --accent:#efe6d2;
+  --accent-foreground:#17171c;
+  --info:#3f5d7a;
+  --info-foreground:#f5efdf;
+  --destructive:#d9432c;           /* 火漆红 */
+  --destructive-foreground:#fffdf6;
+  --success:#6f7a3c;
+  --success-foreground:#f7f7ee;
+  --warning:#b9841c;
+  --warning-foreground:#fffaf0;
+  --border:#17171c;                /* 描边全部走墨色 */
+  --input:#c9c1ad;
+  --ring:#d9432c;
+  --chart-1:#d9432c;
+  --chart-2:#b9841c;
+  --chart-3:#6f7a3c;
+  --chart-4:#8fb8d6;
+  --chart-5:#17171c;
+  --radius:2px;                    /* 方角，像印的 */
+  --shadow-color:#17171c;
+  --shadow-opacity:.14;
+  --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-serif:"Noto Serif SC","Songti SC",Georgia,serif;
+}
+
+html,body{
+  background:#f5efdf !important;
+  color:#17171c;
+}
+body{
+  background-image:
+    radial-gradient(circle at 8% -6%, rgba(217,67,44,.05), transparent 50%),
+    radial-gradient(circle at 102% 80%, rgba(111,122,60,.06), transparent 55%);
+  background-attachment:fixed;
+}
+::selection{background:#d9432c;color:#fffdf6}
+
+/* 标题：衷线、粗、收紧字距 */
+h1,h2,h3,h4{
+  font-family:"Noto Serif SC","Songti SC",Georgia,serif !important;
+  font-weight:900 !important;
+  letter-spacing:-.01em;
+}
+
+/* 圆角收方 */
+.rounded-lg,.rounded-xl,.rounded-2xl,.rounded-3xl,.rounded-full{border-radius:2px !important}
+.rounded-t-lg,.rounded-t-xl,.rounded-t-2xl{border-radius:2px !important}
+.rounded-b-lg,.rounded-b-xl,.rounded-b-2xl{border-radius:2px !important}
+
+/* 卡片：墨边 + 硬投影 */
+[class*="bg-card"]{
+  border:2px solid #17171c;
+  box-shadow:4px 4px 0 rgba(23,23,28,.16);
+}
+
+/* 主按钮：加一点硬投影，按下去有回弹 */
+[class*="bg-primary"]{box-shadow:3px 3px 0 rgba(23,23,28,.32)}
+button,[role="button"]{transition:transform .12s ease,box-shadow .12s ease}
+button:active,[role="button"]:active{transform:translate(1px,1px)}
