@@ -6,7 +6,6 @@
 <title>高忠帅 · Zhongshuai G — Ink Portfolio</title>
 <meta name="description" content="Zhongshuai G 高忠帅 — automotive software, pixel games, AI. Hand-drawn ink portfolio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5efdf'/%3E%3Ccircle cx='16' cy='12' r='6' fill='none' stroke='%2317171c' stroke-width='2'/%3E%3Cpath d='M16 18v9M16 21l-6 4M16 21l6 4' stroke='%2317171c' stroke-width='2'/%3E%3Cpath d='M10 9l2-4 4 3 4-3 2 4' stroke='%23d9432c' stroke-width='2' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Special+Elite&display=swap">
 <style>
 :root{
   --paper:#f5efdf;--paper2:#efe6d2;--panel:#fffdf6;
@@ -18,7 +17,7 @@
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:78px}
 body{
   background:var(--paper);color:var(--ink);
-  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-family:"PingFang SC","Microsoft YaHei","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   line-height:1.68;font-size:15.5px;
   background-image:radial-gradient(circle at 15% -5%,rgba(217,67,44,.07),transparent 52%),
     radial-gradient(circle at 105% 60%,rgba(111,122,60,.07),transparent 55%);
@@ -32,8 +31,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 /* ---------- nav ---------- */
 .nav{position:sticky;top:0;z-index:90;background:rgba(245,239,223,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.brand{display:flex;align-items:center;gap:9px;font-family:"Special Elite",monospace;letter-spacing:.1em;font-size:12.5px;text-transform:uppercase}
-.brand .seal{width:30px;height:30px;border:2px solid var(--ink);display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-weight:900;font-size:13px;background:var(--panel);box-shadow:2px 2px 0 var(--ink)}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Courier New",monospace;letter-spacing:.1em;font-size:12.5px;text-transform:uppercase}
+.brand .seal{width:30px;height:30px;border:2px solid var(--ink);display:grid;place-items:center;font-family:"Songti SC","SimSun",serif;font-weight:900;font-size:13px;background:var(--panel);box-shadow:2px 2px 0 var(--ink)}
 .nav-links{display:none;gap:2px;list-style:none}
 .nav-links a{display:block;padding:6px 10px;font-size:12.5px;font-weight:500;color:var(--ink2);border-bottom:2px solid transparent;transition:.15s}
 .nav-links a:hover{color:var(--fire);border-bottom-color:var(--fire)}
@@ -44,22 +43,22 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .mmenu a:last-child{border-bottom:0}
 
 /* ---------- shared type ---------- */
-.kicker{font-family:"Special Elite",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.kicker{font-family:"Courier New",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .sec{padding-top:52px;padding-bottom:52px;position:relative}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;border-bottom:2px solid var(--ink);padding-bottom:10px;flex-wrap:wrap}
-.sec-head h2{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:clamp(24px,4vw,34px);line-height:1.1;letter-spacing:-.01em}
-.sec-head h2 span{display:block;font-family:"Special Elite",monospace;font-size:10.5px;letter-spacing:.2em;color:var(--muted);font-weight:400;margin-top:5px;text-transform:uppercase}
-.sec-num{font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.16em;color:var(--fire)}
+.sec-head h2{font-family:"Songti SC","SimSun","Songti SC",serif;font-weight:900;font-size:clamp(24px,4vw,34px);line-height:1.1;letter-spacing:-.01em}
+.sec-head h2 span{display:block;font-family:"Courier New",monospace;font-size:10.5px;letter-spacing:.2em;color:var(--muted);font-weight:400;margin-top:5px;text-transform:uppercase}
+.sec-num{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.16em;color:var(--fire)}
 .p{color:var(--ink2);font-size:14.5px;line-height:1.85}
 .p+.p{margin-top:12px}
-.tag{display:inline-block;font-family:"Special Elite",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid var(--ink);padding:1px 6px;margin-right:6px;vertical-align:2px}
+.tag{display:inline-block;font-family:"Courier New",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid var(--ink);padding:1px 6px;margin-right:6px;vertical-align:2px}
 
 /* ---------- hero ---------- */
 .hero{padding-top:40px;padding-bottom:30px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
-.hero h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(36px,7.4vw,62px);line-height:1.02;letter-spacing:-.02em;margin:10px 0 4px}
+.hero h1{font-family:"Songti SC","SimSun",serif;font-weight:900;font-size:clamp(36px,7.4vw,62px);line-height:1.02;letter-spacing:-.02em;margin:10px 0 4px}
 .hero h1 em{font-style:normal;color:var(--fire)}
-.hero .zhname{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(15px,2.4vw,19px);letter-spacing:.34em;color:var(--ink2);margin:10px 0 18px}
+.hero .zhname{font-family:"Songti SC","SimSun",serif;font-weight:700;font-size:clamp(15px,2.4vw,19px);letter-spacing:.34em;color:var(--ink2);margin:10px 0 18px}
 .hero p.lead{font-size:14.5px;color:var(--ink2);max-width:46ch}
 .hero p.lead b{font-weight:700;color:var(--ink)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
@@ -92,7 +91,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .about-grid{display:grid;grid-template-columns:1fr;gap:22px}
 .desk{border:2px solid var(--ink);background:var(--paper2);box-shadow:6px 6px 0 rgba(23,23,28,.85);padding:0;overflow:hidden}
 .desk svg{display:block;width:100%;height:auto}
-.caption{padding:9px 12px;border-top:2px solid var(--ink);background:var(--panel);font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.caption{padding:9px 12px;border-top:2px solid var(--ink);background:var(--panel);font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- projects ---------- */
 .proj-grid{display:grid;grid-template-columns:1fr;gap:20px}
@@ -101,8 +100,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .card .art{background:var(--paper2);border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
 .card .art svg{display:block;width:100%;height:auto}
 .card .body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
-.card h3{font-family:"Noto Serif SC",serif;font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px;justify-content:space-between}
-.card .badge{font-family:"Special Elite",monospace;font-size:9px;letter-spacing:.14em;border:1.5px solid var(--fire);color:var(--fire);padding:1px 6px}
+.card h3{font-family:"Songti SC","SimSun",serif;font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card .badge{font-family:"Courier New",monospace;font-size:9px;letter-spacing:.14em;border:1.5px solid var(--fire);color:var(--fire);padding:1px 6px}
 .card .en{font-size:13px;color:var(--ink2)}
 .card .zh{font-size:12.5px;color:var(--muted)}
 .card .go{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;border-top:1px dashed rgba(23,23,28,.35);width:100%;justify-content:space-between}
@@ -120,7 +119,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .chip{max-width:100%;font-size:11px;padding:2px 8px;border:1.5px solid rgba(23,23,28,.55);border-radius:999px;color:var(--ink2)}
 .chip.hot{border-color:var(--fire);color:var(--fire)}
 .now{margin-top:16px;border:2px solid var(--ink);border-left:8px solid var(--fire);background:var(--panel);padding:14px 16px;box-shadow:4px 4px 0 rgba(23,23,28,.8)}
-.now h4{font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;color:var(--fire)}
+.now h4{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;color:var(--fire)}
 .now ul{list-style:none;font-size:13.5px;color:var(--ink2)}
 .now li{padding-left:18px;position:relative;margin-bottom:3px}
 .now li:before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;background:var(--fire);transform:rotate(45deg)}
@@ -137,7 +136,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .media-view img,.media-view video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92)}
 .media-play{position:absolute;inset:0;margin:auto;width:44px;height:44px;border:2px solid var(--paper);border-radius:50%;background:rgba(23,23,28,.7);color:var(--paper);display:grid;place-items:center;font-size:15px;padding-left:3px}
 .media-bar{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;border-top:2px solid var(--ink)}
-.media-kind{font-family:"Special Elite",monospace;font-size:9px;letter-spacing:.16em;color:var(--muted)}
+.media-kind{font-family:"Courier New",monospace;font-size:9px;letter-spacing:.16em;color:var(--muted)}
 .media-del{width:24px;height:24px;display:grid;place-items:center;border:1.5px solid transparent}
 .media-del:hover{border-color:var(--fire);color:var(--fire)}
 .media-note{margin-top:14px;font-size:11.5px;color:var(--muted);border-top:1px dashed rgba(23,23,28,.3);padding-top:10px}
@@ -147,11 +146,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .ccard{border:2px solid var(--ink);background:var(--panel);padding:16px;display:flex;align-items:center;gap:14px;box-shadow:4px 4px 0 rgba(23,23,28,.8);transition:.15s}
 .ccard:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(23,23,28,.8)}
 .ccard .ic{flex:0 0 44px}
-.ccard .clab{font-family:"Special Elite",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ccard .clab{font-family:"Courier New",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .ccard .val{font-size:14px;font-weight:700;word-break:break-all}
 
 /* ---------- foot ---------- */
-.foot{border-top:2px solid var(--ink);margin-top:30px;padding-top:18px;padding-bottom:40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.foot{border-top:2px solid var(--ink);margin-top:30px;padding-top:18px;padding-bottom:40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Courier New",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:200;background:rgba(18,17,22,.93);display:flex;align-items:center;justify-content:center;padding:22px}
@@ -413,8 +412,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
             <g stroke="#17171c" fill="#fffdf6">
               <path d="M42 34h96c6 0 10 4 10 10v26c0 6-4 10-10 10H70l-14 14V80H42c-6 0-10-4-10-10V44c0-6 4-10 10-10z" stroke-width="2.6"/>
             </g>
-            <text x="52" y="58" font-family="Noto Sans SC,sans-serif" font-size="13" font-weight="700" fill="#17171c">“A camera.”</text>
-            <text x="52" y="74" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#7d7768">一台相机</text>
+            <text x="52" y="58" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#17171c">“A camera.”</text>
+            <text x="52" y="74" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11" fill="#7d7768">一台相机</text>
           </svg>
         </div>
         <div class="body">
@@ -450,7 +449,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
             <g stroke="#17171c" fill="#fffdf6">
               <path d="M160 40h48c6 0 10 4 10 10v20c0 6-4 10-10 10h-30l-12 12V80h-6c-6 0-10-4-10-10V50c0-6 4-10 10-10z" stroke-width="2.4"/>
             </g>
-            <text x="168" y="62" font-family="Special Elite,monospace" font-size="11" fill="#17171c">MOOD = WEAPON</text>
+            <text x="168" y="62" font-family="Courier New,monospace" font-size="11" fill="#17171c">MOOD = WEAPON</text>
             <g stroke="#17171c" stroke-width="2" fill="none" opacity=".7"><path d="M170 74h24M198 74h14"/></g>
           </svg>
         </div>
@@ -808,7 +807,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     surprised:['Whoa! You surprised me!','哇，你吓到我啦！'],
     wink:['Stay curious, my friend.','保持好奇，朋友。']
   };
-  var order = ['normal','surprised','wink','happy'];
+  var order = ['normal','happy','surprised','wink'];
   var idx = 0;
   function setMood(m){
     moods.forEach(function(c){ avatar.classList.remove(c); });
@@ -816,8 +815,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     bubEn.textContent = text[m][0];
     bubZh.textContent = text[m][1];
   }
-  avatar.addEventListener('mouseenter', function(){ if(avatar.classList.contains('m-normal')) setMood('happy'); });
-  avatar.addEventListener('mouseleave', function(){ idx = 0; setMood('normal'); });
   function next(){
     idx = (idx + 1) % order.length;
     setMood(order[idx]);
