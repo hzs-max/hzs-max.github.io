@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>情绪记录仪 · Emotion Logger</title>
+<style>
+  :root{--ink:#1b1b1f;--ink2:#4a4740;--muted:#7d7768;--paper:#fffdf8;--bg:#efe9dc;--fire:#d9432c;--line:#d9d3c6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:22px}
+  h1{margin:0;font-size:26px;letter-spacing:.02em}
+  h1 small{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:4px}
+  .back{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .card{background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 rgba(23,23,28,.85);padding:18px;margin-bottom:22px}
+  .card h2{margin:0 0 4px;font-size:16px}
+  .card p.hint{margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .moods{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .mood{width:62px;height:62px;border:2px solid var(--ink);background:var(--paper);border-radius:50%;cursor:pointer;padding:0;transition:transform .15s ease,background .15s ease}
+  .mood:hover{transform:translateY(-3px)}
+  .mood[aria-pressed="true"]{background:#f7e8cc;box-shadow:0 0 0 3px rgba(217,67,44,.35)}
+  textarea{width:100%;min-height:74px;resize:vertical;border:2px solid var(--ink);background:var(--paper);padding:10px 12px;font:inherit;font-size:14px}
+  textarea:focus{outline:2px solid var(--fire);outline-offset:2px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .btn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 18px;font:inherit;font-size:14px;cursor:pointer;box-shadow:3px 3px 0 rgba(23,23,28,.25)}
+  .btn.ghost{background:var(--paper);color:var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:none}
+  .state{font-size:13px;color:var(--muted)}
+  .chart{width:100%;height:170px;display:block}
+  .empty{font-size:13px;color:var(--muted);margin:10px 0 0}
+  ul.hist{list-style:none;margin:0;padding:0}
+  ul.hist li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+  ul.hist li:last-child{border-bottom:0}
+  .dot{flex:0 0 34px;height:34px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700}
+  .hist b{font-weight:700}
+  .hist .note{font-size:14px;color:var(--ink2);margin:2px 0 0}
+  .hist time{font-size:12px;color:var(--muted)}
+  footer{font-size:12px;color:var(--muted);text-align:center;margin-top:26px;line-height:1.8}
+  @media(max-width:520px){h1{font-size:22px}.mood{width:54px;height:54px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>情绪记录仪<small>Emotion Logger</small></h1>
+    <a class="back" href="https://hzs-max.github.io/">&larr; 回主页 / Home</a>
+  </header>
+
+  <section class="card">
+    <h2>今天感觉怎么样？</h2>
+    <p class="hint">How are you feeling today? 选一个，再写一句话。</p>
+    <div class="moods" id="moods"></div>
+    <textarea id="note" maxlength="280" placeholder="今天发生了什么？一句话就好 / One line about today"></textarea>
+    <div class="row">
+      <span class="state" id="state"></span>
+      <button class="btn" id="save">保存今天 / Save</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>最近 14 天</h2>
+    <p class="hint">The last two weeks</p>
+    <svg class="chart" id="chart" viewBox="0 0 640 170" role="img" aria-label="Mood trend for the last 14 days"></svg>
+    <p class="empty" id="chartEmpty">还没有足够的数据，连续记几天就能看到曲线。</p>
+  </section>
+
+  <section class="card">
+    <h2>记录</h2>
+    <p class="hint">History</p>
+    <ul class="hist" id="hist"></ul>
+    <p class="empty" id="histEmpty">第一条记录从今天开始。</p>
+  </section>
+
+  <footer>
+    数据只保存在这台设备的浏览器里，不上传服务器。<br>
+    Data stays in this browser only, nothing is uploaded.
+    <br><br>
+    <button class="btn ghost" id="export" style="font-size:12px;padding:6px 12px">导出 JSON / Export</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY = 'picas-emotion-v1';
+  var FACES = [
+    {score:1, zh:'很低落', en:'Drained', mouth:'M22 40c6 6 18 6 24 0', eyes:'M20 28h6M38 28h6'},
+    {score:2, zh:'有点累', en:'Low', mouth:'M22 41c6 2 18 2 24 0', eyes:'M20 28h6M38 28h6'},
+    {score:3, zh:'还行', en:'Okay', mouth:'M22 39h24', eyes:'M20 28h6M38 28h6'},
+    {score:4, zh:'不错', en:'Good', mouth:'M22 36c6 8 18 8 24 0', eyes:'M20 28h6M38 28h6'},
+    {score:5, zh:'很好', en:'Great', mouth:'M21 34c7 12 21 12 28 0-9 5-19 5-28 0', eyes:'M20 27c3-4 7-4 8 0M36 27c3-4 7-4 8 0'}
+  ];
+  var COLORS = {1:'#8d8a80',2:'#a89a7c',3:'#c9a227',4:'#b9841c',5:'#d9432c'};
+  var picked = 0;
+
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ return {}; }
+  }
+  function saveAll(data){
+    try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){ alert('浏览器不允许本地存储，记录没有保存。'); }
+  }
+  function todayKey(d){ return d.toISOString().slice(0,10); }
+
+  var moodsEl = document.getElementById('moods');
+  FACES.forEach(function(f){
+    var b = document.createElement('button');
+    b.className = 'mood'; b.type = 'button';
+    b.setAttribute('aria-pressed','false');
+    b.setAttribute('aria-label', f.zh + ' / ' + f.en);
+    b.setAttribute('title', f.zh + ' · ' + f.en);
+    b.innerHTML = '<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">' +
+      '<circle cx="32" cy="32" r="27" fill="none" stroke="#1b1b1f" stroke-width="2.4"/>' +
+      '<path d="' + f.eyes.replace(/M/g,'M') + '" stroke="#1b1b1f" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+      '<path d="' + f.mouth + '" stroke="' + COLORS[f.score] + '" stroke-width="2.8" stroke-linecap="round" fill="none"/>' +
+      '</svg>';
+    b.addEventListener('click', function(){ pick(f.score); });
+    moodsEl.appendChild(b);
+  });
+
+  function pick(score){
+    picked = score;
+    Array.prototype.forEach.call(moodsEl.children, function(el, i){
+      el.setAttribute('aria-pressed', String(FACES[i].score === score));
+    });
+    document.getElementById('state').textContent = FACES[score-1].zh + ' · ' + FACES[score-1].en;
+  }
+
+  function render(){
+    var data = load();
+    var keys = Object.keys(data).sort().reverse();
+    var hist = document.getElementById('hist');
+    hist.innerHTML = '';
+    document.getElementById('histEmpty').style.display = keys.length ? 'none' : 'block';
+    keys.slice(0, 20).forEach(function(k){
+      var e = data[k];
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="dot" style="color:' + COLORS[e.score] + '">' + e.score + '</span>' +
+        '<div><time>' + k + '</time><b>' + FACES[e.score-1].zh + '</b>' +
+        (e.note ? '<p class="note">' + escapeHtml(e.note) + '</p>' : '') + '</div>';
+      hist.appendChild(li);
+    });
+    drawChart(data);
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function drawChart(data){
+    var svg = document.getElementById('chart');
+    var days = [];
+    for(var i=13;i>=0;i--){
+      var d = new Date(); d.setDate(d.getDate()-i);
+      days.push(todayKey(d));
+    }
+    var pts = days.map(function(k, i){
+      var e = data[k];
+      return {x: 20 + i * (600/13), y: e ? 150 - (e.score-1) * 30 : null, score: e ? e.score : null, key:k};
+    });
+    var known = pts.filter(function(p){ return p.y !== null; });
+    var empty = document.getElementById('chartEmpty');
+    empty.style.display = known.length >= 1 ? 'none' : 'block';
+    var out = '';
+    for(var g=1; g<=5; g++){
+      var y = 150 - (g-1) * 30;
+      out += '<line x1="20" y1="' + y + '" x2="620" y2="' + y + '" stroke="#d9d3c6" stroke-width="1" stroke-dasharray="4 6"/>';
+      out += '<text x="0" y="' + (y+4) + '" font-size="10" fill="#7d7768">' + g + '</text>';
+    }
+    if (known.length > 1){
+      out += '<polyline fill="none" stroke="#d9432c" stroke-width="2.6" stroke-linejoin="round" points="' +
+        known.map(function(p){ return p.x + ',' + p.y; }).join(' ') + '"/>';
+    }
+    known.forEach(function(p){
+      out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.6" fill="' + COLORS[p.score] + '" stroke="#1b1b1f" stroke-width="1.6"/>';
+    });
+    out += '<text x="20" y="168" font-size="10" fill="#7d7768">' + days[0].slice(5) + '</text>';
+    out += '<text x="620" y="168" font-size="10" fill="#7d7768" text-anchor="end">' + days[13].slice(5) + '</text>';
+    svg.innerHTML = out;
+  }
+
+  document.getElementById('save').addEventListener('click', function(){
+    if (!picked){
+      document.getElementById('state').textContent = '先选一个心情 / Pick a mood first';
+      return;
+    }
+    var data = load();
+    var k = todayKey(new Date());
+    data[k] = {score: picked, note: document.getElementById('note').value.trim(), ts: Date.now()};
+    saveAll(data);
+    document.getElementById('state').textContent = '已保存 ' + k + ' / Saved';
+    render();
+  });
+
+  document.getElementById('export').addEventListener('click', function(){
+    var blob = new Blob([JSON.stringify(load(), null, 2)], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'emotion-log.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  var data = load();
+  var k = todayKey(new Date());
+  if (data[k]){
+    pick(data[k].score);
+    document.getElementById('note').value = data[k].note || '';
+  }
+  render();
+})();
+</script>
+</body>
+</html>
