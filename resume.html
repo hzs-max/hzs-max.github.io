@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhongshuai Gao - Resume</title>
+<style>
+  :root { --ink:#1b1b1f; --muted:#5f5c55; --rule:#d9d3c6; --paper:#fffdf8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#efe9dc; color:var(--ink);
+         font:16px/1.55 "Times New Roman", Georgia, serif; }
+  .sheet { max-width:820px; margin:28px auto; background:var(--paper); padding:44px 52px;
+           box-shadow:0 12px 34px rgba(27,27,31,.14); }
+  h1 { margin:0 0 4px; font-size:32px; letter-spacing:.4px; }
+  .line { color:var(--muted); font-size:14px; }
+  .line a { color:var(--muted); }
+  h2 { margin:26px 0 8px; font-size:15px; letter-spacing:1.6px; text-transform:uppercase;
+       border-bottom:1px solid var(--rule); padding-bottom:5px; }
+  .row { display:flex; justify-content:space-between; gap:18px; align-items:baseline; }
+  .row strong { font-size:16px; }
+  .row .meta { color:var(--muted); font-size:13.5px; white-space:nowrap; }
+  .sub { color:var(--muted); font-size:14px; margin:1px 0 6px; }
+  ul { margin:6px 0 0; padding-left:20px; }
+  li { margin:3px 0; }
+  li b { font-weight:700; }
+  .skill { margin:5px 0; }
+  .skill b { font-weight:700; }
+  .topnav { max-width:820px; margin:18px auto 0; padding:0 8px; font-size:13px; color:var(--muted);
+            display:flex; justify-content:space-between; }
+  .topnav a { color:var(--muted); text-decoration:none; border-bottom:1px solid var(--rule); }
+  @media print {
+    body { background:#fff; }
+    .sheet { margin:0; box-shadow:none; padding:0; max-width:none; }
+    .topnav { display:none; }
+    @page { size:A4; margin:16mm 15mm; }
+    h2 { break-after:avoid; }
+    li, .row { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="topnav"><a href="https://hzs-max.github.io/">&larr; hzs-max.github.io</a><span><a href="https://hzs-max.github.io/resume-cn.html">中文版</a></span></div>
+<main class="sheet">
+
+  <h1>Zhongshuai Gao</h1>
+  <div class="line">Shanghai, China &nbsp;|&nbsp; Automotive Software Test / Test Engineer &nbsp;|&nbsp; Class of 2027</div>
+  <div class="line">
+    <a href="mailto:2181064067@qq.com">2181064067@qq.com</a> &nbsp;|&nbsp; +86 159-7484-5579 &nbsp;|&nbsp;
+    <a href="https://hzs-max.github.io/">hzs-max.github.io</a>
+  </div>
+
+  <h2>Education</h2>
+  <div class="row"><strong>Yunnan University of Finance and Economics</strong><span class="meta">Sep 2023 - Jun 2027 (expected)</span></div>
+  <div class="sub">B.Eng. in Computer Science and Technology &middot; Yunnan, China</div>
+  <div class="skill"><b>Relevant coursework:</b> C Programming, Java, Data Structures, Computer Organization, Computer Networks, Database Systems; self-taught Python, Linux command line, Git/Gitee and introductory machine learning.</div>
+
+  <h2>Work experience</h2>
+  <div class="row"><strong>Oukejia Automotive Electronic Equipment Co., Ltd.</strong><span class="meta">Sep 20 - Dec 20, 2026</span></div>
+  <div class="sub">Testing Intern &middot; China</div>
+  <ul>
+    <li><b>Test execution and documentation:</b> ran functional test cases for vehicle electronic control units on the bench, logged results and abnormal behaviour into traceable test records, and maintained case sheets and report templates.</li>
+    <li><b>CAN data:</b> consolidated and validated CAN signal matrices (signal name, CAN ID, bit length, byte layout), removed duplicate definitions and flagged inconsistent fields before the data reached the bench.</li>
+    <li><b>Bench and tools:</b> loaded CANoe configurations, monitored live CAN traffic, captured logs and reproduced faults; wrote basic CAPL scripts for message simulation and cyclic frame transmission.</li>
+  </ul>
+
+  <div class="row" style="margin-top:16px"><strong>Field Data Acquisition &amp; Equipment Operations</strong><span class="meta">Mar - Aug 2025</span></div>
+  <div class="sub">Data collection and on-site equipment support &middot; China</div>
+  <ul>
+    <li><b>Data collection and upkeep:</b> captured scenario data by operating equipment per scripted procedures, monitored device status, and performed routine maintenance such as battery replacement, sensor cleaning and harness or connector inspection.</li>
+  </ul>
+
+  <h2>Projects</h2>
+  <div class="row"><strong>Emotion Logger - web tool for working professionals</strong><span class="meta">Mar - Jul 2026</span></div>
+  <div class="sub">Product concept, requirements and end-to-end build (AI-assisted) &middot;
+    <a href="https://uq8i0fp860wp.meoo.zone">uq8i0fp860wp.meoo.zone</a></div>
+  <ul>
+    <li><b>Discovery and design:</b> defined the daily mood-logging flow for users under work pressure, covering account registration and login as well as record history.</li>
+    <li><b>Build and iterate:</b> delivered front end, back end and deployment with LLM-assisted coding, then refined interaction details from early feedback.</li>
+  </ul>
+
+  <div class="row" style="margin-top:16px"><strong>Personal portfolio site - project showcase</strong><span class="meta">2026</span></div>
+  <div class="sub">Design, build and deployment with GitHub Pages &middot;
+    <a href="https://hzs-max.github.io/">hzs-max.github.io</a></div>
+  <ul>
+    <li><b>Showcase:</b> built the site that presents the Emotion Logger and a picture-based English learning app (PiCas) with write-ups and live links, and keeps both projects documented as they evolve.</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <div class="skill"><b>Testing:</b> test documentation, test cases and records, bench test execution, fault reproduction; CAN bus fundamentals, signal-matrix field validation, CANoe (basic), CAPL (beginner).</div>
+  <div class="skill"><b>Programming and languages:</b> Python (data handling and scripting), C, Java (coursework), Linux command line, Git/Gitee, Word / Excel / PowerPoint; Mandarin (native), English (CET-4, weekly speaking practice).</div>
+
+</main>
+</body>
+</html>
